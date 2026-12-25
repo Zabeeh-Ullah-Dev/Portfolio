@@ -8,8 +8,9 @@ export default function Feedback() {
         (entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
+            entry.target.querySelector(".academic")?.classList.add("inFrame");
             const elements = entry.target.querySelectorAll(
-              "h2,.storyCopy,.degreeRow,.techTabs button,.extras,.change,.proofRail article,.serviceOption,.hire .brand,form label",
+              "h2,.storyCopy,.academic li,.techTabs button,.extras,.change,.archivePreview,.ledger,.serviceOption,.hire .brand,form label",
             );
             gsap.fromTo(
               elements,
@@ -33,42 +34,6 @@ export default function Feedback() {
         .forEach((el) => watched.observe(el));
       return () => watched.disconnect();
     });
-    media.add(
-      "(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
-      () => {
-        let last;
-        function reset() {
-          if (!last) return;
-          last.style.removeProperty("--mx");
-          last.style.removeProperty("--my");
-          last = null;
-        }
-        function move(e) {
-          const el = e.target.closest(
-            ".control,.hireLink,.hot,.talkLink,.hire .brand,.networks a,.underline,.more,.cv",
-          );
-          if (last !== el) reset();
-          if (!el) return;
-          const rect = el.getBoundingClientRect();
-          last = el;
-          el.style.setProperty(
-            "--mx",
-            ((e.clientX - rect.left) / rect.width - 0.5) * 5 + "px",
-          );
-          el.style.setProperty(
-            "--my",
-            ((e.clientY - rect.top) / rect.height - 0.5) * 4 + "px",
-          );
-        }
-        window.addEventListener("pointermove", move, { passive: true });
-        document.documentElement.addEventListener("pointerleave", reset);
-        return () => {
-          window.removeEventListener("pointermove", move);
-          document.documentElement.removeEventListener("pointerleave", reset);
-          reset();
-        };
-      },
-    );
     return () => media.revert();
   }, []);
   return null;

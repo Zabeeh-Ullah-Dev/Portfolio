@@ -127,185 +127,6 @@
 .who:hover svg {
   translate: 3px 0;
 }
-#home .hot,
-.contact .hot {
-  border-radius: 4px;
-  gap: 18px;
-  min-height: 54px;
-  padding: 6px 7px 6px 20px;
-  box-shadow: inset 0 0 0 1px #ffffff40;
-}
-#home .hot svg,
-.contact .hot svg {
-  height: 40px;
-  width: 40px;
-  padding: 9px;
-  background: var(--ink);
-  color: var(--orange);
-  border-radius: 2px;
-  transform: none;
-  transition:
-    rotate 0.32s,
-    color 0.32s;
-}
-#home .hot:hover svg,
-.contact .hot:hover svg {
-  translate: none;
-  rotate: -45deg;
-  color: white;
-}
-#home .actionLine {
-  gap: 14px;
-}
-#home .talkLink {
-  border: 1px solid #ffffff8a;
-  border-radius: 4px;
-  min-height: 54px;
-  padding: 0 18px;
-  background: #101010a6;
-  text-shadow: none;
-  overflow: hidden;
-}
-#home .talkLink:after {
-  display: none;
-}
-#home .talkLink:before {
-  inset: 0;
-  border-radius: 0;
-}
-.hireLink {
-  border-color: var(--rule);
-  padding: 11px 16px;
-  border-radius: 3px;
-}
-.hireLink:after {
-  content: "";
-  position: absolute;
-  left: 0;
-  width: 3px;
-  background: var(--orange);
-  height: 100%;
-}
-.control,
-.hire .brand,
-.categories button {
-  border-radius: 3px;
-}
-.outlets .control,
-.hire .brand {
-  gap: 14px;
-  min-height: 50px;
-}
-.control.solid .lucide-arrow-up-right,
-.hire .brand > svg:last-child {
-  transition: rotate 0.3s;
-}
-.control.solid:not(:hover) .lucide-arrow-up-right {
-  color: var(--orange);
-}
-.terminal {
-  width: min(570px, 92vw);
-  background: #111;
-  color: #f7f6f2;
-  border: 1px solid #ffffff45;
-  border-radius: 8px;
-  text-align: left;
-  box-shadow: 0 40px 110px #0009;
-}
-.terminal::backdrop {
-  background: #000a;
-  backdrop-filter: blur(7px);
-}
-.terminal[open] {
-  animation: appear 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.96);
-  }
-}
-.termBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4px 12px 4px 24px;
-  border-bottom: 1px solid var(--rule);
-  background: #1c1c1c;
-}
-.termBar button,
-.prompt button {
-  width: 44px;
-  height: 44px;
-}
-.termContent {
-  padding: clamp(18px, 4vw, 32px);
-}
-.readout {
-  animation: turnPage 0.32s;
-  overflow-wrap: anywhere;
-  min-height: 245px;
-}
-.readout code,
-.readout h2 span,
-.prompt,
-.termBar button:hover {
-  color: var(--orange);
-}
-.readout code,
-.cmds,
-.terminal .prompt input {
-  font: 14px var(--mono);
-  letter-spacing: 0;
-}
-.readout h2 {
-  margin: 16px 0;
-  font-size: clamp(40px, 9vw, 64px);
-}
-.readout p {
-  color: #ccc;
-  font-size: 16px;
-  line-height: 1.55;
-}
-.readout a {
-  margin-top: 18px;
-  font-size: 15px;
-}
-.cmds {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 22px 0;
-}
-.cmds button {
-  min-height: 37px;
-  padding: 0 10px;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  font-size: 13px;
-}
-.cmds button:hover,
-.cmds button[aria-pressed="true"] {
-  color: var(--orange);
-  border-color: currentColor;
-}
-form.prompt {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-top: 1px solid var(--rule);
-  padding-top: 16px;
-  font: 16px var(--mono);
-}
-.terminal .prompt input {
-  font-size: 16px;
-  background: none;
-  border: none;
-  padding: 8px;
-}
-.prompt input::placeholder {
-  color: #ababab;
-}
 @media (max-width: 1200px) {
   #home .actionLine {
     align-items: stretch;
@@ -330,23 +151,6 @@ form.prompt {
   }
   #home .actionLine {
     gap: 10px;
-    bottom: 14%;
-  }
-  #home .actionLine a {
-    min-height: 48px;
-    font-size: 14px;
-  }
-  #home .hot {
-    padding: 5px 6px 5px 13px;
-    gap: 10px;
-  }
-  #home .hot svg {
-    width: 34px;
-    height: 34px;
-    padding: 7px;
-  }
-  #home .talkLink {
-    padding: 0 13px;
   }
   .hireLink {
     padding: 9px 13px;
@@ -368,10 +172,6 @@ form.prompt {
   ::view-transition-new(root) {
     animation: none;
   }
-}
-.projectMedia {
-  position: relative;
-  min-width: 0;
 }
 .device {
   display: block;
@@ -422,70 +222,6 @@ form.prompt {
 .viewMode button:hover:not([aria-pressed="true"]) {
   color: var(--orange);
 }
-#projects .selector {
-  gap: 18px;
-}
-#projects .selector button {
-  gap: 12px;
-  flex-shrink: 0;
-  font-size: clamp(14px, 1.14vw, 21px);
-}
-#projects .selector img {
-  width: clamp(66px, 5.7vw, 102px);
-  height: auto;
-  display: block;
-  border-radius: 3px;
-  transition:
-    filter 0.32s,
-    transform 0.32s;
-}
-#projects .selector span {
-  color: inherit;
-  text-align: left;
-  line-height: 1.4;
-}
-.selector button small {
-  font-size: 11px;
-  display: block;
-  margin-bottom: 3px;
-}
-#projects .selector [aria-pressed="true"] small {
-  color: var(--orange-ink);
-}
-.selector button:not([aria-pressed="true"], :hover) img {
-  filter: grayscale(0.84);
-}
-@media (max-width: 1100px) {
-  #projects .selector button {
-    gap: 8px;
-  }
-}
-@media (max-width: 640px) {
-  .projectMedia {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-  .viewMode {
-    position: static;
-    background: none;
-    box-shadow: none;
-    color: var(--ink);
-    border: 1px solid var(--ruleD);
-    padding: 3px;
-  }
-  .viewMode button[aria-pressed="true"] {
-    background: var(--ink);
-    color: white;
-  }
-  .viewMode button:hover:not([aria-pressed="true"]) {
-    color: var(--orange-ink);
-  }
-  #projects .selector img {
-    width: 64px;
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   .device,
   .projectMedia .poster {
@@ -535,19 +271,5 @@ form.prompt {
         transform: scaleX(1);
       }
     }
-  }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .viewport:hover .device img {
-    transform: scale(1.05) translateX(var(--drift, 0px));
-  }
-  #projects .selector button:hover img {
-    transform: translateY(-3px);
-  }
-  .artifact img {
-    transition: scale 0.6s;
-  }
-  .artifact:hover img {
-    scale: 1.025;
   }
 }

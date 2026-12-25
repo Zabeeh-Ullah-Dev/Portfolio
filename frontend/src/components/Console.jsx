@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { X, ArrowUpRight, CornerDownLeft, ChevronRight } from "lucide-react";
+import { useRef, useState, useLayoutEffect } from "react";
+import { CornerDownLeft, Terminal, Folder, X } from "lucide-react";
 import { createPortal } from "react-dom";
 
 const tones = ["ember", "ice", "mint", "rose"];
@@ -10,13 +10,18 @@ try {
 export function ColorSwitch() {
   const root = document.documentElement;
   const [tone, select] = useState(root.dataset.tone || tones[0]);
+  useLayoutEffect(() => {
+    const sync = () => select(root.dataset.tone || tones[0]);
+    window.addEventListener("tone", sync);
+    return () => window.removeEventListener("tone", sync);
+  }, []);
   const lock = useRef(false);
   const next = tones[(tones.indexOf(tone) + 1) % tones.length];
   function change(event) {
     if (lock.current) return;
     const apply = () => {
       root.dataset.tone = next;
-      select(next);
+      window.dispatchEvent(new Event("tone"));
       try {
         localStorage.setItem("studio-tone", next);
       } catch {}
@@ -50,145 +55,338 @@ export function ColorSwitch() {
     </button>
   );
 }
-const entries = {
-  whoami: [
-    "Zabeeh Ullah",
-    "I’m a software engineer and Computer Science student in Peshawar, Pakistan. I build full-stack MERN apps and contribute to open source.",
-    "About me",
-    "about",
-  ],
-  skills: [
-    "MERN stack",
-    "React for interfaces, Node.js and Express for APIs, MongoDB for data. Explore how they work together on this site.",
-    "Explore the stack",
-    "expertise",
-  ],
-  projects: [
-    "Selected work",
-    "SlayYourDay, CodeVerse, FixNear, ExpenseSplit and Exact LMS. Open each case study for screenshots, source code and implementation details.",
-    "View projects",
-    "projects",
-  ],
-  git: [
-    "Open source",
-    "Browse my merged pull requests, including fixes for service discovery and recovery commands in Flisk.",
-    "Read contributions",
-    "experience",
-  ],
-  contact: [
-    "Available for work",
-    "I’m open to freelance development and software engineering internships.",
-    "Start a conversation",
-    "contact",
-  ],
-  help: [
-    "Commands",
-    "Choose a command below or type one and press Enter. Press Escape or type exit to close.",
-  ],
+import { channels, resume } from "./Opening";
+import { offers, stack, toolsets, Verification } from "./Inside";
+import { education, results } from "../services/education";
+
+const folders = [
+  "skills",
+  "projects",
+  "education",
+  "certificates",
+  "experience",
+  "services",
+  "contact",
+];
+const aliases = {
+  about: "whoami",
+  certifications: "certificates",
+  certs: "certificates",
+  expertise: "skills",
+  git: "experience",
+  "open-source": "experience",
+  home: "~",
+  "..": "~",
 };
-export function Identity() {
-  const ref = useRef(),
-    field = useRef();
-  const [cmd, set] = useState("whoami");
-  const [name, body, action, section] = Object.hasOwn(entries, cmd)
-    ? entries[cmd]
-    : ["Command not found", "Type help or select one of the commands below."];
-  function run(value) {
-    const key = value.trim().toLowerCase();
-    if (key === "exit") return ref.current.close();
-    set(key || "whoami");
-    field.current.value = "";
+const shortcuts = [
+  "whoami",
+  ...folders.map((dir) => "cd " + dir),
+  "help",
+  "clear",
+  "exit",
+  "pwd",
+  "ls",
+];
+function Result({ entry, content, exit }) {
+  const { page, path } = entry;
+  const { projects, credentials, prs } = content;
+  switch (page) {
+    case "whoami":
+      return (
+        <>
+          <h2>
+            Zabeeh Ullah<span>.</span>
+          </h2>
+          <p>
+            Software Engineer &amp; Full-Stack MERN Developer
+            <br />
+            Peshawar, Pakistan · Available for work
+          </p>
+          <p>
+            I study Computer Science at CUSIT. I build web applications for
+            studying, finding local services and managing shared expenses. I
+            also contribute fixes to open-source developer tools.
+          </p>
+          <div className="shellLinks">
+            <a href={channels.GitHub}>GitHub ↗</a>
+            <a href={channels.LinkedIn}>LinkedIn ↗</a>
+            <a href={resume}>Résumé ↗</a>
+          </div>
+        </>
+      );
+    case "skills":
+      return [
+        ...stack.map(([name, , role, , tools]) => [name, role + " · " + tools]),
+        ...toolsets.map(([name, items, extra]) => [
+          name,
+          [...items.map(([label]) => label), extra].join(" · "),
+        ]),
+      ].map(([name, text]) => (
+        <p key={name}>
+          <b>{name}</b> {text}
+        </p>
+      ));
+    case "projects":
+      return projects.map((p) => (
+        <article key={p.repo}>
+          <b>{p.title}</b>
+          <p>{p.summary}</p>
+          <small>
+            {p.tags} · {p.status}
+          </small>
+          <div className="shellLinks">
+            <a href={p.link} target="_blank" rel="noreferrer">
+              Demo ↗
+            </a>
+            <a href={p.repo} target="_blank" rel="noreferrer">
+              Source ↗
+            </a>
+          </div>
+        </article>
+      ));
+    case "education":
+      return education.map(([degree, school, date, score], i) => (
+        <article key={degree}>
+          <b>{degree}</b>
+          <p>{school}</p>
+          <small>
+            {date} · {score}
+          </small>
+          {!i && <p>Semester GPA · {results.map((r) => r[0]).join(" / ")}</p>}
+        </article>
+      ));
+    case "certificates":
+      return credentials.map((c) => (
+        <article key={c.title}>
+          <b>{c.title}</b>
+          <p>
+            {c.issuer} · {c.date}
+          </p>
+          <Verification item={c} />
+        </article>
+      ));
+    case "experience":
+      return prs.map((pr) => (
+        <article key={pr.link}>
+          <a href={pr.link} target="_blank" rel="noreferrer">
+            {pr.title} ↗
+          </a>
+          <p>
+            {pr.date.slice(0, 10)} · {pr.link.split("/").slice(3, 5).join("/")}
+          </p>
+        </article>
+      ));
+    case "services":
+      return offers.map(([name, detail]) => (
+        <article key={name}>
+          <b>{name}</b>
+          <p>{detail}</p>
+        </article>
+      ));
+    case "contact":
+      return (
+        <>
+          <p>Let’s talk about a web project or internship.</p>
+          <div className="shellLinks">
+            {Object.entries(channels).map(([name, url]) => (
+              <a target="_blank" rel="noreferrer" key={name} href={url}>
+                {name} ↗
+              </a>
+            ))}
+            <a href="#contact" onClick={exit}>
+              Open contact form →
+            </a>
+          </div>
+        </>
+      );
+    case "~":
+    case "ls":
+      return <p>{folders.map((x) => x + "/").join("   ")}</p>;
+    case "pwd":
+      return <p>/home/zabeeh{path === "~" ? "" : "/" + path}</p>;
+    case "help":
+      return (
+        <>
+          <p>
+            Type <b>whoami</b> for my profile. Use <b>ls</b> to list folders and{" "}
+            <b>cd projects</b> to open one. Use <b>cd ..</b> to return home.
+          </p>
+          <p>
+            ↑ / ↓ history · Tab autocomplete · pwd current path · clear screen ·
+            exit to portfolio
+          </p>
+        </>
+      );
+    default:
+      return (
+        <p>
+          Unknown command or folder. Type <b>help</b> for available commands.
+        </p>
+      );
+  }
+}
+function Shell({ content, close }) {
+  const dialog = useRef(),
+    input = useRef(),
+    log = useRef(),
+    history = useRef([]),
+    cursor = useRef(0);
+  const [entries, update] = useState([
+    { cmd: "whoami", page: "whoami", path: "~" },
+  ]);
+  const [cwd, cd] = useState("~");
+  useLayoutEffect(() => {
+    const el = dialog.current,
+      trigger = document.activeElement;
+    el.showModal();
+    if (matchMedia("(pointer:fine)").matches) input.current.focus();
+    return () => {
+      el.close();
+      trigger?.focus({ preventScroll: true });
+    };
+  }, []);
+  useLayoutEffect(() => {
+    const block = log.current.lastElementChild;
+    if (block) log.current.scrollTop = block.offsetTop - 16;
+  }, [entries]);
+  function run(raw) {
+    const cmd = raw.trim();
+    if (!cmd) return;
+    history.current.push(cmd);
+    cursor.current = history.current.length;
+    input.current.value = "";
+    if (matchMedia("(pointer:fine)").matches) input.current.focus();
+    const normalized = cmd.toLowerCase().replace(/\s+/g, " ");
+    if (normalized === "exit") return close();
+    if (normalized === "clear") return update([]);
+    const key =
+      normalized
+        .replace(/^cd( |$)/, "")
+        .replace(/^~?\/?/, "")
+        .replace(/\/$/, "") || "~";
+    const page = Object.hasOwn(aliases, key) ? aliases[key] : key;
+    if (folders.includes(page) || page === "~") cd(page);
+    update((old) => [...old.slice(-39), { path: cwd, cmd, page }]);
+  }
+  function keys(e) {
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
+      cursor.current = Math.min(
+        history.current.length,
+        Math.max(0, cursor.current + (e.key === "ArrowUp" ? -1 : 1)),
+      );
+      input.current.value = history.current[cursor.current] || "";
+    }
+    if (e.key === "Tab" && !e.shiftKey && input.current.value) {
+      const candidate = shortcuts.find(
+        (x) => x.startsWith(input.current.value) && x !== input.current.value,
+      );
+      if (candidate) {
+        e.preventDefault();
+        input.current.value = candidate;
+      }
+    }
   }
   return (
+    <dialog
+      className="shell"
+      ref={dialog}
+      aria-label="Portfolio terminal"
+      onCancel={close}
+    >
+      <div className="shellTop">
+        <span className="shellLogo" aria-hidden="true" />
+        <span>zabeeh@studio</span>
+        <span className="micro">Terminal</span>
+        <ColorSwitch />
+        <button className="leave" onClick={close}>
+          Exit <X />
+        </button>
+      </div>
+      <div className="shellBody">
+        <div className="consolePanel">
+          <div
+            className="shellLog"
+            ref={log}
+            role="log"
+            aria-label="Command history"
+            tabIndex={0}
+          >
+            {entries.map((entry, i) => (
+              <div className="output" key={i + "-" + entry.cmd}>
+                <div className="typed">
+                  ~{entry.path !== "~" ? "/" + entry.path : ""} ${" "}
+                  <span>{entry.cmd}</span>
+                </div>
+                <Result entry={entry} content={content} exit={close} />
+              </div>
+            ))}
+          </div>
+          <form
+            className="commandInput"
+            onSubmit={(e) => {
+              e.preventDefault();
+              run(input.current.value);
+            }}
+          >
+            <label htmlFor="shellInput">
+              ~{cwd !== "~" ? "/" + cwd : ""} $
+            </label>
+            <input
+              ref={input}
+              onKeyDown={keys}
+              id="shellInput"
+              autoCapitalize="none"
+              autoCorrect="off"
+              autoComplete="off"
+              spellCheck="false"
+              placeholder="Type a command"
+              maxLength={80}
+              aria-label="Terminal command"
+            />
+            <button aria-label="Run command">
+              <CornerDownLeft />
+            </button>
+          </form>
+        </div>
+        <div className="directories">
+          <div className="micro">Shortcuts</div>
+          {shortcuts.slice(0, -3).map((cmd) => (
+            <button
+              className={cmd === "cd " + cwd ? "workingDir" : ""}
+              key={cmd}
+              onClick={() => run(cmd)}
+            >
+              {cmd.startsWith("cd ") ? <Folder /> : <Terminal />}
+              {cmd}
+            </button>
+          ))}
+          <small>
+            ↑ ↓ History
+            <br />
+            Tab to complete
+            <br />
+            Esc to exit
+          </small>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+export function Identity({ content }) {
+  const [open, set] = useState(false);
+  return (
     <>
-      <button
-        className="who"
-        aria-haspopup="dialog"
-        onClick={() => {
-          run("whoami");
-          ref.current.showModal();
-          if (matchMedia("(pointer:fine)").matches) field.current.focus();
-        }}
-      >
-        <ChevronRight />
-        whoami
+      <button className="who" aria-haspopup="dialog" onClick={() => set(true)}>
+        <Terminal />
+        Terminal
         <i />
       </button>
-      {createPortal(
-        <dialog
-          className="terminal"
-          ref={ref}
-          aria-label="Zabeeh’s interactive profile"
-          onClick={(e) => {
-            if (e.target === ref.current) ref.current.close();
-          }}
-        >
-          <div>
-            <div className="termBar micro">
-              <span>zabeeh@studio ~</span>
-              <button
-                aria-label="Close profile"
-                onClick={() => ref.current.close()}
-              >
-                <X />
-              </button>
-            </div>
-            <div className="termContent">
-              <div role="status" className="readout" key={cmd}>
-                <code>$ {cmd}</code>
-                <h2>
-                  {name}
-                  <span>.</span>
-                </h2>
-                <p>{body}</p>
-                {action && (
-                  <a
-                    className="underline"
-                    href={"#" + section}
-                    onClick={() => ref.current.close()}
-                  >
-                    {action}
-                    <ArrowUpRight />
-                  </a>
-                )}
-              </div>
-              <div className="cmds">
-                {Object.keys(entries).map((c) => (
-                  <button
-                    onClick={() => run(c)}
-                    aria-pressed={cmd === c}
-                    key={c}
-                  >
-                    {c}
-                  </button>
-                ))}
-              </div>
-              <form
-                className="prompt"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  run(field.current.value);
-                }}
-              >
-                <span>$</span>
-                <input
-                  ref={field}
-                  aria-label="Profile command"
-                  placeholder="Type a command"
-                  maxLength={24}
-                  autoComplete="off"
-                  spellCheck="false"
-                  autoCapitalize="none"
-                />
-                <button aria-label="Run command">
-                  <CornerDownLeft />
-                </button>
-              </form>
-            </div>
-          </div>
-        </dialog>,
-        document.body,
-      )}
+      {open &&
+        createPortal(
+          <Shell content={content} close={() => set(false)} />,
+          document.body,
+        )}
     </>
   );
 }

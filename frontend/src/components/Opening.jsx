@@ -16,7 +16,7 @@ import fiverr from "simple-icons/icons/fiverr.svg?raw";
 const linkedin =
   '<svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.266 2.37 4.266 5.456zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zm1.782 13.019H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg>';
 export const resume = "https://zabeeh-ullah-dev.github.io/zabeeh-ullah-cv/";
-const channels = {
+export const channels = {
   GitHub: [github, "https://github.com/Zabeeh-Ullah-Dev"],
   LinkedIn: [linkedin, "https://www.linkedin.com/in/zabeeh-ullah-1b6094382/"],
   Upwork: [upwork, "https://www.upwork.com/freelancers/~0179472960fdde189b"],
@@ -47,7 +47,7 @@ export function Channel({ name, floating = false, label = false }) {
               (item) =>
                 !el.contains(item) &&
                 item.matches(
-                  "a,button,select,input,textarea,.serviceOption p,.proofRail article,.selector,.description p,.change strong,.storyCopy p,.techStory p,.extras p,.contact p",
+                  "a,button,select,input,textarea,.serviceOption p,.academic li,.ledger article,.grades,.directories,.description p,.change strong,.storyCopy p,.techStory p,.extras p,.contact p",
                 ),
             ),
         );
@@ -104,7 +104,16 @@ export function Logo() {
     </a>
   );
 }
-const items = ["Home", "Projects", "About", "Expertise", "Services", "Contact"];
+const items = [
+  "Home",
+  "Projects",
+  "About",
+  "Education",
+  "Expertise",
+  "Certifications",
+  "Services",
+  "Contact",
+];
 export function Navigation() {
   const [open, setOpen] = useState(false),
     [current, select] = useState("Home");
@@ -174,7 +183,7 @@ export function Navigation() {
     </header>
   );
 }
-export function Opening() {
+export function Opening({ content }) {
   const ref = useRef();
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
@@ -293,7 +302,7 @@ export function Opening() {
             <br />
             Full-Stack MERN Developer
           </p>
-          <Identity />
+          <Identity content={content} />
         </div>
         <div className="actionLine">
           <a className="hot" href="#projects">

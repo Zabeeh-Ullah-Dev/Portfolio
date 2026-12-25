@@ -1,3 +1,4 @@
+import { education, results } from "../services/education";
 import { useState, useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -54,11 +55,6 @@ const chapters = [
     "I build tools for problems I run into myself. Planning a study session became SlayYourDay. Keeping track of shared bills became ExpenseSplit.",
   ],
   [
-    "Education",
-    "I’m studying Computer Science at City University of Science & Information Technology in Peshawar.",
-    "My coursework in data structures, algorithms and object-oriented programming shapes how I design web applications. I put those ideas into practice in CodeVerse.",
-  ],
-  [
     "How I work",
     "I start with one task a person needs to finish.",
     "For FixNear, that meant narrowing a long list of service providers to someone nearby. In open source, it often means reproducing a bug and writing a test for it before changing the code.",
@@ -107,30 +103,28 @@ function About() {
             <p>{chapters[view][1]}</p>
             <p>{chapters[view][2]}</p>
           </div>
-          <div className="degreeRow">
-            <GraduationCap />
-            <div>
-              <b>BS Computer Science</b>
-              <p>CUSIT, Peshawar</p>
-            </div>
-            <div>
-              <b>
-                3.72 <small>/ 4.00</small>
-              </b>
-              <p>CGPA</p>
-            </div>
+          <div className="quickJump">
+            <a href="#education" className="underline">
+              <GraduationCap />
+              Education
+              <ArrowDown />
+            </a>
+            <a href="#certifications" className="underline">
+              Certifications
+              <ArrowDown />
+            </a>
+            <a href={resume} className="underline">
+              <FileText />
+              Online résumé
+              <ArrowUpRight />
+            </a>
           </div>
-          <a href={resume} className="underline">
-            <FileText />
-            Online résumé
-            <ArrowUpRight />
-          </a>
         </div>
       </div>
     </section>
   );
 }
-const stack = [
+export const stack = [
   [
     "React",
     react,
@@ -160,7 +154,7 @@ const stack = [
     "Mongoose · Data modeling · Queries",
   ],
 ];
-const toolsets = [
+export const toolsets = [
   [
     "Foundations",
     [
@@ -186,6 +180,59 @@ const toolsets = [
     "AI fundamentals, prompt engineering, responsible AI, project management and problem-solving",
   ],
 ];
+function Education() {
+  const [term, setTerm] = useState(3);
+  return (
+    <section id="education" className="slab">
+      <div className="bound academic">
+        <div>
+          <Index n="02">Academic record</Index>
+          <h2>Education</h2>
+          <div className="progressPlot">
+            <div className="spread">
+              <div className="micro">Semester {count(term + 1)}</div>
+              <span aria-live="polite">
+                {results[term][0]} SGPA &nbsp; / &nbsp; {results[term][1]} CGPA
+              </span>
+            </div>
+            <div className="grades">
+              {results.map(([sgpa], i) => (
+                <button
+                  aria-label={
+                    "S" +
+                    count(i + 1) +
+                    " · Semester " +
+                    (i + 1) +
+                    ", SGPA " +
+                    sgpa
+                  }
+                  key={i}
+                  onClick={() => setTerm(i)}
+                  aria-pressed={term === i}
+                >
+                  <i style={{ height: sgpa * 25 + "%" }} />
+                  <span>S{count(i + 1)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <ol>
+          {education.map(([degree, school, date, score]) => (
+            <li key={degree}>
+              <div className="spread micro">
+                <time>{date}</time>
+                <span>{score}</span>
+              </div>
+              <h3>{degree}</h3>
+              <p>{school}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
 function Skills() {
   const [step, pick] = useState(0);
   const [name, , role, text, tools] = stack[step];
@@ -195,7 +242,7 @@ function Skills() {
       <div className="bound">
         <div className="skillGrid">
           <div>
-            <Index n="02">Expertise</Index>
+            <Index n="03">Expertise</Index>
             <h2>Technical skills</h2>
             <p className="explainer">
               Follow a message through this portfolio’s MERN stack.
@@ -322,7 +369,7 @@ function Experience({ prs }) {
     <section className="slab" id="experience">
       <div className="bound commits">
         <div>
-          <Index n="03">Experience</Index>
+          <Index n="04">Experience</Index>
           <h2>Open source</h2>
           <p>
             Recent fixes I’ve contributed to other developers’ projects. Each
@@ -427,6 +474,7 @@ export function Profile({ prs }) {
   return (
     <>
       <About />
+      <Education />
       <Skills />
       <Experience prs={prs} />
     </>
@@ -441,7 +489,7 @@ const images = {
   O8ZW6C11BBBY: 8,
   "2HZD03X6GYES": 9,
 };
-function Verification({ item }) {
+export function Verification({ item }) {
   return item.link ? (
     <a className="underline" href={item.link} target="_blank" rel="noreferrer">
       {item.link.endsWith("FKB1E7D08WA4")
@@ -522,88 +570,81 @@ function Viewer({ item, close }) {
 }
 export function Archive({ rows }) {
   const [filter, set] = useState("All"),
-    [active, preview] = useState(null),
-    [edges, edge] = useState([true, false]);
-  const rail = useRef();
+    [selected, select] = useState(null),
+    [active, preview] = useState(null);
   const list = rows.filter(
-    (item) => filter === "All" || item.category === filter,
+    (item) => filter === "All" || filter === item.category,
   );
-  function update() {
-    const el = rail.current;
-    edge([
-      el.scrollLeft < 2,
-      el.scrollLeft + el.clientWidth >= el.scrollWidth - 2,
-    ]);
-  }
-  useEffect(() => {
-    const el = rail.current;
-    el.scrollLeft = 0;
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [filter, rows]);
-  function move(dir) {
-    const el = rail.current;
-    if (el.children.length < 2) return;
-    const width = el.children[1].offsetLeft - el.children[0].offsetLeft;
-    el.scrollTo({
-      left: (Math.round(el.scrollLeft / width) + dir) * width,
-      behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
-  }
+  const chosen = list.find((x) => x.title === selected) || list[0];
+  if (!chosen) return null;
   return (
     <section id="certifications" className="slab paper">
       <div className="bound">
-        <Index n="04">Credentials</Index>
-        <div className="spread">
-          <h2>Certifications</h2>
-          <div className="steppers">
-            <button
-              disabled={edges[0]}
-              className="control square"
-              onClick={() => move(-1)}
-              aria-label="Previous certificates"
-            >
-              <ArrowLeft />
-            </button>
-            <button
-              disabled={edges[1]}
-              className="control square"
-              onClick={() => move(1)}
-              aria-label="Next certificates"
-            >
-              <ArrowRight />
-            </button>
-          </div>
-        </div>
+        <Index n="05">Credentials</Index>
+        <h2>
+          Certifications<sup> / {count(rows.length)}</sup>
+        </h2>
         <div className="categories">
           {["All", ...new Set(rows.map((r) => r.category))].map((x) => (
-            <button key={x} onClick={() => set(x)} aria-pressed={filter === x}>
-              {x === "All" ? "All (" + rows.length + ")" : x}
+            <button
+              key={x}
+              onClick={() => {
+                set(x);
+                select(null);
+              }}
+              aria-pressed={filter === x}
+            >
+              {x}
             </button>
           ))}
         </div>
-        <div className="proofRail" ref={rail} onScroll={update}>
-          {list.map((item) => (
-            <article key={item.title}>
-              <button
-                className="proofButton"
-                onClick={() => preview(item)}
-                aria-label={"Open " + item.title + " " + item.issuer}
-                aria-haspopup="dialog"
+        <div className="credentialIndex">
+          <div className="archivePreview">
+            <button
+              className="proofButton"
+              key={chosen.title}
+              onClick={() => preview(chosen)}
+              aria-haspopup="dialog"
+              aria-label={"Open " + chosen.title}
+            >
+              <Certificate item={chosen} />
+              <Maximize2 />
+            </button>
+            <div className="spread">
+              <span className="micro">
+                {chosen.issuer} · {chosen.date}
+              </span>
+              <Verification item={chosen} />
+            </div>
+          </div>
+          <div className="ledger">
+            {list.map((item) => (
+              <article
+                key={item.title}
+                className={chosen === item ? "current" : ""}
               >
-                <Certificate item={item} />
-                <Maximize2 />
-              </button>
-              <div className="micro">
-                {item.issuer} · {item.date}
-              </div>
-              <h3>{item.title}</h3>
-              <Verification item={item} />
-            </article>
-          ))}
+                <button
+                  className="proofRow"
+                  onMouseEnter={() => select(item.title)}
+                  onFocus={() => select(item.title)}
+                  onClick={() => {
+                    select(item.title);
+                    preview(item);
+                  }}
+                  aria-haspopup="dialog"
+                >
+                  <span className="micro">{count(rows.indexOf(item) + 1)}</span>
+                  <span>
+                    <strong>{item.title}</strong>
+                    <small>
+                      {item.issuer} · {item.date}
+                    </small>
+                  </span>
+                  <ArrowUpRight />
+                </button>
+              </article>
+            ))}
+          </div>
         </div>
         {active && <Viewer item={active} close={() => preview(null)} />}
       </div>
@@ -628,7 +669,7 @@ function Clock() {
     </span>
   );
 }
-const offers = [
+export const offers = [
   [
     "Business websites",
     "Give customers a quick way to find your services, check your location and request a quote from a phone.",
@@ -697,7 +738,7 @@ export function Business({ endpoint }) {
       <section id="services" className="slab">
         <div className="bound serviceLayout">
           <div>
-            <Index n="05">What I build</Index>
+            <Index n="06">What I build</Index>
             <h2>Services</h2>
           </div>
           <figure className="artifact">
@@ -755,7 +796,7 @@ export function Business({ endpoint }) {
       <section id="contact" className="slab">
         <div className="bound contact">
           <div>
-            <Index n="06">Contact</Index>
+            <Index n="07">Contact</Index>
             <h2>
               Let’s talk<span>.</span>
             </h2>
@@ -843,6 +884,7 @@ export function End() {
   return (
     <footer className="bound">
       <Logo />
+      <a href="#education">Education</a>
       <a href="#experience">Open source</a>
       <a href="#certifications">Certifications</a>
       <Channel name="WhatsApp" label />

@@ -11,6 +11,7 @@ import Work from "./components/Work";
 import Feedback from "./components/Feedback";
 import "./controls.css";
 import "./edition.css";
+import "./studioNext.css";
 import snapshot from "./services/data.json";
 const endpoint = (import.meta.env.VITE_API_URL || "") + "/api/";
 function Studio() {
@@ -40,7 +41,7 @@ function Studio() {
       <Navigation />
       <Feedback />
       <main>
-        <Opening />
+        <Opening content={content} />
         <Work projects={content.projects} />
         <Profile prs={content.prs} />
         <Archive rows={content.credentials} />

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -168,32 +168,6 @@ function Study({ project, detail, index, close }) {
     </dialog>
   );
 }
-const travel = {
-  start: (dir) => ({
-    opacity: 0,
-    rotateY: dir * 46,
-    x: dir * 62 + "%",
-    z: -390,
-    scale: 0.86,
-  }),
-  center: {
-    opacity: 1,
-    rotateY: 0,
-    x: "0%",
-    z: 0,
-    scale: 1,
-    transition: { duration: 0.68, ease: [0.19, 0.75, 0.17, 1], delay: 0.1 },
-  },
-  end: (dir) => ({
-    opacity: 0,
-    rotateY: -dir * 56,
-    x: -dir * 83 + "%",
-    z: -480,
-    scale: 0.83,
-    transition: { duration: 0.46, ease: [0.55, 0.03, 0.77, 0.5] },
-  }),
-};
-// Only the current slide and its departing neighbor are mounted. Load every layer together.
 function Artwork({ id, detail }) {
   return (
     <span className={"poster art" + id} aria-hidden="true">
@@ -228,31 +202,19 @@ function Artwork({ id, detail }) {
   );
 }
 export default function Work({ projects }) {
-  const [selection, select] = useState({ index: 0, dir: 1 });
+  const [index, select] = useState(0);
   const [studio, setStudio] = useState(true);
   const [show, setShow] = useState(false);
-  const { index, dir } = selection;
+
   const reduce = useReducedMotion();
   const stage = useRef(),
-    strip = useRef(),
     swipe = useRef(null),
     blockClick = useRef(false);
   const project = projects[index],
     detail = details[index],
     count = projects.length;
   const move = (step) =>
-    select((prev) => ({
-      index: (prev.index + step + count) % count,
-      dir: step,
-    }));
-  useEffect(() => {
-    const menu = strip.current,
-      item = menu.children[index];
-    menu.scrollTo({
-      left: item.offsetLeft - (menu.clientWidth - item.offsetWidth) / 2,
-      behavior: reduce ? "instant" : "smooth",
-    });
-  }, [index, reduce]);
+    select((previous) => (previous + step + count) % count);
   useEffect(() => {
     function onKey(e) {
       if (
@@ -300,6 +262,7 @@ export default function Work({ projects }) {
     if (!e.isPrimary || e.button !== 0) return;
     blockClick.current = false;
     swipe.current = [e.clientX, e.clientY];
+    if (e.pointerType === "mouse") e.target.setPointerCapture(e.pointerId);
   }
   function up(e) {
     if (!swipe.current || !e.isPrimary) return;
@@ -322,135 +285,132 @@ export default function Work({ projects }) {
       <div className="bound">
         <div className="workHeader">
           <h2>Selected work</h2>
-          <div className="transport">
-            <span className="counter">
-              <strong>{number(index + 1)}</strong> / {number(count)}
-            </span>
-            <button
-              className="control square"
-              aria-label="Previous project"
-              onClick={() => move(-1)}
-            >
-              <ArrowLeft />
+          <div className="viewMode" role="group" aria-label="Project view">
+            <button aria-pressed={studio} onClick={() => setStudio(true)}>
+              <Camera />
+              Studio
             </button>
-            <button
-              className="control square"
-              aria-label="Next project"
-              onClick={() => move(1)}
-            >
-              <ArrowRight />
+            <button aria-pressed={!studio} onClick={() => setStudio(false)}>
+              <PanelsTopLeft />
+              Interface
             </button>
           </div>
         </div>
-        <div
-          className="exhibition"
-          onPointerDown={down}
-          onPointerUp={up}
-          onPointerCancel={() => (swipe.current = null)}
-          onClickCapture={(e) => {
-            if (blockClick.current && e.detail) {
-              e.preventDefault();
-              e.stopPropagation();
-            }
-            blockClick.current = false;
-          }}
-        >
-          <div className="projectMedia">
+      </div>
+      <div
+        className="runway"
+        onPointerDown={down}
+        onPointerUp={up}
+        onPointerCancel={() => (swipe.current = null)}
+        onClickCapture={(e) => {
+          if (blockClick.current && e.detail) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+          blockClick.current = false;
+        }}
+      >
+        {projects.map((item, i) => {
+          const step =
+            ((i - index + count + Math.floor(count / 2)) % count) -
+            Math.floor(count / 2);
+          const front = step === 0;
+          return (
             <button
-              className="viewport"
-              aria-label={"Open " + project.title + " case study"}
-              aria-haspopup="dialog"
-              onClick={() => setShow(true)}
-              onPointerMove={pan}
+              key={item.repo}
+              tabIndex={front ? 0 : -1}
+              className="panelView"
+              data-slot={step}
+              style={{ "--slot": step }}
+              aria-label={
+                front
+                  ? "Open " + item.title + " case study"
+                  : "Select " + item.title
+              }
+              aria-haspopup={front ? "dialog" : undefined}
+              onClick={() => (front ? setShow(true) : select(i))}
+              onPointerMove={front ? pan : undefined}
               onPointerLeave={reset}
             >
-              <AnimatePresence initial={false} custom={dir}>
-                <motion.span
-                  key={project.repo}
-                  className="flight"
-                  custom={dir}
-                  variants={reduce ? undefined : travel}
-                  initial={reduce ? false : "start"}
-                  animate="center"
-                  exit={reduce ? undefined : "end"}
-                >
-                  {studio ? (
-                    <span className="device" key="studio">
-                      <img
-                        draggable="false"
-                        src={"/studio/" + index + ".webp"}
-                        alt=""
-                        width="1360"
-                        height="850"
-                        loading="lazy"
-                      />
-                      <span className="light" />
-                    </span>
-                  ) : (
-                    <Artwork id={index} detail={detail} />
-                  )}
-                </motion.span>
-              </AnimatePresence>
-              <span className="inspect">
-                <Maximize2 />
-              </span>
+              {studio ? (
+                <span className="device">
+                  <img
+                    draggable="false"
+                    loading="lazy"
+                    src={"/studio/" + i + ".webp"}
+                    width="1360"
+                    height="850"
+                    alt=""
+                  />
+                  <span className="light" />
+                </span>
+              ) : (
+                <Artwork id={i} detail={details[i]} />
+              )}
+              {front && (
+                <span className="inspect">
+                  <Maximize2 />
+                </span>
+              )}
             </button>
-            <div className="viewMode" role="group" aria-label="Project view">
-              <button aria-pressed={studio} onClick={() => setStudio(true)}>
-                <Camera />
-                Studio
-              </button>
-              <button aria-pressed={!studio} onClick={() => setStudio(false)}>
-                <PanelsTopLeft />
-                Interface
-              </button>
-            </div>
+          );
+        })}
+      </div>
+      <div className="bound">
+        <div className="transport">
+          <button
+            className="control square"
+            aria-label="Previous project"
+            onClick={() => move(-1)}
+          >
+            <ArrowLeft />
+          </button>
+          <span className="counter">
+            <strong>{number(index + 1)}</strong> / {number(count)}
+          </span>
+          <div className="projectSteps">
+            {projects.map((p, i) => (
+              <button
+                key={p.repo}
+                aria-label={"Show " + p.title}
+                aria-pressed={i === index}
+                onClick={() => select(i)}
+              />
+            ))}
           </div>
-          <div className="information" aria-live="polite" aria-atomic="true">
-            <div className="description" key={project.repo}>
-              <div className="micro">{detail.type}</div>
-              <h3>
-                {project.title.split(" (")[0]}
-                {index === 1 && <small>Axiom Code</small>}
-              </h3>
-              <p>{project.summary}</p>
-              <Badges project={project} />
-              <p className="condition">
-                {index === 1
-                  ? "Local guest build · Live demo unavailable"
-                  : index === 4
-                    ? "Local dashboard preview · Live sign-in screen only"
-                    : index === 0
-                      ? "Sample data · Demo without persistent storage"
-                      : project.status}
-              </p>
-            </div>
+          <button
+            className="control square"
+            aria-label="Next project"
+            onClick={() => move(1)}
+          >
+            <ArrowRight />
+          </button>
+        </div>
+        <div className="information" aria-live="polite" aria-atomic="true">
+          <div className="description" key={project.repo}>
+            <div className="micro">{detail.type}</div>
+            <h3>
+              {project.title.split(" (")[0]}
+              {index === 1 && <small>Axiom Code</small>}
+            </h3>
+            <p>{project.summary}</p>
+            <Badges project={project} />
+            <p className="condition">
+              {index === 1
+                ? "Local guest build · Live demo unavailable"
+                : index === 4
+                  ? "Local dashboard preview · Live sign-in screen only"
+                  : index === 0
+                    ? "Sample data · Demo without persistent storage"
+                    : project.status}
+            </p>
+          </div>
+          <div className="workLinks">
             <Destinations project={project} />
             <button className="underline" onClick={() => setShow(true)}>
               View case study <ArrowRight />
             </button>
           </div>
-        </div>
-        <div className="selector" ref={strip} aria-label="Choose project">
-          {projects.map((p, i) => (
-            <button
-              key={p.repo}
-              aria-pressed={i === index}
-              onClick={() => select({ dir: i > index ? 1 : -1, index: i })}
-            >
-              <img
-                alt=""
-                loading="lazy"
-                width="112"
-                height="70"
-                src={"/studio/small" + i + ".webp"}
-              />
-              <span>
-                <small className="micro">{number(i + 1)}</small>
-                {p.title.split(" (")[0]}
-              </span>
-            </button>
-          ))}
         </div>
         <a
           className="more"
