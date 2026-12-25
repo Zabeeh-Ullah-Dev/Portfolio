@@ -1,0 +1,22 @@
+[
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1336",
+    "title": "fix(discovery): refuse skipped stack names and report stranded manifests (#1009)",
+    "date": "2026-12-25T14:27:20Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-export/pull/103",
+    "title": "fix(render): include required secret names",
+    "date": "2026-12-25T14:10:32Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1288",
+    "title": "fix(upgrade): quote manual recovery paths (#1108)",
+    "date": "2026-12-24T21:48:35Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1284",
+    "title": "fix(status): keep a ready queue ready when postgres stops (#980)",
+    "date": "2026-12-24T21:37:39Z"
+  }
+]

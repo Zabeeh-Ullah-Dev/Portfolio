@@ -1,0 +1,322 @@
+import { ColorSwitch, Identity } from "./Console";
+import { useLayoutEffect, useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import {
+  ArrowUpRight,
+  ArrowDown,
+  FileDown,
+  Menu,
+  X,
+  MapPin,
+} from "lucide-react";
+import github from "simple-icons/icons/github.svg?raw";
+import whatsapp from "simple-icons/icons/whatsapp.svg?raw";
+import upwork from "simple-icons/icons/upwork.svg?raw";
+import fiverr from "simple-icons/icons/fiverr.svg?raw";
+const linkedin =
+  '<svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.266 2.37 4.266 5.456zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zm1.782 13.019H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg>';
+export const resume = "https://zabeeh-ullah-dev.github.io/zabeeh-ullah-cv/";
+const channels = {
+  GitHub: [github, "https://github.com/Zabeeh-Ullah-Dev"],
+  LinkedIn: [linkedin, "https://www.linkedin.com/in/zabeeh-ullah-1b6094382/"],
+  Upwork: [upwork, "https://www.upwork.com/freelancers/~0179472960fdde189b"],
+  Fiverr: [fiverr, "https://www.fiverr.com/zabeehullah_dev"],
+  WhatsApp: [
+    whatsapp,
+    "https://wa.me/923070509981?text=" +
+      encodeURIComponent(
+        "Hi Zabeeh, I'd like to discuss a web development project with you.",
+      ),
+  ],
+};
+export function Channel({ name, floating = false, label = false }) {
+  const [icon, link] = channels[name];
+  const button = useRef(null);
+  useEffect(() => {
+    if (!floating) return;
+    const el = button.current;
+    let raf;
+    function avoidOverlap() {
+      const box = el.getBoundingClientRect();
+      const obstructs =
+        innerWidth < 1200 &&
+        [box.top + 3, box.top + box.height / 2, box.bottom - 3].some((y) =>
+          document
+            .elementsFromPoint(box.left + 4, y)
+            .some(
+              (item) =>
+                !el.contains(item) &&
+                item.matches(
+                  "a,button,select,input,textarea,.serviceOption p,.proofRail article,.selector,.description p,.change strong,.storyCopy p,.techStory p,.extras p,.contact p",
+                ),
+            ),
+        );
+      el.classList.toggle("blocked", obstructs);
+    }
+    function queue() {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(avoidOverlap);
+    }
+    const observer = new ResizeObserver(queue);
+    observer.observe(document.body);
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+      removeEventListener("scroll", queue);
+      removeEventListener("resize", queue);
+    };
+  }, [floating]);
+  return (
+    <a
+      ref={button}
+      className={"brand " + name + (floating ? " chat" : "")}
+      aria-label={name}
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />
+      {label && (
+        <>
+          {name}
+          <ArrowUpRight />
+        </>
+      )}
+      {floating && <span className="tip">Let’s chat</span>}
+    </a>
+  );
+}
+export function Networks() {
+  return (
+    <div className="networks">
+      {Object.keys(channels).map((name) => (
+        <Channel name={name} key={name} />
+      ))}
+    </div>
+  );
+}
+export function Logo() {
+  return (
+    <a className="monogram" href="#home" aria-label="Zabeeh Ullah home">
+      <img width="80" height="47" alt="ZU" src="/zu.svg" />
+    </a>
+  );
+}
+const items = ["Home", "Projects", "About", "Expertise", "Services", "Contact"];
+export function Navigation() {
+  const [open, setOpen] = useState(false),
+    [current, select] = useState("Home");
+  const toggle = useRef(null);
+  useEffect(() => {
+    const refresh = () => {
+      select(
+        items
+          .filter(
+            (x) =>
+              document.getElementById(x.toLowerCase())?.getBoundingClientRect()
+                .top <
+              innerHeight * 0.32,
+          )
+          .pop() || "Home",
+      );
+    };
+    refresh();
+    window.addEventListener("scroll", refresh, { passive: true });
+    return () => window.removeEventListener("scroll", refresh);
+  }, []);
+  return (
+    <header
+      className={open ? "expanded" : ""}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+          toggle.current.focus();
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onClick={(e) => {
+        if (e.target.closest("a")) setOpen(false);
+      }}
+    >
+      <div className="bound mast">
+        <Logo />
+        <button
+          className="toggle"
+          ref={toggle}
+          aria-label="Menu"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav>
+          {items.map((x) => (
+            <a
+              key={x}
+              aria-current={x === current ? "location" : undefined}
+              href={"#" + x.toLowerCase()}
+            >
+              {x}
+            </a>
+          ))}
+        </nav>
+        <div className="mastActions">
+          <ColorSwitch />
+          <a href="#hire" className="hireLink">
+            Hire Me <ArrowUpRight />
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
+export function Opening() {
+  const ref = useRef();
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia();
+    media.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+        intro
+          .from(".nameplate", { clipPath: "inset(100% 0 0 0)", duration: 0.72 })
+          .from(
+            ".person",
+            {
+              opacity: 0,
+              y: 24,
+              duration: 0.76,
+              clearProps: "transform,translate,opacity",
+            },
+            0.15,
+          )
+          .from(
+            ".introText,.actionLine,.base",
+            {
+              opacity: 0,
+              y: 10,
+              duration: 0.5,
+              stagger: 0.06,
+              clearProps: "transform,opacity",
+            },
+            0.31,
+          );
+      },
+      ref,
+    );
+    media.add(
+      "(prefers-reduced-motion: no-preference) and (min-width: 960px)",
+      () => {
+        const move = gsap.quickTo(".scenery", "y", { duration: 0.45 });
+        function scroll() {
+          if (scrollY <= innerHeight * 1.2) move(scrollY * 0.12);
+        }
+        window.addEventListener("scroll", scroll, { passive: true });
+        return () => window.removeEventListener("scroll", scroll);
+      },
+      ref,
+    );
+    return () => media.revert();
+  }, []);
+  return (
+    <section id="home" ref={ref}>
+      <div className="scenery" />
+      <svg aria-hidden="true" className="mask">
+        <defs>
+          <clipPath id="outline" clipPathUnits="objectBoundingBox">
+            <path
+              transform="scale(.003333333 .0025)"
+              d="M0 287L39 274 71 260 90 239 95 219Q81 197 80 180Q70 186 65 151Q60 122 73 134C60 80 78 42 115 25Q159 5 202 37Q247 70 229 129Q242 127 232 165Q229 180 221 178L216 183Q214 205 206 221L206 241Q214 257 234 261L300 284V400H0Z"
+            />
+          </clipPath>
+        </defs>
+      </svg>
+      <div className="bound stage">
+        <div className="dateline micro">
+          <span>
+            <i />
+            Available for work
+          </span>
+          <span>
+            <MapPin /> Peshawar, Pakistan
+          </span>
+        </div>
+        <h1 aria-label="Zabeeh Ullah" className="nameplate">
+          <svg
+            viewBox="0 0 1200 242"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <text
+              x="0"
+              y="218"
+              textLength="562"
+              lengthAdjust="spacingAndGlyphs"
+            >
+              ZABEEH
+            </text>
+            <text
+              x="682"
+              y="218"
+              textLength="472"
+              lengthAdjust="spacingAndGlyphs"
+            >
+              ULLAH
+            </text>
+            <rect
+              fill="var(--orange)"
+              x="1163"
+              y="182"
+              width="36"
+              height="36"
+            />
+          </svg>
+        </h1>
+        <div className="person">
+          <div className="cutout">
+            <img
+              src="/photo.jpg"
+              alt="Zabeeh Ullah"
+              width="300"
+              height="400"
+              fetchPriority="high"
+            />
+          </div>
+        </div>
+        <div className="introText">
+          <p>
+            Software Engineer <span>&amp;</span>
+            <br />
+            Full-Stack MERN Developer
+          </p>
+          <Identity />
+        </div>
+        <div className="actionLine">
+          <a className="hot" href="#projects">
+            Explore Projects <ArrowDown />
+          </a>
+          <a href="#contact" className="talkLink">
+            Let’s Talk <ArrowUpRight />
+          </a>
+        </div>
+        <div className="base">
+          <Networks />
+          <a href="#projects" className="descend micro">
+            <ArrowDown /> Scroll to explore
+          </a>
+          <a
+            href={resume + "assets/Zabeeh-Ullah-ATS-Resume.pdf"}
+            className="cv"
+          >
+            <FileDown />
+            Download Resume
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

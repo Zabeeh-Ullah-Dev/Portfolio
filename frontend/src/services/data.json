@@ -1,0 +1,153 @@
+{
+  "projects": [
+    {
+      "title": "SlayYourDay",
+      "summary": "An adaptive study coach that turns goals into focus sessions, streaks, points and daily quizzes.",
+      "challenge": "At SLAY HACKS 2026, I tackled a familiar problem. What should you study next when your original plan slips?",
+      "architecture": "A React study desk connects the timer, adaptive plans and quizzes. The Express API supports MongoDB persistence when configured.",
+      "status": "Demo mode \u00b7 No persistent storage",
+      "tags": "React,TypeScript,Express,MongoDB",
+      "image": "/project0.webp",
+      "link": "https://slayyourday.vercel.app",
+      "repo": "https://github.com/Zabeeh-Ullah-Dev/slayyourday"
+    },
+    {
+      "title": "CodeVerse (Axiom Code)",
+      "summary": "Practice C++ and JavaScript with coding games, algorithm visualizers and 200 data structure and algorithm problems.",
+      "challenge": "Students can memorize a loop without seeing how it changes a data structure. Step-by-step visualizations connect the code to the result.",
+      "architecture": "The React frontend runs JavaScript exercises locally and simulates C++. An Express and MongoDB service supports accounts separately.",
+      "status": "Guest version \u00b7 No sign-in or server sync. The deployed build failed to start during testing. Screenshot from local development.",
+      "tags": "React,JavaScript,Express,MongoDB",
+      "image": "/project1.webp",
+      "link": "https://learn-cpp-js-games.vercel.app",
+      "repo": "https://github.com/Zabeeh-Ullah-Dev/learn-cpp-js-games"
+    },
+    {
+      "title": "FixNear",
+      "summary": "Find a plumber, electrician, mechanic or technician by service and neighborhood, then compare prices and reviews.",
+      "challenge": "A long list of providers makes it hard to narrow a search to people nearby.",
+      "architecture": "React filters sample listings and keeps simulated booking requests in the browser. No provider receives a booking.",
+      "status": "Prototype \u00b7 Example providers and reviews",
+      "tags": "React,Vite,Lucide",
+      "image": "/project2.webp",
+      "link": "https://fixnear-flax.vercel.app",
+      "repo": "https://github.com/Zabeeh-Ullah-Dev/FixNear"
+    },
+    {
+      "title": "ExpenseSplit",
+      "summary": "Organize group expenses, record purchases and see who owes money at a glance.",
+      "challenge": "Shared costs get hard to follow when different people pay for meals, rent and travel.",
+      "architecture": "A React dashboard groups expenses and uses Recharts to show spending over time. The demo starts with example browser data.",
+      "status": "Local data \u00b7 No multi-user sync",
+      "tags": "React,Tailwind CSS,Recharts",
+      "image": "/project3.webp",
+      "link": "https://expensesplit-gamma.vercel.app",
+      "repo": "https://github.com/Zabeeh-Ullah-Dev/ExpenseSplit"
+    },
+    {
+      "title": "Exact LMS",
+      "summary": "A learning management system for students, teachers and administrators.",
+      "challenge": "Course materials, deadlines and feedback often live in separate tools. The plan brings them into role-specific workspaces.",
+      "architecture": "The React entry screen is deployed. Planned course, lesson, quiz, assignment and progress modules depend on the Express API and MongoDB configuration.",
+      "status": "Frontend only \u00b7 Authentication and database pending",
+      "tags": "React,Node.js,Express,MongoDB",
+      "image": "/project4.webp",
+      "link": "https://lms-zabeeh.vercel.app",
+      "repo": "https://github.com/Zabeeh-Ullah-Dev/learning-management-system"
+    }
+  ],
+  "credentials": [
+    {
+      "title": "Google Prompting Essentials",
+      "issuer": "Google",
+      "date": "December 2026",
+      "link": "https://coursera.org/verify/specialization/YJPCO9ZZSVN0",
+      "category": "AI"
+    },
+    {
+      "title": "Google Project Management Professional Certificate",
+      "issuer": "Google",
+      "date": "December 2026",
+      "link": "https://coursera.org/verify/professional-cert/YT4F8HA4CP3I",
+      "category": "Project management"
+    },
+    {
+      "title": "McKinsey.org Forward Program",
+      "issuer": "McKinsey & Company",
+      "date": "December 2026",
+      "link": "https://www.credly.com/badges/30960dcc-913a-4922-a436-1a576617336f/linked_in_profile",
+      "category": "Leadership"
+    },
+    {
+      "title": "2026 Aspire Leaders Program",
+      "issuer": "Aspire Institute",
+      "date": "December 2026",
+      "link": "",
+      "category": "Leadership"
+    },
+    {
+      "title": "CCNA: Introduction to Networks",
+      "issuer": "Cisco Networking Academy",
+      "date": "May 2026",
+      "link": "https://www.netacad.com/certificates/?issuanceId=56381ddb-53af-46b2-a0e8-7fa8ed8fc694",
+      "category": "Networking"
+    },
+    {
+      "title": "Google AI Essentials",
+      "issuer": "Google",
+      "date": "November 2026",
+      "link": "https://coursera.org/verify/specialization/0YMT1YDTL3Y6",
+      "category": "AI"
+    },
+    {
+      "title": "Google AI Professional Certificate",
+      "issuer": "Google",
+      "date": "November 2026",
+      "link": "https://coursera.org/verify/professional-cert/FKB1E7D08WA4",
+      "category": "AI"
+    },
+    {
+      "title": "Introduction to AI",
+      "issuer": "Google",
+      "date": "November 2026",
+      "link": "https://coursera.org/verify/EARH3DX840GQ",
+      "category": "AI"
+    },
+    {
+      "title": "WordPress Website Development Course",
+      "issuer": "Coursera",
+      "date": "July 2026",
+      "link": "https://www.coursera.org/account/accomplishments/verify/O8ZW6C11BBBY",
+      "category": "Development"
+    },
+    {
+      "title": "Introduction to HTML, CSS and JavaScript",
+      "issuer": "IBM",
+      "date": "June 2026",
+      "link": "https://www.coursera.org/account/accomplishments/verify/2HZD03X6GYES",
+      "category": "Development"
+    }
+  ],
+  "prs": [
+    {
+      "link": "https://github.com/flisk-sh/flisk-cli/pull/1336",
+      "title": "fix(discovery): refuse skipped stack names and report stranded manifests (#1009)",
+      "date": "2026-12-25T14:27:20Z"
+    },
+    {
+      "link": "https://github.com/flisk-sh/flisk-export/pull/103",
+      "title": "fix(render): include required secret names",
+      "date": "2026-12-25T14:10:32Z"
+    },
+    {
+      "link": "https://github.com/flisk-sh/flisk-cli/pull/1288",
+      "title": "fix(upgrade): quote manual recovery paths (#1108)",
+      "date": "2026-12-24T21:48:35Z"
+    },
+    {
+      "link": "https://github.com/flisk-sh/flisk-cli/pull/1284",
+      "title": "fix(status): keep a ready queue ready when postgres stops (#980)",
+      "date": "2026-12-24T21:37:39Z"
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+@keyframes turnPage {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.storyCopy,
+.techStory,
+.extras > div + div,
+.summary,
+.serviceOption > div,
+.artifact img,
+.zoomProof[open] {
+  animation: turnPage 0.42s ease-out;
+}
+.indexLine,
+.degreeRow,
+.local,
+.local span,
+.spread,
+.steppers,
+.extras,
+.extras > div,
+.extras > div > span,
+.summary > div,
+.artifact figcaption,
+.deskShot figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.indexLine {
+  margin-bottom: 20px;
+}
+.indexLine i {
+  width: 9px;
+  height: 9px;
+  background: var(--orange);
+}
+.studioBio,
+.skillGrid,
+.commits,
+.serviceLayout {
+  display: grid;
+  grid-template-columns: 46% 48%;
+  justify-content: space-between;
+  align-items: center;
+}
+.deskShot {
+  position: relative;
+  overflow: hidden;
+  align-self: stretch;
+  min-height: 44vw;
+  max-height: 850px;
+}
+.deskShot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.deskShot figcaption {
+  position: absolute;
+  bottom: 0;
+  background: var(--ink);
+  padding: 14px 20px 0 0;
+  font: 13px var(--mono);
+}
+.story h2 span,
+.degreeRow svg,
+.deskShot svg,
+.local svg,
+.change.viewing button > svg,
+.serviceOption button[aria-pressed="true"] {
+  color: var(--orange);
+}
+.storyChoices,
+.techTabs,
+.repoFilters {
+  display: flex;
+  margin: 28px 0;
+  gap: clamp(14px, 2vw, 36px);
+  border-bottom: 1px solid var(--rule);
+}
+:is(.storyChoices, .techTabs, .repoFilters, .extras) button {
+  font-weight: 650;
+  font-size: clamp(13px, 1.1vw, 18px);
+  padding: 12px 0;
+  opacity: 0.73;
+  border-bottom: 3px solid transparent;
+}
+:is(.storyChoices, .techTabs, .repoFilters, .extras)
+  button:is([aria-pressed="true"], :hover) {
+  opacity: 1;
+  border-color: var(--orange);
+}
+.storyCopy p:first-child {
+  font-size: clamp(24px, 2.25vw, 44px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin-bottom: 18px;
+}
+.storyCopy p + p,
+.commits p,
+.serviceOption p {
+  color: #c2c2c2;
+  font-size: clamp(16px, 1.22vw, 21px);
+}
+.degreeRow {
+  padding: 20px 0;
+  border-block: 1px solid var(--rule);
+  margin: 26px 0;
+  gap: 18px;
+}
+.degreeRow div:last-child {
+  margin-left: auto;
+  text-align: right;
+}
+.degreeRow svg {
+  width: 32px;
+  height: 32px;
+}
+.degreeRow p,
+.degreeRow small {
+  color: #bbb;
+  font-size: 0.88em;
+}
+.symbolMark,
+.symbolMark svg {
+  display: block;
+  width: 1.35em;
+  height: 1.35em;
+  fill: currentColor;
+}
+.explainer {
+  margin-top: 18px;
+  font-size: clamp(17px, 1.35vw, 23px);
+}
+.techTabs {
+  border-color: var(--ruleD);
+  justify-content: space-between;
+  gap: 6px;
+}
+.techTabs button {
+  gap: 6px;
+}
+.techStory {
+  min-height: 235px;
+}
+.techStory .micro {
+  color: #aa351a;
+}
+.techStory h3 {
+  font-size: clamp(24px, 2.1vw, 40px);
+  letter-spacing: -0.04em;
+  margin: 9px 0;
+}
+.techStory h3 span {
+  color: #63635e;
+  font-weight: 500;
+}
+.techStory strong {
+  display: block;
+  margin: 16px 0 26px;
+  font-size: 14px;
+}
+.machine {
+  background-color: #ebeae4;
+  background-image:
+    linear-gradient(#1111 1px, transparent 1px),
+    linear-gradient(90deg, #1111 1px, transparent 1px);
+  background-size: 5% 5%;
+  border: 1px solid #10101029;
+  position: relative;
+}
+.machine > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 20px;
+}
+.machine > span:last-child {
+  justify-content: end;
+}
+.cutaway {
+  position: relative;
+  aspect-ratio: 1.14;
+  container-type: inline-size;
+}
+.cutaway button {
+  position: absolute;
+  left: 0;
+  top: calc(var(--level) * 18% + 13%);
+  width: 100%;
+  height: 18%;
+  z-index: calc(5 - var(--level));
+}
+.chip {
+  position: absolute;
+  pointer-events: none;
+  width: 39%;
+  aspect-ratio: 1;
+  left: 15%;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0.49) rotate(45deg);
+  border-radius: 7%;
+  background: #252525;
+  color: #fafaf7;
+  border: 1px solid #777;
+  box-shadow:
+    1px 1px #555,
+    2px 2px #444,
+    3px 3px #333,
+    4px 4px #222,
+    5px 5px #111,
+    6px 6px #111,
+    7px 7px #111,
+    8px 8px #111,
+    9px 9px #111,
+    10px 10px #111,
+    11px 11px #111,
+    15px 15px 26px #0005;
+  display: grid;
+  place-items: center;
+  transition: 0.38s;
+}
+.surface {
+  width: 91%;
+  height: 91%;
+  display: grid;
+  place-items: center;
+  border: 1px solid #fff5;
+  border-radius: inherit;
+}
+.surface .symbolMark,
+.surface svg {
+  width: 14cqw;
+  height: 14cqw;
+}
+.cutaway [aria-pressed="true"] .chip {
+  background: var(--orange);
+  color: var(--ink);
+  border-color: #ffae9c;
+  translate: 0 -3cqw;
+  box-shadow:
+    1px 1px #ff896f,
+    2px 2px #ed4322,
+    3px 3px #d63b19,
+    4px 4px #c13312,
+    5px 5px #be3111,
+    6px 6px #b33113,
+    7px 7px #ac2f11,
+    8px 8px #ad3214,
+    9px 9px #ac3114,
+    10px 10px #952913,
+    11px 11px #942b13,
+    15px 15px 27px #0006;
+}
+.cutaway button:hover .chip {
+  left: 17%;
+}
+.callout {
+  position: absolute;
+  right: 4%;
+  width: 26%;
+  text-align: left;
+  font-size: clamp(10px, 2.35cqw, 17px) !important;
+}
+.callout:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 106%;
+  width: 34%;
+  height: 1px;
+  background: currentColor;
+}
+.cutaway [aria-pressed="true"] .callout {
+  color: #a32808;
+}
+.extras {
+  border-top: 1px solid var(--ruleD);
+  margin-top: 50px;
+  padding-top: 24px;
+  gap: 5%;
+}
+.extras > div {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.extras > div:first-child {
+  flex: none;
+}
+.extras p {
+  font-size: 14px;
+}
+.extras span {
+  font-weight: 600;
+}
+.extras span:hover .symbolMark {
+  transform: rotate(-8deg) scale(1.12);
+}
+.extras .symbolMark {
+  transition: 0.25s;
+}
+.commits {
+  align-items: start;
+  grid-template-columns: 40% 53%;
+}
+.commits > div:first-child > p {
+  margin: 20px 0 26px;
+  max-width: 410px;
+}
+.branches {
+  display: block;
+  margin-top: 38px;
+  fill: none;
+  stroke: var(--orange);
+  width: 90%;
+  height: auto;
+  stroke-width: 1;
+  stroke-dasharray: 520;
+  transition: stroke-dashoffset 1.1s;
+}
+.commits:hover .branches {
+  stroke-dashoffset: 1040;
+}
+.commits .repoFilters {
+  margin: 0;
+}
+.change,
+.serviceOption {
+  border-bottom: 1px solid var(--rule);
+}
+.change button,
+.serviceOption button {
+  display: flex;
+  justify-content: start;
+  text-align: left;
+  width: 100%;
+  gap: 20px;
+  padding: 23px 0;
+}
+.change button > svg:last-child,
+.serviceOption button svg {
+  margin-left: auto;
+}
+.change button:hover,
+.serviceOption button:hover {
+  color: #ff937c;
+}
+.change .micro {
+  display: block;
+  color: #bbb;
+  margin-bottom: 7px;
+}
+.change time {
+  margin-left: 12px;
+}
+.change strong,
+.proofRail h3,
+.zoomProof h3 {
+  font-size: clamp(20px, 1.75vw, 34px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.summary {
+  margin: 0 0 26px 40px;
+}
+.summary > div,
+.spread,
+.artifact figcaption {
+  justify-content: space-between;
+}
+.summary > div {
+  margin-top: 22px;
+}
+.delta {
+  font: 13px var(--mono);
+  color: #ff8b76;
+}
+.delta b {
+  color: #97deaf;
+}
+.steppers button:disabled {
+  opacity: 0.32;
+  pointer-events: none;
+}
+.proofRail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 48px) / 3);
+  gap: 24px;
+  position: relative;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding: 5px 0 24px;
+}
+.proofRail article {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.proofButton {
+  width: 100%;
+  aspect-ratio: 1.38;
+  background: #e7e5de;
+  position: relative;
+  overflow: hidden;
+}
+.proofButton img {
+  position: absolute;
+  width: 78%;
+  height: 76%;
+  object-fit: contain;
+  filter: drop-shadow(3px 7px 7px #28221f30);
+  transition: 0.45s;
+}
+.proofButton:hover img {
+  transform: rotate(-3deg) scale(1.11);
+}
+.proofButton > svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: var(--ink);
+  color: white;
+  padding: 11px;
+  width: 42px;
+  height: 42px;
+  transition: 0.3s;
+}
+.proofButton:hover > svg {
+  background: var(--orange);
+  color: black;
+}
+.proofRail .micro {
+  margin: 22px 0 10px;
+  color: #585853;
+}
+.proofRail h3 {
+  margin-bottom: 24px;
+}
+.proofRail article > :last-child {
+  margin-top: auto;
+  font-size: 14px;
+}
+.proofRail :focus-visible {
+  outline-offset: -3px;
+}
+.issuerName {
+  font: clamp(20px, 2vw, 36px)/1.25 var(--display);
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 15%;
+  text-transform: uppercase;
+  text-align: center;
+}
+.issuerName svg {
+  width: 38px;
+  height: 38px;
+}
+dialog.zoomProof {
+  background: var(--chalk);
+  color: var(--ink);
+  padding: 0;
+}
+.zoomProof .spread {
+  padding: 22px;
+  flex-wrap: wrap;
+}
+.zoomProof .spread:first-child {
+  flex-wrap: nowrap;
+}
+.bigImage {
+  background: #e5e3dd;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.bigImage img {
+  max-width: 100%;
+  max-height: 60dvh;
+}
+.serviceLayout {
+  grid-template-columns: 49% 45%;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+}
+.artifact {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+}
+.artifact img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.15;
+  object-fit: cover;
+}
+.artifact figcaption {
+  padding-top: 18px;
+}
+.artifact span {
+  text-align: right;
+}
+.offerList {
+  margin-top: 35px;
+  border-top: 1px solid var(--rule);
+}
+.serviceOption button {
+  font-size: clamp(21px, 2vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.serviceOption > div {
+  margin: 0 6% 25px 36px;
+}
+.serviceOption p {
+  margin-bottom: 18px;
+}
+#contact h2 {
+  font-size: clamp(68px, 9.1vw, 170px);
+}
+.local {
+  margin: 34px 0;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+#contact input,
+#contact select,
+#contact textarea {
+  background: none;
+  border-bottom: 1px solid #888;
+  padding: 11px 0;
+}
+#contact option {
+  background: #181818;
+}
+#contact label:focus-within {
+  color: #ff846a;
+}
+#contact small {
+  font: 13px var(--mono);
+  color: #bbb;
+}
+#contact form {
+  padding: clamp(22px, 3vw, 54px);
+  background: #1c1c1c;
+  border-top: 3px solid var(--orange);
+}
+#contact [role]:empty {
+  display: none;
+}
+@media (max-width: 1050px) {
+  .techTabs button {
+    flex-direction: column;
+  }
+  .extras {
+    align-items: start;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .proofRail {
+    grid-auto-columns: calc(50% - 12px);
+  }
+}
+@media (max-width: 850px) {
+  .studioBio,
+  .commits,
+  .skillGrid,
+  .serviceLayout {
+    grid-template-columns: 100%;
+    gap: 32px;
+  }
+  .deskShot {
+    aspect-ratio: 1.65;
+    min-height: auto;
+    width: 100%;
+  }
+  .machine {
+    width: min(100%, 530px);
+    justify-self: center;
+  }
+  .artifact {
+    grid-area: auto;
+  }
+  .artifact img {
+    aspect-ratio: 1.65;
+  }
+  .offerList {
+    margin: 0;
+  }
+  .branches {
+    display: none;
+  }
+  .techStory {
+    min-height: 0;
+  }
+  .change button,
+  .serviceOption button {
+    gap: 12px;
+    padding: 18px 0;
+  }
+  .summary,
+  .serviceOption > div {
+    margin-left: 0;
+  }
+  .techTabs button {
+    flex: 1;
+  }
+}
+@media (max-width: 620px) {
+  #certifications h2 {
+    font-size: 13vw;
+  }
+  #certifications .bound > .spread {
+    align-items: start;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .proofRail {
+    grid-auto-columns: 100%;
+  }
+  .extras > div {
+    gap: 14px;
+  }
+  .degreeRow {
+    gap: 9px;
+    font-size: 14px;
+  }
+  .change .micro,
+  .artifact .micro {
+    font-size: 10px;
+  }
+  .change time {
+    display: block;
+    margin-left: 0;
+  }
+  .local {
+    gap: 12px;
+  }
+  .machine > span {
+    margin: 12px;
+    font-size: 10px;
+  }
+  .techTabs button {
+    font-size: 12px;
+  }
+  #expertise h2 {
+    font-size: 14vw;
+  }
+}
+.cutaway button:not(:first-child) .surface .symbolMark {
+  transform: rotate(-45deg) translateY(4cqw) rotate(45deg) scale(0.82);
+}
+@media (max-width: 620px) {
+  .storyChoices button,
+  .repoFilters button,
+  .extras button,
+  .categories button {
+    min-height: 44px;
+  }
+  #certifications .categories button {
+    min-height: 42px;
+  }
+  .artifact img {
+    aspect-ratio: 1.4;
+  }
+  .techTabs button {
+    padding: 8px 0;
+  }
+}

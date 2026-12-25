@@ -1,0 +1,341 @@
+/* Shared action surface. Keep opening measurements inherited from studio.css. */
+.control,
+.hot,
+.hireLink,
+.talkLink,
+.hire .brand,
+.categories button,
+.toggle {
+  --fill: var(--ink);
+  --on: white;
+  isolation: isolate;
+  position: relative;
+  border-radius: 5px;
+  overflow: hidden;
+  text-decoration: none;
+}
+.control,
+.categories button {
+  border: 1px solid #10101066;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 18px;
+  min-height: 47px;
+  gap: 12px;
+}
+.control.solid,
+.control[aria-pressed="true"],
+.categories button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+  --fill: var(--orange);
+  --on: var(--ink);
+  border-color: var(--ink);
+}
+.control.square {
+  width: 48px;
+  padding: 0;
+  min-height: 48px;
+  flex-shrink: 0;
+}
+.control.square svg {
+  width: 23px;
+  height: 23px;
+}
+.switches .control,
+.categories button {
+  padding: 8px 14px;
+  min-height: 38px;
+}
+.hireLink,
+.talkLink,
+.hot,
+.toggle {
+  --fill: var(--chalk);
+  --on: var(--ink);
+}
+.hot {
+  font-weight: 750;
+  box-shadow: inset 0 0 0 1px #10101022;
+}
+.hot svg {
+  stroke-width: 2.1;
+}
+.talkLink {
+  overflow: visible;
+}
+.talkLink::after {
+  content: "";
+  position: absolute;
+  inset: 0 -11px;
+  border: 1px solid #fff7;
+  border-radius: 5px;
+  pointer-events: none;
+}
+:is(
+  .control,
+  .hot,
+  .hireLink,
+  .talkLink,
+  .hire .brand,
+  .categories button,
+  .toggle
+)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fill);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: -1;
+}
+.talkLink:before {
+  inset: 0 -11px;
+  border-radius: 5px;
+}
+:is(a, button) svg {
+  transition:
+    translate 0.27s,
+    scale 0.27s,
+    color 0.24s;
+}
+:is(
+  .control,
+  .hireLink,
+  .hot,
+  .talkLink,
+  .hire .brand,
+  .networks a,
+  .underline,
+  .more,
+  .cv
+) {
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition:
+    color 0.24s,
+    border-color 0.25s,
+    translate 0.22s ease-out,
+    scale 0.14s,
+    background-color 0.25s;
+}
+.underline,
+.more {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid #8889;
+}
+.underline::before,
+.more::before {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: 0;
+  transition: transform 0.35s;
+}
+#projects .more {
+  font-size: 14px;
+}
+.folders button,
+.offer button {
+  position: relative;
+  transition:
+    padding 0.29s,
+    color 0.29s;
+}
+.folders button[aria-pressed="true"] {
+  padding-inline: 14px;
+  background: #ebeae4;
+  border-left: 3px solid var(--orange);
+}
+.offer [aria-expanded="true"] span {
+  font-weight: 600;
+}
+.offer button:hover,
+.offer button:focus-visible {
+  padding-left: 8px;
+}
+.diagram button {
+  transition:
+    transform 0.36s,
+    background-color 0.26s,
+    box-shadow 0.3s;
+  position: relative;
+}
+.diagram button:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: 84%;
+  top: 100%;
+  width: 3px;
+  height: 24px;
+  background: #141414;
+  pointer-events: none;
+}
+.diagram button[data-passed="true"]:after,
+.diagram button[aria-pressed="true"]:after {
+  background: var(--orange);
+}
+.diagram button[aria-pressed="true"] span:first-child svg {
+  animation: trace 0.54s ease-out;
+}
+@keyframes trace {
+  0% {
+    transform: scale(0.65) rotate(-18deg);
+  }
+  70% {
+    transform: scale(1.08) rotate(4deg);
+  }
+}
+.proof {
+  animation: pick 0.4s ease-out;
+  overflow: hidden;
+}
+.proof img {
+  transition: transform 0.5s cubic-bezier(0.18, 0.72, 0.21, 1);
+}
+@keyframes pick {
+  from {
+    opacity: 0.38;
+    transform: translateY(8px);
+  }
+}
+@media (hover: hover) {
+  :is(
+    .control,
+    .hot,
+    .hireLink,
+    .talkLink,
+    .hire .brand,
+    .categories button,
+    .toggle
+  ):hover {
+    color: var(--on);
+    border-color: var(--fill);
+    background-color: transparent;
+  }
+  .hot:hover {
+    background-color: var(--orange);
+  }
+  .control.solid:hover,
+  .control[aria-pressed="true"]:hover,
+  .categories button[aria-pressed="true"]:hover {
+    background-color: var(--ink);
+  }
+  :is(
+      .control,
+      .hot,
+      .hireLink,
+      .talkLink,
+      .hire .brand,
+      .categories button,
+      .toggle
+    ):hover::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  :is(.hireLink, .talkLink):hover svg {
+    color: var(--ink);
+  }
+  :is(
+      .control,
+      .hot,
+      .hireLink,
+      .talkLink,
+      .hire .brand,
+      .underline,
+      .more
+    ):hover
+    .lucide-arrow-up-right {
+    translate: 2px -2px;
+  }
+  .hot:hover svg,
+  .control:hover .lucide-arrow-right,
+  .underline:hover .lucide-arrow-right {
+    translate: 3px 0;
+  }
+  .control:hover .lucide-arrow-left {
+    translate: -3px 0;
+  }
+  .cv:hover svg,
+  .descend:hover svg {
+    translate: 0 3px;
+  }
+  .networks a:hover svg {
+    translate: 0 -2px;
+    scale: 1.09;
+  }
+  .underline:hover::before,
+  .more:hover::before {
+    transform: scaleX(1);
+  }
+  .folders button:hover {
+    padding-left: 14px;
+  }
+  .proof:hover img {
+    transform: scale(1.045);
+  }
+}
+:is(button, a):active:not(.viewport, .monogram) {
+  scale: 0.97;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+@media (max-width: 640px) {
+  .transport .control.square {
+    width: 35px;
+    min-height: 37px;
+  }
+  .control.square svg {
+    width: 18px;
+  }
+  .switches .control,
+  .categories button {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+  .control {
+    padding-inline: 14px;
+    gap: 8px;
+  }
+  .outlets {
+    gap: 9px;
+  }
+  .talkLink::before,
+  .talkLink::after {
+    inset: 0 -8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(a, button) svg,
+  .proof:hover img,
+  .folders button:hover,
+  .offer button:hover {
+    translate: none !important;
+    scale: 1 !important;
+  }
+  .proof:hover img {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .diagram button[aria-pressed="true"]:not(:last-child):after {
+    transform-origin: top;
+    animation: wire 0.46s ease-out;
+  }
+  @keyframes wire {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+}
