@@ -60,14 +60,14 @@
     {
       "title": "Google Prompting Essentials",
       "issuer": "Google",
-      "date": "December 2026",
+      "date": "Dec 24, 2026",
       "link": "https://coursera.org/verify/specialization/YJPCO9ZZSVN0",
       "category": "AI"
     },
     {
       "title": "Google Project Management Professional Certificate",
       "issuer": "Google",
-      "date": "December 2026",
+      "date": "Dec 25, 2026",
       "link": "https://coursera.org/verify/professional-cert/YT4F8HA4CP3I",
       "category": "Project management"
     },
@@ -88,28 +88,35 @@
     {
       "title": "CCNA: Introduction to Networks",
       "issuer": "Cisco Networking Academy",
-      "date": "May 2026",
+      "date": "May 22, 2026",
       "link": "https://www.netacad.com/certificates/?issuanceId=56381ddb-53af-46b2-a0e8-7fa8ed8fc694",
       "category": "Networking"
     },
     {
       "title": "Google AI Essentials",
       "issuer": "Google",
-      "date": "November 2026",
+      "date": "Nov 11, 2026",
       "link": "https://coursera.org/verify/specialization/0YMT1YDTL3Y6",
       "category": "AI"
     },
     {
       "title": "Google AI Professional Certificate",
       "issuer": "Google",
-      "date": "November 2026",
-      "link": "https://coursera.org/verify/professional-cert/FKB1E7D08WA4",
+      "date": "Nov 9, 2026",
+      "link": "https://coursera.org/verify/professional-cert/FKB1E7DO8WA4",
+      "category": "AI"
+    },
+    {
+      "title": "AI Fundamentals",
+      "issuer": "Google",
+      "date": "Nov 4, 2026",
+      "link": "https://coursera.org/verify/ZFNI8J40W2IW",
       "category": "AI"
     },
     {
       "title": "Introduction to AI",
       "issuer": "Google",
-      "date": "November 2026",
+      "date": "Nov 3, 2026",
       "link": "https://coursera.org/verify/EARH3DX840GQ",
       "category": "AI"
     },

@@ -276,7 +276,7 @@ export default function Work({ projects }) {
   }
   return (
     <section
-      className="paper slab"
+      className="slab showFloor"
       id="projects"
       aria-label="Selected projects"
       aria-roledescription="carousel"
@@ -284,7 +284,9 @@ export default function Work({ projects }) {
     >
       <div className="bound">
         <div className="workHeader">
-          <h2>Selected work</h2>
+          <div className="indexLine micro">
+            <i /> Selected work
+          </div>
           <div className="viewMode" role="group" aria-label="Project view">
             <button aria-pressed={studio} onClick={() => setStudio(true)}>
               <Camera />
@@ -296,6 +298,9 @@ export default function Work({ projects }) {
             </button>
           </div>
         </div>
+      </div>
+      <div className="projectBill" key={project.repo}>
+        <h2>{project.title.split(" (")[0]}</h2>
       </div>
       <div
         className="runway"
@@ -388,11 +393,11 @@ export default function Work({ projects }) {
         </div>
         <div className="information" aria-live="polite" aria-atomic="true">
           <div className="description" key={project.repo}>
-            <div className="micro">{detail.type}</div>
-            <h3>
-              {project.title.split(" (")[0]}
-              {index === 1 && <small>Axiom Code</small>}
-            </h3>
+            <div className="micro">
+              {index === 1 ? "Axiom Code / " : ""}
+              {detail.type}
+            </div>
+
             <p>{project.summary}</p>
             <Badges project={project} />
             <p className="condition">

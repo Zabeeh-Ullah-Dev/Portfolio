@@ -6,8 +6,9 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowDown,
-  Plus,
-  Minus,
+  LayoutGrid,
+  List,
+  Check,
   FileText,
   GraduationCap,
   GitMerge,
@@ -15,7 +16,6 @@ import {
   Clock3,
   Maximize2,
   X,
-  MousePointer2,
 } from "lucide-react";
 import { Channel, Logo, Networks, resume } from "./Opening";
 import mongo from "simple-icons/icons/mongodb.svg?raw";
@@ -64,61 +64,66 @@ function About() {
   const [view, setView] = useState(0);
   const reduced = useReducedMotion();
   return (
-    <section className="slab" id="about">
-      <div className="bound studioBio">
-        <figure className="deskShot">
-          <motion.img
-            loading="lazy"
-            initial={reduced ? false : { scale: 1.08 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2 }}
-            width="1440"
-            height="960"
-            src="/desk.webp"
-            alt="An illustrated studio scene with a monitor and keyboard in orange light"
-          />
-          <figcaption>
+    <section className="paper slab" id="about">
+      <div className="bound">
+        <div className="bioTop">
+          <Index n="01">About me</Index>
+          <span className="micro">
             <MapPin />
             Peshawar, Pakistan
-          </figcaption>
-        </figure>
-        <div className="story">
-          <Index n="01">Profile</Index>
-          <h2>
-            About me<span>.</span>
-          </h2>
-          <div className="storyChoices">
-            {chapters.map(([name], i) => (
-              <button
-                key={name}
-                aria-pressed={i === view}
-                onClick={() => setView(i)}
-              >
-                {name}
-              </button>
-            ))}
+          </span>
+        </div>
+        <div className="bioFeature">
+          <div>
+            <h2>
+              Behind
+              <br />
+              the code<span>.</span>
+            </h2>
+            <div className="storyChoices">
+              {chapters.map(([name], i) => (
+                <button
+                  key={name}
+                  aria-pressed={i === view}
+                  onClick={() => setView(i)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+            <div className="storyCopy" aria-live="polite" key={view}>
+              <p>{chapters[view][1]}</p>
+              <p>{chapters[view][2]}</p>
+            </div>
+            <div className="quickJump">
+              <a className="underline" href={resume}>
+                <FileText />
+                Online résumé
+                <ArrowUpRight />
+              </a>
+              <a className="underline" href="#education">
+                <GraduationCap />
+                Education
+                <ArrowDown />
+              </a>
+            </div>
           </div>
-          <div className="storyCopy" aria-live="polite" key={view}>
-            <p>{chapters[view][1]}</p>
-            <p>{chapters[view][2]}</p>
-          </div>
-          <div className="quickJump">
-            <a href="#education" className="underline">
-              <GraduationCap />
-              Education
-              <ArrowDown />
-            </a>
-            <a href="#certifications" className="underline">
-              Certifications
-              <ArrowDown />
-            </a>
-            <a href={resume} className="underline">
-              <FileText />
-              Online résumé
-              <ArrowUpRight />
-            </a>
-          </div>
+          <figure className="studioImage">
+            <motion.img
+              loading="lazy"
+              initial={reduced ? false : { scale: 1.13 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.4 }}
+              src="/desk.webp"
+              width="1440"
+              height="960"
+              alt="Studio illustration with a monitor and desk in side light"
+            />
+            <figcaption className="micro">
+              <Clock />
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -182,121 +187,124 @@ export const toolsets = [
 ];
 function Education() {
   const [term, setTerm] = useState(3);
+  const y = (v) => 150 - (v - 3) * 130;
   return (
-    <section id="education" className="slab">
-      <div className="bound academic">
-        <div>
-          <Index n="02">Academic record</Index>
+    <section className="paper slab" id="education">
+      <div className="bound">
+        <Index n="02">Academic record</Index>
+        <div className="spread">
           <h2>Education</h2>
-          <div className="progressPlot">
-            <div className="spread">
-              <div className="micro">Semester {count(term + 1)}</div>
-              <span aria-live="polite">
-                {results[term][0]} SGPA &nbsp; / &nbsp; {results[term][1]} CGPA
-              </span>
-            </div>
-            <div className="grades">
-              {results.map(([sgpa], i) => (
-                <button
-                  aria-label={
-                    "S" +
-                    count(i + 1) +
-                    " · Semester " +
-                    (i + 1) +
-                    ", SGPA " +
-                    sgpa
-                  }
-                  key={i}
-                  onClick={() => setTerm(i)}
-                  aria-pressed={term === i}
-                >
-                  <i style={{ height: sgpa * 25 + "%" }} />
-                  <span>S{count(i + 1)}</span>
-                </button>
-              ))}
-            </div>
-          </div>
+          <a href="#certifications" className="underline">
+            Credentials <ArrowDown />
+          </a>
         </div>
-        <ol>
+        <ol className="journey">
           {education.map(([degree, school, date, score]) => (
             <li key={degree}>
-              <div className="spread micro">
-                <time>{date}</time>
-                <span>{score}</span>
-              </div>
+              <time className="micro">{date}</time>
               <h3>{degree}</h3>
               <p>{school}</p>
+              <b>{score}</b>
             </li>
           ))}
         </ol>
+        <div className="transcript">
+          <div>
+            <div className="micro">BS Computer Science</div>
+            <h3>Semester {count(term + 1)}</h3>
+            <div className="marks" aria-live="polite">
+              <span>
+                {results[term][0]} <small>SGPA</small>
+              </span>
+              <span>
+                {results[term][1]} <small>CGPA</small>
+              </span>
+            </div>
+          </div>
+          <div className="grades">
+            <svg
+              viewBox="0 0 600 165"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              {[20, 85, 150].map((pos) => (
+                <path key={pos} d={"M0 " + pos + " H600"} stroke="#ffffff25" />
+              ))}
+              <polyline
+                fill="none"
+                points={results
+                  .map(([score], i) => 75 + 150 * i + "," + y(score))
+                  .join(" ")}
+                pathLength="1"
+              />
+            </svg>
+            {results.map(([sgpa], i) => (
+              <button
+                aria-label={
+                  "S" +
+                  count(i + 1) +
+                  " · Semester " +
+                  (i + 1) +
+                  ", SGPA " +
+                  sgpa
+                }
+                key={i}
+                onClick={() => setTerm(i)}
+                aria-pressed={term === i}
+              >
+                <i style={{ top: y(sgpa) / 1.65 + "%" }} />
+                <span>S{count(i + 1)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 function Skills() {
   const [step, pick] = useState(0);
-  const [name, , role, text, tools] = stack[step];
+  const [name, mark, role, text, tools] = stack[step];
   const [set, change] = useState(1);
   return (
-    <section className="paper slab" id="expertise">
+    <section className="slab" id="expertise">
       <div className="bound">
-        <div className="skillGrid">
-          <div>
-            <Index n="03">Expertise</Index>
-            <h2>Technical skills</h2>
-            <p className="explainer">
-              Follow a message through this portfolio’s MERN stack.
-            </p>
-            <div className="techTabs">
-              {stack.map(([label, mark], i) => (
-                <button
-                  key={label}
-                  aria-pressed={step === i}
-                  onClick={() => pick(i)}
-                >
-                  <SymbolMark icon={mark} />
-                  {label}
-                </button>
-              ))}
-            </div>
-            <div className="techStory" key={name} aria-live="polite">
-              <div className="micro">Step {count(step + 1)} / 04</div>
-              <h3>
-                {name} <span>— {role}</span>
-              </h3>
-              <p>{text}</p>
-              <strong>{tools}</strong>
-            </div>
-            <button className="underline" onClick={() => pick((step + 1) % 4)}>
-              {step === 3 ? "Start again" : "Next step"}
-              <ArrowRight />
+        <Index n="03">Expertise</Index>
+        <div className="engineHead">
+          <h2>Technical skills</h2>
+          <p>
+            Follow your message from the contact form to the database. Select a
+            layer to see how it works.
+          </p>
+        </div>
+        <div className="signalMap">
+          {stack.map(([label, icon, part], i) => (
+            <button
+              key={label}
+              aria-pressed={step === i}
+              onClick={() => pick(i)}
+            >
+              <span className="micro">
+                {count(i + 1)} / {part}
+              </span>
+              <SymbolMark icon={icon} />
+              <strong>{label}</strong>
             </button>
+          ))}
+        </div>
+        <div className="explain">
+          <div key={name} aria-live="polite">
+            <h3>
+              <SymbolMark icon={mark} />
+              {name}
+            </h3>
+            <p>{text}</p>
+            <small>{tools}</small>
           </div>
-          <div className="machine">
-            <span className="micro">MERN / request flow</span>
-            <div className="cutaway" aria-label="Select a stack layer">
-              {stack.map(([title, mark, part], i) => (
-                <button
-                  key={title}
-                  style={{ "--level": i }}
-                  onClick={() => pick(i)}
-                  aria-label={part + " — Explore " + title}
-                  aria-pressed={i === step}
-                >
-                  <span className="chip">
-                    <span className="surface">
-                      <SymbolMark icon={mark} />
-                    </span>
-                  </span>
-                  <span className="callout micro">{part}</span>
-                </button>
-              ))}
-            </div>
-            <span className="micro">
-              <MousePointer2 />
-              Select a layer
-            </span>
-          </div>
+          <button className="underline" onClick={() => pick((step + 1) % 4)}>
+            {step === 3 ? "Start again" : "Next step"}
+            <ArrowRight />
+          </button>
         </div>
         <div className="extras">
           <div>
@@ -359,112 +367,84 @@ function Experience({ prs }) {
   const [selected, set] = useState("");
   const repo = (pr) => pr.link.split("/").slice(3, 5).join("/");
   const list = prs.filter((pr) => filter === "All" || repo(pr) === filter);
-  const active =
-    selected === "none"
-      ? null
-      : list.some((pr) => pr.link === selected)
-        ? selected
-        : list[0]?.link;
+  const active = list.find((p) => p.link === selected) || list[0];
+  if (!active) return null;
+  const number = (p) => p.link.split("/").pop();
+  const info = (p) => contributions[repo(p) + "/" + number(p)];
+  const current = info(active);
   return (
-    <section className="slab" id="experience">
-      <div className="bound commits">
-        <div>
-          <Index n="04">Experience</Index>
+    <section className="slab paper" id="experience">
+      <div className="bound">
+        <Index n="04">Experience</Index>
+        <div className="spread">
           <h2>Open source</h2>
-          <p>
-            Recent fixes I’ve contributed to other developers’ projects. Each
-            entry links to the merged pull request.
-          </p>
           <a className="underline" href="https://github.com/Zabeeh-Ullah-Dev">
-            <SymbolMark icon={github} /> GitHub profile <ArrowUpRight />
+            <SymbolMark icon={github} />
+            GitHub
+            <ArrowUpRight />
           </a>
-          <svg className="branches" viewBox="0 0 450 150" aria-hidden="true">
-            {Array.from({ length: 13 }, (_, i) => (
-              <path
-                key={i}
-                d={
-                  "M0 " +
-                  (25 + i * 7) +
-                  " H70 C150 " +
-                  (25 + i * 7) +
-                  " 125 " +
-                  (118 - i * 7) +
-                  " 200 " +
-                  (118 - i * 7) +
-                  " H235 C300 " +
-                  (118 - i * 7) +
-                  " 290 " +
-                  (18 + i * 9) +
-                  " 370 " +
-                  (18 + i * 9) +
-                  " H450"
-                }
-              />
-            ))}
-          </svg>
         </div>
-        <div>
-          <div className="repoFilters">
-            {["All", ...new Set(prs.map(repo))].map((label) => (
+        <div className="repoFilters">
+          {["All", ...new Set(prs.map(repo))].map((label) => (
+            <button
+              key={label}
+              aria-pressed={label === filter}
+              onClick={() => {
+                filterBy(label);
+                set("");
+              }}
+            >
+              {label === "All" ? "All repositories" : label.split("/")[1]}
+            </button>
+          ))}
+        </div>
+        <div className="commits">
+          <div className="patchList">
+            {list.map((pr) => (
               <button
-                key={label}
-                aria-pressed={filter === label}
-                onClick={() => {
-                  filterBy(label);
-                  set("");
-                }}
+                key={pr.link}
+                aria-pressed={pr === active}
+                onClick={() => set(pr.link)}
               >
-                {label === "All" ? "All repos" : label.split("/")[1]}
+                <GitMerge />
+                <span>
+                  <small>
+                    {repo(pr)} #{number(pr)}
+                  </small>
+                  <strong>{info(pr)?.[0] || pr.title}</strong>
+                </span>
+                <ArrowRight />
               </button>
             ))}
           </div>
-          {list.map((pr) => {
-            const number = pr.link.split("/").pop();
-            const info = contributions[repo(pr) + "/" + number];
-            const opened = active === pr.link;
-            return (
-              <article
-                key={pr.link}
-                className={"change " + (opened ? "viewing" : "")}
-              >
-                <button
-                  aria-expanded={opened}
-                  onClick={() => set(opened ? "none" : pr.link)}
-                >
-                  <GitMerge />
-                  <span>
-                    <span className="micro">
-                      {repo(pr)} #{number} <time>{pr.date.slice(0, 10)}</time>
-                    </span>
-                    <strong>{info?.[0] || pr.title}</strong>
-                  </span>
-                  {opened ? <Minus /> : <Plus />}
-                </button>
-                {opened && (
-                  <div className="summary">
-                    <p>
-                      {info?.[1] ||
-                        "Merged into " +
-                          repo(pr) +
-                          " on " +
-                          pr.date.slice(0, 10) +
-                          "."}
-                    </p>
-                    <div>
-                      {info && (
-                        <span className="delta">
-                          {info[2]} files <b>+{info[3]}</b> −{info[4]}
-                        </span>
-                      )}
-                      <a href={pr.link} className="underline" title={pr.title}>
-                        View PR <ArrowUpRight />
-                      </a>
-                    </div>
-                  </div>
-                )}
-              </article>
-            );
-          })}
+          <article className="diff" key={active.link} aria-live="polite">
+            <div className="micro">
+              <Check />
+              Merged · {active.date.slice(0, 10)}
+            </div>
+            <h3>{current?.[0] || active.title}</h3>
+            <p>{current?.[1] || repo(active) + " #" + number(active)}</p>
+            {current && (
+              <div className="changeBar">
+                <div>
+                  <i
+                    style={{
+                      width:
+                        (current[3] / (current[3] + current[4])) * 100 + "%",
+                    }}
+                  />
+                </div>
+                <small>
+                  {current[2]} files changed &nbsp; +{current[3]} / −
+                  {current[4]}
+                </small>
+              </div>
+            )}
+            <a className="underline" href={active.link} title={active.title}>
+              View pull request
+              <ArrowUpRight />
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -480,23 +460,25 @@ export function Profile({ prs }) {
     </>
   );
 }
-const images = {
-  YJPCO9ZZSVN0: 0,
-  YT4F8HA4CP3I: 1,
-  linked_in_profile: 2,
-  "0YMT1YDTL3Y6": 5,
-  EARH3DX840GQ: 7,
-  O8ZW6C11BBBY: 8,
-  "2HZD03X6GYES": 9,
+export const images = {
+  "Google Prompting Essentials": 0,
+  "Google Project Management Professional Certificate": 1,
+  "McKinsey.org Forward Program": 2,
+  "2026 Aspire Leaders Program": 3,
+  "CCNA: Introduction to Networks": 4,
+  "Google AI Essentials": 5,
+  "Google AI Professional Certificate": 6,
+  "Introduction to AI": 7,
+  "WordPress Website Development Course": 8,
+  "Introduction to HTML, CSS and JavaScript": 9,
+  "AI Fundamentals": 10,
 };
 export function Verification({ item }) {
   return item.link ? (
     <a className="underline" href={item.link} target="_blank" rel="noreferrer">
-      {item.link.endsWith("FKB1E7D08WA4")
-        ? "Verification unavailable"
-        : item.issuer.startsWith("Cisco")
-          ? "Verify with Cisco sign-in"
-          : "Verify credential"}{" "}
+      {item.issuer.startsWith("Cisco")
+        ? "Verify with Cisco sign-in"
+        : "Verify credential"}
       <ArrowUpRight />
     </a>
   ) : (
@@ -504,27 +486,24 @@ export function Verification({ item }) {
   );
 }
 function Certificate({ item, big = false }) {
-  const img = images[(item.link || "").split("/").pop()];
-  return img !== undefined ? (
-    <img
-      loading="lazy"
-      alt={item.title + " preview"}
-      src={
-        big ? "/credentials/" + img + ".webp" : "/certificate" + img + ".webp"
-      }
-    />
+  const id = images[item.title];
+  return id === undefined ? (
+    <span>{item.issuer}</span>
   ) : (
-    <span className="issuerName">
-      <FileText />
-      {item.issuer}
-    </span>
+    <img
+      loading={big ? "eager" : "lazy"}
+      alt={big ? item.title + " — Zabeeh Ullah" : ""}
+      src={(big ? "/credentials/" : "/certificate") + id + ".webp"}
+    />
   );
 }
-function Viewer({ item, close }) {
+function Viewer({ list, index, select, close }) {
   const ref = useRef();
+  const item = list[index];
+  const move = (n) => select((index + n + list.length) % list.length);
   useEffect(() => {
-    const dialog = ref.current;
-    const trigger = document.activeElement;
+    const dialog = ref.current,
+      trigger = document.activeElement;
     dialog.showModal();
     return () => {
       dialog.close();
@@ -540,13 +519,17 @@ function Viewer({ item, close }) {
       onClick={(e) => {
         if (e.target === ref.current) close();
       }}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") move(1);
+        if (e.key === "ArrowLeft") move(-1);
+      }}
     >
-      <div>
+      <div className="proofViewer">
         <div className="spread">
-          <div>
-            <p className="micro">
-              {item.category} / {item.date}
-            </p>
+          <div aria-live="polite">
+            <div className="micro">
+              {item.issuer} · {item.date}
+            </div>
             <h3 id="credentialName">{item.title}</h3>
           </div>
           <button
@@ -557,11 +540,36 @@ function Viewer({ item, close }) {
             <X />
           </button>
         </div>
-        <div className="bigImage">
+        <a
+          className="bigImage"
+          key={item.title}
+          href={"/credentials/" + images[item.title] + ".webp"}
+          aria-label="Open full-resolution image"
+          target="_blank"
+          rel="noreferrer"
+        >
           <Certificate item={item} big />
-        </div>
-        <div className="spread">
-          <b>{item.issuer}</b>
+        </a>
+        <div className="spread proofFoot">
+          {list.length > 1 && (
+            <div>
+              <button
+                className="control square"
+                aria-label="Previous certificate"
+                onClick={() => move(-1)}
+              >
+                <ArrowLeft />
+              </button>
+              {count(index + 1)} / {count(list.length)}
+              <button
+                className="control square"
+                aria-label="Next certificate"
+                onClick={() => move(1)}
+              >
+                <ArrowRight />
+              </button>
+            </div>
+          )}
           <Verification item={item} />
         </div>
       </div>
@@ -570,83 +578,69 @@ function Viewer({ item, close }) {
 }
 export function Archive({ rows }) {
   const [filter, set] = useState("All"),
-    [selected, select] = useState(null),
-    [active, preview] = useState(null);
+    [active, preview] = useState(null),
+    [compact, toggle] = useState(false);
   const list = rows.filter(
     (item) => filter === "All" || filter === item.category,
   );
-  const chosen = list.find((x) => x.title === selected) || list[0];
-  if (!chosen) return null;
   return (
-    <section id="certifications" className="slab paper">
+    <section className="slab" id="certifications">
       <div className="bound">
         <Index n="05">Credentials</Index>
-        <h2>
-          Certifications<sup> / {count(rows.length)}</sup>
-        </h2>
+        <div className="spread">
+          <h2>
+            Certifications<sup> / {count(rows.length)}</sup>
+          </h2>
+          <button
+            aria-label={compact ? "Gallery view" : "List view"}
+            className="displaySwitch"
+            onClick={() => toggle(!compact)}
+          >
+            {compact ? <LayoutGrid /> : <List />}
+            {compact ? "Gallery" : "List"}
+          </button>
+        </div>
         <div className="categories">
           {["All", ...new Set(rows.map((r) => r.category))].map((x) => (
-            <button
-              key={x}
-              onClick={() => {
-                set(x);
-                select(null);
-              }}
-              aria-pressed={filter === x}
-            >
+            <button key={x} onClick={() => set(x)} aria-pressed={filter === x}>
               {x}
             </button>
           ))}
         </div>
-        <div className="credentialIndex">
-          <div className="archivePreview">
-            <button
-              className="proofButton"
-              key={chosen.title}
-              onClick={() => preview(chosen)}
-              aria-haspopup="dialog"
-              aria-label={"Open " + chosen.title}
-            >
-              <Certificate item={chosen} />
-              <Maximize2 />
-            </button>
-            <div className="spread">
-              <span className="micro">
-                {chosen.issuer} · {chosen.date}
-              </span>
-              <Verification item={chosen} />
-            </div>
-          </div>
-          <div className="ledger">
-            {list.map((item) => (
-              <article
-                key={item.title}
-                className={chosen === item ? "current" : ""}
+        <div
+          className={"museum " + (compact ? "compact" : "")}
+          key={filter + compact}
+        >
+          {list.map((item, i) => (
+            <article key={item.title}>
+              <button
+                className="proofRow"
+                onClick={() => preview(i)}
+                aria-haspopup="dialog"
               >
-                <button
-                  className="proofRow"
-                  onMouseEnter={() => select(item.title)}
-                  onFocus={() => select(item.title)}
-                  onClick={() => {
-                    select(item.title);
-                    preview(item);
-                  }}
-                  aria-haspopup="dialog"
-                >
-                  <span className="micro">{count(rows.indexOf(item) + 1)}</span>
-                  <span>
-                    <strong>{item.title}</strong>
-                    <small>
-                      {item.issuer} · {item.date}
-                    </small>
-                  </span>
-                  <ArrowUpRight />
-                </button>
-              </article>
-            ))}
-          </div>
+                <span className="proofButton">
+                  <Certificate item={item} />
+                  <Maximize2 />
+                </span>
+                <span className="caption">
+                  <small>
+                    {item.issuer} · {item.date}
+                  </small>
+                  <strong>{item.title}</strong>
+                </span>
+              </button>
+              <Verification item={item} />
+            </article>
+          ))}
         </div>
-        {active && <Viewer item={active} close={() => preview(null)} />}
+        {active !== null && (
+          <Viewer
+            list={list}
+            index={active}
+            select={preview}
+            close={() => preview(null)}
+          />
+        )}
       </div>
     </section>
   );
@@ -736,145 +730,137 @@ export function Business({ endpoint }) {
   return (
     <>
       <section id="services" className="slab">
-        <div className="bound serviceLayout">
-          <div>
-            <Index n="06">What I build</Index>
+        <div className="bound">
+          <Index n="06">What I build</Index>
+          <div className="spread">
             <h2>Services</h2>
+            <div className="micro">{count(service + 1)} / 05</div>
           </div>
-          <figure className="artifact">
-            <img
-              key={service}
-              loading="lazy"
-              alt=""
-              src={"/object" + service + ".webp"}
-            />
-            <figcaption className="micro">
-              {count(service + 1)} / 05 <span>{offers[service][0]}</span>
-            </figcaption>
-          </figure>
-          <div className="offerList">
-            {offers.map(([title, detail], i) => (
-              <div className="serviceOption" key={title}>
-                <button aria-pressed={service === i} onClick={() => expand(i)}>
-                  <span className="micro">{count(i + 1)}</span>
-                  {title}
-                  {service === i ? <ArrowRight /> : <Plus />}
-                </button>
-                {service === i && (
-                  <div>
-                    <p>{detail}</p>
-                    <a
-                      className="underline"
-                      href="#contact"
-                      onClick={() => setType(title)}
-                    >
-                      Discuss this service <ArrowUpRight />
-                    </a>
-                  </div>
-                )}
-              </div>
+          <div className="sculptures">
+            {offers.map(([title], i) => (
+              <button
+                key={title}
+                className="serviceOption"
+                aria-pressed={service === i}
+                onClick={() => expand(i)}
+              >
+                <img loading="lazy" src={"/object" + i + ".webp"} alt="" />
+                <span className="micro">{count(i + 1)}</span>
+                <strong>{title}</strong>
+              </button>
+            ))}
+          </div>
+          <div className="deliverable" key={service} aria-live="polite">
+            <h3>{offers[service][0]}</h3>
+            <p>{offers[service][1]}</p>
+            <a
+              className="underline"
+              href="#contact"
+              onClick={() => setType(offers[service][0])}
+            >
+              Discuss this service
+              <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+      </section>
+      <section id="hire">
+        <div className="bound">
+          <h2>Hire me</h2>
+          <div>
+            {["Upwork", "Fiverr", "WhatsApp"].map((n) => (
+              <Channel key={n} name={n} label />
             ))}
           </div>
         </div>
       </section>
-      <section id="hire" className="slab">
-        <div className="bound hire">
-          <h2>Hire me</h2>
-          <div>
-            <p>
-              Have a brief ready? Send me your goals, timeline and budget
-              through the platform you prefer.
-            </p>
-            <div>
-              {["Upwork", "Fiverr", "WhatsApp"].map((n) => (
-                <Channel key={n} name={n} label />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
       <section id="contact" className="slab">
-        <div className="bound contact">
-          <div>
-            <Index n="07">Contact</Index>
+        <div className="bound">
+          <Index n="07">Contact</Index>
+          <div className="callTitle">
             <h2>
               Let’s talk<span>.</span>
             </h2>
-            <p>
-              I’m open to freelance projects and software engineering
-              internships. Tell me what you’re working on.
-            </p>
-            <div className="local micro">
-              <span>
-                <MapPin />
-                Peshawar, Pakistan
-              </span>
-              <Clock />
-            </div>
-            <Networks />
+            <ArrowUpRight />
           </div>
-          <form onSubmit={submit}>
-            <label>
-              Your name
-              <input
-                name="name"
-                required
-                autoComplete="name"
-                minLength={2}
-                maxLength={90}
-              />
-            </label>
-            <label>
-              Email address
-              <input
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                maxLength={254}
-              />
-            </label>
-            <label>
-              Project type
-              <select
-                name="type"
-                required
-                value={type}
-                onChange={(e) => setType(e.target.value)}
-              >
-                <option value="" disabled>
-                  Select one
-                </option>
-                {[...offers.map((x) => x[0]), "Internship", "Other"].map(
-                  (x) => (
-                    <option key={x}>{x}</option>
-                  ),
-                )}
-              </select>
-            </label>
-            <label>
-              Budget (optional)
-              <input name="budget" maxLength={60} />
-            </label>
-            <input type="hidden" name="website" defaultValue="" />
-            <label>
-              <span className="spread">
-                Message <small>{length} / 3000</small>
-              </span>
-              <textarea
-                name="message"
-                onChange={(e) => setLength(e.target.value.length)}
-                placeholder="At least 15 characters"
-                minLength={15}
-                maxLength={3000}
-                required
-              />
-            </label>
-            <button className="hot" disabled={pending}>
-              {pending ? "Sending…" : "Send message"} <ArrowUpRight />
-            </button>
-            <div role="status">{feedback}</div>
-          </form>
+          <div className="contact">
+            <div>
+              <p>
+                I’m open to freelance projects and software engineering
+                internships. Tell me what you’re working on.
+              </p>
+              <div className="local micro">
+                <span>
+                  <MapPin />
+                  Peshawar, Pakistan
+                </span>
+                <Clock />
+              </div>
+              <Networks />
+            </div>
+            <form onSubmit={submit}>
+              <label>
+                Your name
+                <input
+                  name="name"
+                  required
+                  autoComplete="name"
+                  minLength={2}
+                  maxLength={90}
+                />
+              </label>
+              <label>
+                Email address
+                <input
+                  name="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  maxLength={254}
+                />
+              </label>
+              <label>
+                Project type
+                <select
+                  name="type"
+                  required
+                  value={type}
+                  onChange={(e) => setType(e.target.value)}
+                >
+                  <option value="" disabled>
+                    Select one
+                  </option>
+                  {[...offers.map((x) => x[0]), "Internship", "Other"].map(
+                    (x) => (
+                      <option key={x}>{x}</option>
+                    ),
+                  )}
+                </select>
+              </label>
+              <label>
+                Budget (optional)
+                <input name="budget" maxLength={60} />
+              </label>
+              <input type="hidden" name="website" defaultValue="" />
+              <label>
+                <span className="spread">
+                  Message <small>{length} / 3000</small>
+                </span>
+                <textarea
+                  name="message"
+                  onChange={(e) => setLength(e.target.value.length)}
+                  placeholder="At least 15 characters"
+                  minLength={15}
+                  maxLength={3000}
+                  required
+                />
+              </label>
+              <button className="hot" disabled={pending}>
+                {pending ? "Sending…" : "Send message"} <ArrowUpRight />
+              </button>
+              <div role="status">{feedback}</div>
+            </form>
+          </div>
         </div>
       </section>
     </>
@@ -883,14 +869,19 @@ export function Business({ endpoint }) {
 export function End() {
   return (
     <footer className="bound">
-      <Logo />
-      <a href="#education">Education</a>
-      <a href="#experience">Open source</a>
-      <a href="#certifications">Certifications</a>
-      <Channel name="WhatsApp" label />
-      <a href="#home">
-        Back to top <ArrowDown />
-      </a>
+      <div className="endLinks">
+        <Logo />
+        <a href="#education">Education</a>
+        <a href="#experience">Open source</a>
+        <a href="#certifications">Certifications</a>
+        <Channel name="WhatsApp" label />
+        <a href="#home">
+          Back to top <ArrowDown />
+        </a>
+      </div>
+      <div className="endMark" aria-hidden="true">
+        Zabeeh Ullah<span>.</span>
+      </div>
     </footer>
   );
 }

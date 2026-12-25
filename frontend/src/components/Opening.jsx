@@ -47,7 +47,7 @@ export function Channel({ name, floating = false, label = false }) {
               (item) =>
                 !el.contains(item) &&
                 item.matches(
-                  "a,button,select,input,textarea,.serviceOption p,.academic li,.ledger article,.grades,.directories,.description p,.change strong,.storyCopy p,.techStory p,.extras p,.contact p",
+                  "a,button,select,input,textarea,.deliverable,.journey li,.museum article,.grades,.directories,.description p,.diff p,.storyCopy p,.explain p,.extras p,.contact p",
                 ),
             ),
         );

@@ -8,9 +8,9 @@ export default function Feedback() {
         (entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
-            entry.target.querySelector(".academic")?.classList.add("inFrame");
+            entry.target.classList.add("inFrame");
             const elements = entry.target.querySelectorAll(
-              "h2,.storyCopy,.academic li,.techTabs button,.extras,.change,.archivePreview,.ledger,.serviceOption,.hire .brand,form label",
+              "h2,.storyCopy,.journey li,.signalMap button,.extras,.patchList,.diff,.serviceOption,form label",
             );
             gsap.fromTo(
               elements,

@@ -56,7 +56,7 @@ export function ColorSwitch() {
   );
 }
 import { channels, resume } from "./Opening";
-import { offers, stack, toolsets, Verification } from "./Inside";
+import { offers, stack, toolsets, Verification, images } from "./Inside";
 import { education, results } from "../services/education";
 
 const folders = [
@@ -162,7 +162,18 @@ function Result({ entry, content, exit }) {
           <p>
             {c.issuer} · {c.date}
           </p>
-          <Verification item={c} />
+          <div className="shellLinks">
+            {images[c.title] !== undefined && (
+              <a
+                href={"/credentials/" + images[c.title] + ".webp"}
+                target="_blank"
+                rel="noreferrer"
+              >
+                View certificate ↗
+              </a>
+            )}
+            <Verification item={c} />
+          </div>
         </article>
       ));
     case "experience":
