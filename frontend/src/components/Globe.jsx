@@ -62,7 +62,7 @@ export default function Globe() {
               height="3.4"
               patternUnits="userSpaceOnUse"
             >
-              <circle cx="1" cy="1" r="1.05" fill="var(--forest)" />
+              <circle cx="1" cy="1" r="1.05" fill="var(--silver)" />
             </pattern>
           </defs>
           <circle
@@ -78,11 +78,11 @@ export default function Globe() {
             cy="200"
             r="174"
             fill="var(--page)"
-            stroke="var(--forest)"
+            stroke="var(--silver)"
           />
           <path
             d={path(grid)}
-            stroke="var(--sand)"
+            stroke="var(--panel)"
             strokeWidth=".4"
             fill="none"
           />
@@ -92,15 +92,15 @@ export default function Globe() {
               <circle
                 r="12"
                 fill="none"
-                stroke="var(--rust)"
+                stroke="var(--orange)"
                 className="beacon"
               />
-              <circle r="5" fill="var(--page)" stroke="var(--rust)" />
+              <circle r="5" fill="var(--page)" stroke="var(--orange)" />
               {x < 304 && (
                 <>
                   <path
                     d="M0 0l20 -25h55"
-                    stroke="var(--rust)"
+                    stroke="var(--orange)"
                     fill="none"
                     strokeWidth="1"
                   />
@@ -109,7 +109,7 @@ export default function Globe() {
                     y="-47"
                     width="70"
                     height="23"
-                    fill="var(--rust)"
+                    fill="var(--orange)"
                     rx="5"
                   />
                   <text

@@ -1,5 +1,4 @@
 import Activity from "./Activity";
-import { Orbit } from "./Orbit";
 import { education, results } from "../services/education";
 import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import {
@@ -11,13 +10,14 @@ import {
   GitMerge,
   MapPin,
   Plus,
+  Rocket,
   Pause,
   Play,
   Clock3,
   Maximize2,
   X,
 } from "lucide-react";
-import { Channel, Logo, Networks, resume } from "./Opening";
+import { Sculpture, Channel, Logo, Networks, resume } from "./Opening";
 import mongo from "simple-icons/icons/mongodb.svg?raw";
 import node from "simple-icons/icons/nodedotjs.svg?raw";
 import react from "simple-icons/icons/react.svg?raw";
@@ -45,8 +45,17 @@ function SymbolMark({ icon }) {
   );
 }
 
+function Illuminated({ text }) {
+  return (
+    <p className="words">
+      {text.split(" ").map((part, index) => (
+        <span key={index}>{part} </span>
+      ))}
+    </p>
+  );
+}
 const Globe = lazy(() => import("./Globe"));
-function About() {
+export function About() {
   const [near, setNear] = useState(false);
   const frame = useRef(null);
   useEffect(() => {
@@ -66,6 +75,15 @@ function About() {
     <section className="slab paper" id="about">
       <div className="bound bio grid items-center gap-12 md:grid-cols-[1fr_36%] lg:gap-[8vw]">
         <figure ref={frame} className="portraitFrame relative">
+          <div className="portrait">
+            <img
+              src="/photo.jpg"
+              alt="Zabeeh Ullah"
+              loading="lazy"
+              width="300"
+              height="400"
+            />
+          </div>
           <div className="architectural">
             {near && (
               <Suspense fallback={null}>
@@ -77,32 +95,15 @@ function About() {
             <span>Drag to rotate</span>
             <Clock />
           </figcaption>
-          <pre className="snippet">{`const developer = {
-  name: "Zabeeh Ullah",
-  role: "Software Engineer",
-  stack: "MERN",
-  location: "Peshawar, Pakistan"
-}`}</pre>
         </figure>
         <div className="story">
           <div className="kicker">About me</div>
           <h2>
             Behind the code<span>.</span>
           </h2>
-          <p>
-            I’m Zabeeh, a Computer Science student at CUSIT in Peshawar. I build
-            full-stack web apps with React, Node.js, Express and MongoDB.
-          </p>
-          <p>
-            I like problems I can see up close. How do I get back on track after
-            missing a study session? How much do I owe a friend after a trip?
-            Those questions became SlayYourDay and ExpenseSplit.
-          </p>
-          <p>
-            In open source, I’ve been working on the small details that make a
-            developer’s day easier, from clearer warnings to commands that work
-            with spaces in file paths.
-          </p>
+          <Illuminated text="I’m Zabeeh, a Computer Science student at CUSIT in Peshawar. I build full-stack web apps with React, Node.js, Express and MongoDB." />
+          <Illuminated text="I like problems I can see up close. How do I get back on track after missing a study session? How much do I owe a friend after a trip? Those questions became SlayYourDay and ExpenseSplit." />
+          <Illuminated text="In open source, I’ve been working on the small details that make a developer’s day easier, from clearer warnings to commands that work with spaces in file paths." />
           <div className="local micro flex-wrap">
             <span>
               <MapPin /> Peshawar, Pakistan
@@ -290,27 +291,97 @@ function Strip() {
       ),
     ),
   );
+  const ring = useRef(),
+    angle = useRef(0),
+    drag = useRef(null);
+  function spin(n) {
+    angle.current += n;
+    ring.current.style.setProperty("--turn", angle.current + "deg");
+  }
+  function bearing(e) {
+    const b = ring.current.getBoundingClientRect();
+    return (
+      (Math.atan2(
+        e.clientY - b.top - b.height / 2,
+        e.clientX - b.left - b.width / 2,
+      ) *
+        180) /
+      Math.PI
+    );
+  }
+  useEffect(() => {
+    const mq = matchMedia("(prefers-reduced-motion:reduce)");
+    let frame, prev;
+    function tick(t) {
+      if (
+        prev &&
+        !paused &&
+        !mq.matches &&
+        drag.current === null &&
+        !document.body.classList.contains("paused")
+      )
+        spin(Math.min(t - prev, 50) * 0.005);
+      prev = t;
+      frame = requestAnimationFrame(tick);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting && !paused) frame = requestAnimationFrame(tick);
+    });
+    observer.observe(ring.current);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [paused]);
   return (
-    <div className="strip ruled" data-paused={paused}>
-      <div className="ribbon">
-        {[0, 1].map((i) => (
-          <div className="sequence" aria-hidden={i === 1} key={i}>
-            {marks.map(([name, icon]) => (
-              <span key={name}>
-                <SymbolMark icon={icon} />
-                {name}
-              </span>
-            ))}
-          </div>
+    <div className="orbit">
+      <div
+        className="ring"
+        ref={ring}
+        role="group"
+        tabIndex={0}
+        aria-label="Skills orbit. Drag or use arrow keys"
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          drag.current = bearing(e);
+        }}
+        onLostPointerCapture={() => (drag.current = null)}
+        onPointerMove={(e) => {
+          if (drag.current !== null) {
+            const a = bearing(e);
+            spin(a - drag.current);
+            drag.current = a;
+          }
+        }}
+        onKeyDown={(e) => {
+          if (["ArrowRight", "ArrowLeft"].includes(e.key)) {
+            e.preventDefault();
+            spin(e.key === "ArrowLeft" ? -20 : 20);
+          }
+        }}
+      >
+        {marks.map(([name, icon], i) => (
+          <span
+            title={name}
+            key={name}
+            style={{ "--a": (i * 360) / marks.length + "deg" }}
+          >
+            <SymbolMark icon={icon} />
+          </span>
         ))}
       </div>
-      <button
-        className="square control"
-        onClick={() => pause(!paused)}
-        aria-label={paused ? "Play skills" : "Pause skills"}
-      >
-        {paused ? <Play /> : <Pause />}
-      </button>
+      <div className="hub">
+        <strong>MERN</strong>
+        <span className="micro">Drag to orbit</span>
+        <button
+          className="square control"
+          onClick={() => pause(!paused)}
+          aria-label={paused ? "Play skills" : "Pause skills"}
+        >
+          {paused ? <Play /> : <Pause />}
+        </button>
+      </div>
     </div>
   );
 }
@@ -322,47 +393,49 @@ function Skills() {
       <div className="bound">
         <div className="kicker">Technical skills</div>
         <h2>
-          My tech universe<span>.</span>
+          Inside the stack<span>.</span>
         </h2>
-        <Strip />
         <div className="flow grid items-center md:grid-cols-2">
-          <div
-            className="model"
-            role="group"
-            aria-label="Explore the MERN layers"
-          >
-            <div className="signal" aria-hidden="true">
-              <i />
-              <i />
+          <Strip />
+          <div>
+            <div
+              className="model"
+              role="group"
+              aria-label="Explore the MERN layers"
+            >
+              <div className="signal" aria-hidden="true">
+                <i />
+                <i />
+              </div>
+              {stack.map(([tech, mark, job], i) => (
+                <button
+                  key={tech}
+                  aria-pressed={i === layer}
+                  onClick={() => select(i)}
+                  aria-label={tech + " " + job}
+                >
+                  <span className="metal">
+                    <SymbolMark icon={mark} />
+                  </span>
+                  <span className="callout">{tech}</span>
+                </button>
+              ))}
             </div>
-            {stack.map(([tech, mark, job], i) => (
-              <button
-                key={tech}
-                aria-pressed={i === layer}
-                onClick={() => select(i)}
-                aria-label={tech + " " + job}
-              >
-                <span className="metal">
-                  <SymbolMark icon={mark} />
-                </span>
-                <span className="callout">{tech}</span>
-              </button>
-            ))}
-          </div>
-          <div className="layerText">
-            <div className="micro">
-              Example flow &nbsp; / &nbsp; Contact form
-            </div>
-            <div key={layer} aria-live="polite">
-              <h3>
-                <SymbolMark icon={icon} />
-                {name}
-              </h3>
-              <strong className="micro">
-                {count(layer + 1)} &nbsp; / &nbsp; {role}
-              </strong>
-              <p>{description}</p>
-              <div className="tools">{tools}</div>
+            <div className="layerText">
+              <div className="micro">
+                Example flow &nbsp; / &nbsp; Contact form
+              </div>
+              <div key={layer} aria-live="polite">
+                <h3>
+                  <SymbolMark icon={icon} />
+                  {name}
+                </h3>
+                <strong className="micro">
+                  {count(layer + 1)} &nbsp; / &nbsp; {role}
+                </strong>
+                <p>{description}</p>
+                <div className="tools">{tools}</div>
+              </div>
             </div>
           </div>
         </div>
@@ -434,61 +507,70 @@ function Experience({ prs }) {
             <SymbolMark icon={github} /> GitHub profile <ArrowUpRight />
           </a>
         </div>
-        <div>
-          {prs.some((p) => Number.isFinite(Date.parse(p.date))) && (
-            <Activity prs={prs} />
-          )}
-          <div className="commits">
-            {prs.map(({ title, link, date }) => {
-              const [org, repo, , number] = new URL(link).pathname
-                .slice(1)
-                .split("/");
-              const [headline, text, files, adds, removes] = contributions[
-                [org, repo, number].join("/")
-              ] || [title];
-              return (
-                <article className="ruled" key={link}>
-                  <GitMerge />
-                  <div className="spread micro flex-wrap">
-                    <span>
-                      {org}/{repo}
-                    </span>
-                    <time>
-                      {new Date(date).toLocaleDateString("en-GB", {
-                        timeZone: "UTC",
-                        day: "2-digit",
-                        month: "short",
-                        year: "numeric",
-                      })}
-                    </time>
-                  </div>
-                  <h3>{headline}</h3>
-                  <p>{text}</p>
-                  <div className="spread flex-wrap">
-                    <a
-                      className="underline"
-                      href={link}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Merged #{number} <ArrowUpRight />
-                    </a>
-                    {files && (
-                      <div className="diff">
-                        {files} files <b>+{adds}</b> <em>−{removes}</em>
-                        <i
-                          aria-hidden="true"
-                          style={{
-                            "--percent": (adds / (adds + removes)) * 100 + "%",
-                          }}
-                        />
-                      </div>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+        {prs.some((p) => Number.isFinite(Date.parse(p.date))) && (
+          <Activity prs={prs} />
+        )}
+        <div className="commits">
+          <svg
+            className="route"
+            viewBox="0 0 64 600"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              pathLength="1"
+              d="M8 0 C8 120 54 80 54 150 S8 245 8 300 S54 385 54 450 S8 525 8 600"
+            />
+          </svg>
+          {prs.map(({ title, link, date }) => {
+            const [org, repo, , number] = new URL(link).pathname
+              .slice(1)
+              .split("/");
+            const [headline, text, files, adds, removes] = contributions[
+              [org, repo, number].join("/")
+            ] || [title];
+            return (
+              <article className="ruled" key={link}>
+                <GitMerge />
+                <div className="spread micro flex-wrap">
+                  <span>
+                    {org}/{repo}
+                  </span>
+                  <time>
+                    {new Date(date).toLocaleDateString("en-GB", {
+                      timeZone: "UTC",
+                      day: "2-digit",
+                      month: "short",
+                      year: "numeric",
+                    })}
+                  </time>
+                </div>
+                <h3>{headline}</h3>
+                <p>{text}</p>
+                <div className="spread flex-wrap">
+                  <a
+                    className="underline"
+                    href={link}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Merged #{number} <ArrowUpRight />
+                  </a>
+                  {files && (
+                    <div className="diff">
+                      {files} files <b>+{adds}</b> <em>−{removes}</em>
+                      <i
+                        aria-hidden="true"
+                        style={{
+                          "--percent": (adds / (adds + removes)) * 100 + "%",
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -497,7 +579,6 @@ function Experience({ prs }) {
 export function Profile({ prs }) {
   return (
     <>
-      <About />
       <Education />
       <Skills />
       <Experience prs={prs} />
@@ -769,30 +850,9 @@ export const offers = [
     "Track down a bug, reduce slow page loads or get a stalled release running on your hosting provider.",
   ],
 ];
-function Email() {
-  const address = import.meta.env.VITE_CONTACT_EMAIL;
+export function Business({ endpoint, paused }) {
   const [feedback, setFeedback] = useState("");
-  if (!address) return null;
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(address);
-      setFeedback("Email copied");
-    } catch {
-      setFeedback("Select the address to copy it manually.");
-    }
-  }
-  return (
-    <div className="email">
-      <a href={"mailto:" + address}>{address}</a>
-      <button type="button" className="underline" onClick={copy}>
-        Copy email
-      </button>
-      <span role="status">{feedback}</span>
-    </div>
-  );
-}
-export function Business({ endpoint }) {
-  const [feedback, setFeedback] = useState("");
+  const [sent, signal] = useState(0);
   const [pending, setPending] = useState(false);
   async function submit(event) {
     event.preventDefault();
@@ -814,6 +874,7 @@ export function Business({ endpoint }) {
       });
       const result = await response.json();
       if (response.status === 201 && result.saved === true) {
+        signal((n) => n + 1);
         form.reset();
         setType("");
         setLength(0);
@@ -839,7 +900,7 @@ export function Business({ endpoint }) {
         <div className="bound">
           <div className="kicker">Services</div>
           <h2>
-            What I can build for you<span>.</span>
+            What I build<span>.</span>
           </h2>
           <div className="offerLayout">
             <div className="serviceVisual">
@@ -882,10 +943,8 @@ export function Business({ endpoint }) {
         </div>
       </section>
       <section className="slab" id="contact">
-        <div className="sculpture">
-          <Orbit knot />
-        </div>
         <div className="bound">
+          <Sculpture paused={paused} />
           <div className="kicker">Contact</div>
           <h2>
             Let’s build
@@ -899,7 +958,6 @@ export function Business({ endpoint }) {
                 Have a project or an engineering internship in mind? Tell me
                 what you need, where you’re stuck and when you’d like to start.
               </p>
-              <Email />
               <div className="hire flex gap-3 flex-wrap">
                 {["Upwork", "Fiverr", "WhatsApp"].map((name) => (
                   <Channel key={name} name={name} label />
@@ -914,7 +972,11 @@ export function Business({ endpoint }) {
               </div>
               <Networks />
             </div>
-            <form onSubmit={submit}>
+            <form onSubmit={submit} className={pending ? "pending" : ""}>
+              <div className="transmission micro">
+                <span>COMMS / 01</span>
+                <span>{pending ? "Sending…" : "Channel open"}</span>
+              </div>
               <label>
                 Your name
                 <input
@@ -972,9 +1034,14 @@ export function Business({ endpoint }) {
                 />
               </label>
               <button className="hot" disabled={pending}>
-                {pending ? "Sending…" : "Send message"} <ArrowUpRight />
+                {pending ? "Sending…" : "Send transmission"} <ArrowUpRight />
               </button>
-              <div role="status">{feedback}</div>
+              <div role="status">
+                {feedback}
+                {sent > 0 && feedback.startsWith("Thanks") && (
+                  <Rocket key={sent} className="takeoff" />
+                )}
+              </div>
             </form>
           </div>
         </div>
@@ -1000,7 +1067,6 @@ export function End() {
           </a>
         </div>
         <div className="spread flex-wrap">
-          <Clock />
           <div className="micro">© {new Date().getFullYear()} Zabeeh Ullah</div>
           <Networks />
           <a href={resume}>

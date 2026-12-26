@@ -1,4 +1,3 @@
-import { Orbit } from "./Orbit";
 import { Identity } from "./Console";
 import { useEffect, useRef, useState } from "react";
 
@@ -6,6 +5,9 @@ import {
   ArrowUpRight,
   ArrowDown,
   FileDown,
+  Pause,
+  Play,
+  Orbit,
   Menu,
   X,
   MapPin,
@@ -107,8 +109,8 @@ export function Logo() {
 }
 const items = [
   "Home",
-  "Projects",
   "About",
+  "Projects",
   "Education",
   "Skills",
   "Open Source",
@@ -127,7 +129,7 @@ export function Navigation({ content }) {
     const refresh = () => {
       toggle.current
         .closest("header")
-        .classList.toggle("compact", scrollY > 60);
+        .classList.toggle("scrolled", scrollY > 40);
       select(
         items
           .filter(
@@ -139,50 +141,34 @@ export function Navigation({ content }) {
           .pop() || "Home",
       );
     };
-    const wide = matchMedia("(min-width:1110px)");
-    const closeMenu = () => setOpen(false);
-    wide.addEventListener("change", closeMenu);
+    const mq = matchMedia("(min-width:1200px)");
+    const close = () => setOpen(false);
+    mq.addEventListener("change", close);
     refresh();
     window.addEventListener("scroll", refresh, { passive: true });
     return () => {
+      mq.removeEventListener("change", close);
       window.removeEventListener("scroll", refresh);
-      wide.removeEventListener("change", closeMenu);
     };
   }, []);
-  const more = ["Education", "Open Source", "Certifications"];
-  function link(x) {
-    return (
-      <a
-        key={x}
-        aria-current={x === current ? "location" : undefined}
-        href={"#" + sectionId(x)}
-      >
-        {x}
-      </a>
-    );
-  }
-  const dropdown = useRef();
-  function collapse() {
-    setOpen(false);
-    dropdown.current.open = false;
-  }
   return (
     <header
       className={open ? "expanded" : ""}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
-          (open
-            ? toggle.current
-            : dropdown.current.querySelector("summary")
-          ).focus();
-          collapse();
+          setOpen(false);
+          const menu = e.currentTarget.querySelector("details");
+          if (menu?.open) {
+            menu.open = false;
+            menu.querySelector("summary").focus();
+          } else toggle.current.focus();
         }
       }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) collapse();
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
       }}
       onClick={(e) => {
-        if (e.target.closest("a")) collapse();
+        if (e.target.closest("a")) setOpen(false);
       }}
     >
       <div className="bound mast">
@@ -197,18 +183,46 @@ export function Navigation({ content }) {
           {open ? <X /> : <Menu />}
         </button>
         <nav aria-label="Main">
-          {items.filter((x) => open || !more.includes(x)).map(link)}
-          <details
-            hidden={open}
-            ref={dropdown}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget))
-                e.currentTarget.open = false;
-            }}
-          >
-            <summary>More ⌄</summary>
-            <div>{!open && more.map(link)}</div>
-          </details>
+          {items
+            .filter(
+              (x) =>
+                open ||
+                !["Open Source", "Education", "Certifications"].includes(x),
+            )
+            .map((x) => (
+              <a
+                key={x}
+                aria-current={x === current ? "location" : undefined}
+                href={"#" + sectionId(x)}
+              >
+                {x}
+              </a>
+            ))}
+          {!open && (
+            <details
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget))
+                  e.currentTarget.open = false;
+              }}
+            >
+              <summary>
+                More <span>⌄</span>
+              </summary>
+              <div>
+                {["Education", "Open Source", "Certifications"].map((x) => (
+                  <a
+                    key={x}
+                    href={"#" + sectionId(x)}
+                    onClick={(e) =>
+                      (e.currentTarget.closest("details").open = false)
+                    }
+                  >
+                    {x}
+                  </a>
+                ))}
+              </div>
+            </details>
+          )}
         </nav>
         <div className="mastActions">
           <Identity content={content} />
@@ -221,148 +235,148 @@ export function Navigation({ content }) {
     </header>
   );
 }
-function Welcome() {
-  const [visible, show] = useState(() => {
-    try {
-      return (
-        !location.hash &&
-        !sessionStorage.getItem("introduced") &&
-        !matchMedia("(prefers-reduced-motion: reduce)").matches
-      );
-    } catch {
-      return false;
-    }
-  });
+export function Sculpture({ paused }) {
+  const ref = useRef();
+  const [near, setNear] = useState(false);
   useEffect(() => {
-    if (!visible) return;
-    try {
-      sessionStorage.setItem("introduced", "1");
-    } catch {}
-    const dismiss = () => show(false);
-    const timer = setTimeout(dismiss, 1050);
-    window.addEventListener("keydown", dismiss);
-    window.addEventListener("scroll", dismiss);
+    const observer = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "350px" },
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  const [active, ready] = useState(false);
+  useEffect(() => {
+    const host = ref.current,
+      media = matchMedia("(prefers-reduced-motion: reduce)");
+    let cleanup,
+      serial = 0;
+    function start() {
+      const id = ++serial;
+      cleanup?.();
+      ready(false);
+      if (!near || media.matches || paused || !window.WebGL2RenderingContext)
+        return;
+      import("./Chrome")
+        .then(({ mountChrome }) => {
+          if (serial === id) {
+            cleanup = mountChrome(host);
+            ready(true);
+          }
+        })
+        .catch(() => ready(false));
+    }
+    start();
+    media.addEventListener("change", start);
     return () => {
-      clearTimeout(timer);
-      window.removeEventListener("keydown", dismiss);
-      window.removeEventListener("scroll", dismiss);
+      serial++;
+      cleanup?.();
+      media.removeEventListener("change", start);
     };
-  }, [visible]);
-  return visible ? (
-    <button
-      type="button"
-      className="welcome"
-      aria-label="Skip introduction"
-      onClick={() => show(false)}
-    >
-      <span className="shellLogo" />
-      <svg viewBox="0 0 200 130" aria-hidden="true">
-        <ellipse
-          cx="100"
-          cy="65"
-          rx="96"
-          ry="37"
-          transform="rotate(-18 100 65)"
-          pathLength="1"
-        />
-      </svg>
-    </button>
-  ) : null;
+  }, [paused, near]);
+  return (
+    <div className="scanner">
+      <div className="dial" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
+      <div
+        ref={ref}
+        className="chrome"
+        role="img"
+        aria-label={
+          active
+            ? "Liquid chrome sculpture. Drag or use the arrow keys to rotate."
+            : "Liquid chrome sculpture"
+        }
+        tabIndex={active ? 0 : undefined}
+      />
+      <div className="readout micro">
+        <span>FIG. 01 &nbsp;/&nbsp; LIQUID CHROME</span>
+        {active && (
+          <span>
+            <Orbit />
+            Drag to rotate
+          </span>
+        )}
+      </div>
+    </div>
+  );
 }
-export function Opening() {
+export function Opening({ paused, set }) {
   return (
     <section id="home">
-      <Welcome />
-      <svg aria-hidden="true" className="mask">
-        <defs>
-          <clipPath id="outline" clipPathUnits="objectBoundingBox">
-            <path
-              transform="scale(.003333333 .0025)"
-              d="M0 287L39 274 71 260 90 239 95 219Q81 197 80 180Q70 186 65 151Q60 122 73 134C60 80 78 42 115 25Q159 5 202 37Q247 70 229 129Q242 127 232 165Q229 180 221 178L216 183Q214 205 206 221L206 241Q214 257 234 261L300 284V400H0Z"
-            />
-          </clipPath>
-        </defs>
-      </svg>
-
-      <div className="bound launch">
+      <div className="stars" aria-hidden="true">
+        {Array.from({ length: 36 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              left: ((i * 37) % 100) + "%",
+              top: ((i * 73) % 100) + "%",
+              animationDelay: -i * 0.73 + "s",
+              animationDuration: 8 + (i % 7) + "s",
+            }}
+          />
+        ))}
+      </div>
+      <div className="horizon" aria-hidden="true" />
+      <div className="bound deck">
         <div className="intro">
           <div className="availability micro">
-            <i />
-            Available for work
+            <i /> Available for work
           </div>
-          <div className="hello">Hi, I’m</div>
           <h1 aria-label="Zabeeh Ullah">
+            <span>Zabeeh</span>
             <span>
-              <b>Zabeeh</b>
-            </span>{" "}
-            <span>
-              <b>
-                Ullah<span className="dot">.</span>
-              </b>
+              Ullah<b>.</b>
             </span>
           </h1>
           <p className="role">
-            Software Engineer <span>&amp;</span>
-            <br />
-            Full-Stack MERN Developer
+            Software Engineer <span>&amp;</span> Full-Stack MERN Developer
           </p>
-          <p className="mission">
-            I build responsive web apps, intuitive interfaces and reliable
-            backends that turn complex ideas into useful products.
-          </p>
-          <div
-            className="actionLine"
-            onPointerMove={(e) => {
-              const a = e.target.closest("a");
-              if (!a) return;
-              const r = a.getBoundingClientRect();
-              a.style.setProperty(
-                "--mx",
-                (e.clientX - r.left - r.width / 2) * 0.06 + "px",
-              );
-              a.style.setProperty(
-                "--my",
-                (e.clientY - r.top - r.height / 2) * 0.15 + "px",
-              );
-            }}
-          >
+          <div className="actionLine">
             <a className="hot" href="#projects">
-              Explore my work <ArrowUpRight />
+              View my work <ArrowUpRight />
             </a>
             <a
               className="cv"
               href={resume + "assets/Zabeeh-Ullah-ATS-Resume.pdf"}
             >
               <FileDown />
-              Download résumé
+              Download CV
             </a>
           </div>
         </div>
-        <figure className="portrait">
-          <div className="paperPrint">
-            <div className="silhouette">
-              <img
-                src="/photo.jpg"
-                alt="Zabeeh Ullah"
-                width="300"
-                height="400"
-                fetchPriority="high"
-              />
-            </div>
-          </div>
-          <Orbit />
-        </figure>
       </div>
       <div className="bound flightDeck">
         <Networks />
         <a href="#projects" className="micro dive">
-          <ArrowDown />
-          Scroll to explore
+          <ArrowDown /> Scroll to explore
         </a>
-        <span className="micro location">
+        <div className="location micro">
           <MapPin />
           Peshawar, Pakistan
-        </span>
+          {
+            <button
+              className="pause"
+              aria-label={paused ? "Play motion" : "Pause motion"}
+              onClick={() => {
+                document.body.classList.toggle("paused", !paused);
+                set(!paused);
+              }}
+            >
+              {paused ? <Play /> : <Pause />}
+            </button>
+          }
+        </div>
       </div>
     </section>
   );

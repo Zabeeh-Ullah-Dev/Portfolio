@@ -1,19 +1,22 @@
 import "./tailwind.css";
-import { Profile, Archive, Business, End } from "./components/Inside";
+import { About, Profile, Archive, Business, End } from "./components/Inside";
 import { createRoot } from "react-dom/client";
 import { lazy, Suspense, useState, useEffect } from "react";
 
+import "@fontsource-variable/unbounded";
 import "@fontsource-variable/space-grotesk";
-import "@fontsource-variable/inter";
-import "./print.css";
+import "@fontsource-variable/jetbrains-mono";
+import "lenis/dist/lenis.css";
+import "./flight.css";
 import "./terminal.css";
-import "./aurora.css";
+import "./eclipse.css";
 import { Opening, Navigation, Channel } from "./components/Opening";
 import Work from "./components/Work";
 const Feedback = lazy(() => import("./components/Feedback"));
 import snapshot from "./services/data.json";
 const endpoint = (import.meta.env.VITE_API_URL || "") + "/api/";
 function Studio() {
+  const [paused, setPaused] = useState(false);
   const [content, setContent] = useState(snapshot);
   useEffect(() => {
     const ctrl = new AbortController();
@@ -42,11 +45,12 @@ function Studio() {
         <Feedback />
       </Suspense>
       <main>
-        <Opening />
+        <Opening paused={paused} set={setPaused} />
+        <About />
         <Work projects={content.projects} />
         <Profile prs={content.prs} />
         <Archive rows={content.credentials} />
-        <Business endpoint={endpoint} />
+        <Business endpoint={endpoint} paused={paused} />
       </main>
       <End />
       <aside aria-label="Quick contact">
