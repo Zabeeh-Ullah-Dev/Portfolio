@@ -9,9 +9,9 @@ dialog.shell {
   background: var(--page);
   color: var(--ink);
   overflow: hidden;
-  font: 16px/1.6 var(--sans);
+  font: 16px/1.6 var(--mono);
   letter-spacing: 0;
-  color-scheme: light;
+  color-scheme: dark;
 }
 .shell[open] {
   display: flex;
@@ -24,12 +24,12 @@ dialog.shell {
   gap: 21px;
   min-height: 78px;
   padding: 10px 4vw;
-  border-bottom: 1px solid var(--sand);
+  border-bottom: 1px solid var(--line);
 }
 .shellTop .micro {
-  color: var(--rust);
+  color: var(--orange);
   padding-left: 16px;
-  border-left: 1px solid var(--sand);
+  border-left: 1px solid var(--line);
 }
 .shellTop .leave {
   margin-left: auto;
@@ -79,7 +79,7 @@ dialog.shell {
 .commandInput label,
 .commandInput button,
 .shellTop .leave:hover {
-  color: var(--rust);
+  color: var(--orange);
 }
 .typed {
   margin-bottom: 21px;
@@ -101,10 +101,10 @@ dialog.shell {
   color: var(--ink);
 }
 .output p b {
-  color: var(--rust);
+  color: var(--orange);
 }
 .output article {
-  border-bottom: 1px solid var(--sand);
+  border-bottom: 1px solid var(--line);
   padding: 18px 0;
 }
 .output small {
@@ -125,7 +125,7 @@ dialog.shell {
   padding: 5vh 2vw;
   display: flex;
   flex-direction: column;
-  border-left: 1px solid var(--sand);
+  border-left: 1px solid var(--line);
   overflow: auto;
   gap: 3px;
 }
@@ -147,14 +147,14 @@ dialog.shell {
 }
 .shell .commandInput {
   padding: 15px 5vw;
-  border-top: 1px solid var(--sand);
+  border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
   gap: 12px;
   background: var(--page);
 }
 .shell .commandInput label {
-  color: var(--rust);
+  color: var(--orange);
   background: var(--page);
   display: block;
   flex: none;
@@ -165,15 +165,15 @@ dialog.shell {
   background: none;
   border: none;
   outline: none;
-  font: 16px var(--sans);
+  font: 16px var(--mono);
   padding: 10px 0;
-  caret-color: var(--rust);
+  caret-color: var(--orange);
 }
 .commandInput input::placeholder {
   color: var(--ink);
 }
 .commandInput:focus-within {
-  box-shadow: inset 0 2px var(--rust);
+  box-shadow: inset 0 2px var(--orange);
 }
 .commandInput button {
   width: 44px;
@@ -193,7 +193,7 @@ dialog.shell {
     flex-direction: row;
     padding: 5px 4vw;
     gap: 20px;
-    border-bottom: 1px solid var(--sand);
+    border-bottom: 1px solid var(--line);
     flex: none;
     border-left: none;
   }

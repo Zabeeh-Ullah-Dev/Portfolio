@@ -1,4 +1,4 @@
-# Zabeeh Ullah — Editorial Portfolio
+# Zabeeh Ullah — Flight Portfolio
 
 React, Tailwind CSS and Vite portfolio with a Node.js and Express API. Use Node.js 24, Python 3.10+ and MongoDB 8 or Atlas. Python prepares the offline data, validates the images and builds the optional Blender artwork. The canonical production domain is https://zabeeh-ullah.netlify.app/.
 
@@ -32,13 +32,13 @@ Visit http://localhost:3000. The development and preview servers proxy /api to p
 
 Public projects and credentials live in backend/seed.json. Seeding updates matching titles without clearing collections. The frontend predev and prebuild hooks run scripts/prepare.py to validate public URLs, check WebP dimensions and regenerate frontend/src/services/data.json for offline rendering. No pip packages are required. GitHub merged PRs refresh on request every 15 minutes, with a public snapshot in backend/merged.json and the frontend fallback. GitHub credentials stay on the server.
 
-The SVG is a hand trace of the submitted ZU logo. The original portrait from the previous site's assets/photo.jpg is clipped using a CSS and SVG mask. The header uses the same ZU silhouette. The portrait and project previews use print-style SVG filters in the browser. The CSS in frontend/src/print.css defines the page palette, typography and motion. WhatsApp uses the confirmed number in frontend/src/components/Opening.jsx and opens a message for review. No message is sent automatically. The desktop and mobile tabs show captures of the deployments, except CodeVerse. SlayYourDay’s promotional layers show the local repository’s built-in sample study history. Exact LMS uses the deployed sign-in screen only. Hosted authentication is still pending. The ExpenseSplit form was captured by navigating from its dashboard. CodeVerse’s live bundle threw a JavaScript initialization error. For those screenshots only, a local copy moved OOP_SYSTEM_BLUEPRINTS below BASE_OOP_SYSTEM_BLUEPRINTS in frontend/src/data/oop/modules.js. No external code or deployment was changed. Recheck the live demo before removing the warning.
+The SVG is a hand trace of the submitted ZU logo. The About section pairs the original portrait with a draggable globe. The flight deck uses a deferred Three.js mesh and a still capture in browsers without WebGL 2 or with reduced motion enabled. The CSS lives in frontend/src/flight.css. To regenerate the planetary horizon, install numpy, scipy and Pillow and run python design/horizon.py. WhatsApp uses the confirmed number in frontend/src/components/Opening.jsx and opens a message for review. No message is sent automatically. The desktop and mobile tabs show captures of the deployments, except CodeVerse. SlayYourDay’s promotional layers show the local repository’s built-in sample study history. Exact LMS uses the deployed sign-in screen only. Hosted authentication is still pending. The ExpenseSplit form was captured by navigating from its dashboard. CodeVerse’s live bundle threw a JavaScript initialization error. For those screenshots only, a local copy moved OOP_SYSTEM_BLUEPRINTS below BASE_OOP_SYSTEM_BLUEPRINTS in frontend/src/data/oop/modules.js. No external code or deployment was changed. Recheck the live demo before removing the warning.
 
 The gallery has eleven credentials. Eight previews are WebP renders of Zabeeh’s supplied PDFs. The McKinsey badge, IBM coursework and WordPress course previews come from the existing issuer pages. Source PDFs and their metadata are excluded. The Coursera verification codes for Google AI Professional and AI Fundamentals come from the supplied PDFs. Cisco verification requires sign-in. Aspire has no public verification URL. Run `npm run seed` from the backend directory after updating a previously seeded database to synchronize the credential records.
 
 ## Project exhibition
 
-All five projects appear in alternating rows. Choose an image or its case study link to see the original screenshots and deployment notes. Press Escape to dismiss a dialog. The skills ribbon has a pause button and switches to manual scrolling with reduced motion enabled.
+The five projects travel horizontally using ScrollTrigger on larger displays and native scroll snapping on smaller displays or with reduced motion enabled. Choose an image or its case study link to see the original screenshots and deployment notes. Press Escape to dismiss a dialog. Drag the skills orbit or focus it and use the arrow keys. Reduced motion skips the boot sequence, automatic orbit, Lenis scrolling, crosshair and warp effects.
 
 Edit backend/seed.json for project data. Additional capture metadata lives in frontend/src/components/Work.jsx in project order. Keep those records aligned when editing this fixed five-project selection.
 
@@ -74,3 +74,5 @@ The script checks desktop and phone layouts with reduced motion, checks layout w
 ## About section
 
 The draggable globe loads near the About section. It uses D3’s orthographic projection and Natural Earth land geometry distributed by world-atlas. Arrow keys rotate the globe. The locate button restores the initial view.
+
+Run `python scripts/flight_check.py` with the same browser setup to test navigation, keyboard controls and a simulated transmission with motion enabled and WebGL disabled.

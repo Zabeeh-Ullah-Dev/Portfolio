@@ -5,6 +5,9 @@ import {
   ArrowUpRight,
   ArrowDown,
   FileDown,
+  Pause,
+  Play,
+  Orbit,
   Menu,
   X,
   MapPin,
@@ -106,8 +109,8 @@ export function Logo() {
 }
 const items = [
   "Home",
-  "Projects",
   "About",
+  "Projects",
   "Education",
   "Skills",
   "Open Source",
@@ -188,92 +191,88 @@ export function Navigation({ content }) {
     </header>
   );
 }
-function Seal() {
-  return (
-    <svg className="seal" viewBox="0 0 120 120" aria-hidden="true">
-      <defs>
-        <path
-          id="sealPath"
-          d="M60 60m-43,0a43,43 0 1,1 86,0a43,43 0 1,1 -86,0"
-        />
-      </defs>
-      <circle cx="60" cy="60" r="58" fill="var(--page)" stroke="currentColor" />
-      <circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" />
-      <text fill="currentColor">
-        <textPath href="#sealPath" textLength="269" lengthAdjust="spacing">
-          SOFTWARE ENGINEER • MERN DEVELOPER •{" "}
-        </textPath>
-      </text>
-      <g fill="currentColor">
-        {Array.from({ length: 12 }, (_, i) => (
-          <path
-            key={i}
-            d="M58 60L56 32H64L62 60Z"
-            transform={"rotate(" + i * 30 + " 60 60)"}
-          />
-        ))}
-      </g>
-    </svg>
+export function Boot() {
+  const [show, reveal] = useState(
+    () =>
+      !matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash,
   );
+  const dialog = useRef(null);
+  useEffect(() => {
+    if (!show) return;
+    const el = dialog.current;
+    el.showModal();
+    const timer = setTimeout(() => reveal(false), 2000);
+    return () => {
+      clearTimeout(timer);
+      el.close();
+      document.dispatchEvent(new Event("readyFlight"));
+    };
+  }, [show]);
+  return show ? (
+    <dialog
+      ref={dialog}
+      className="boot"
+      aria-label="System boot"
+      onCancel={() => reveal(false)}
+    >
+      <div>
+        <span className="shellLogo" />
+        <div className="spread micro">
+          <span>System boot</span>
+          <span>ZU / 2050</span>
+        </div>
+        <div className="load" />
+        <button className="control" onClick={() => reveal(false)}>
+          Skip <ArrowUpRight />
+        </button>
+      </div>
+    </dialog>
+  ) : null;
 }
 export function Opening() {
+  const ref = useRef();
+  const [paused, set] = useState(false);
+  const [active, ready] = useState(false);
+  useEffect(() => {
+    const host = ref.current,
+      media = matchMedia("(prefers-reduced-motion: reduce)");
+    let cleanup,
+      serial = 0;
+    function start() {
+      const id = ++serial;
+      cleanup?.();
+      ready(false);
+      if (media.matches || paused || !window.WebGL2RenderingContext) return;
+      import("./Chrome")
+        .then(({ mountChrome }) => {
+          if (serial === id) {
+            cleanup = mountChrome(host);
+            ready(true);
+          }
+        })
+        .catch(() => ready(false));
+    }
+    start();
+    media.addEventListener("change", start);
+    return () => {
+      serial++;
+      cleanup?.();
+      media.removeEventListener("change", start);
+    };
+  }, [paused]);
   return (
     <section id="home">
-      <svg aria-hidden="true" className="mask">
-        <defs>
-          {[
-            ["etch-rust", [0.659, 0.263, 0.102]],
-            ["etch-green", [0.184, 0.29, 0.227]],
-          ].map(([id, mid]) => (
-            <filter key={id} id={id} colorInterpolationFilters="sRGB">
-              <feColorMatrix type="saturate" values="0" />
-              <feComponentTransfer>
-                <feFuncR
-                  type="table"
-                  tableValues={".102 " + mid[0] + " .85 .957"}
-                />
-                <feFuncG
-                  type="table"
-                  tableValues={".102 " + mid[1] + " .812 .941"}
-                />
-                <feFuncB
-                  type="table"
-                  tableValues={".09 " + mid[2] + " .741 .91"}
-                />
-              </feComponentTransfer>
-            </filter>
-          ))}
-          <filter id="print" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="saturate" values="0" />
-            <feComponentTransfer>
-              <feFuncR type="linear" slope=".855" intercept=".102" />
-              <feFuncG type="linear" slope=".84" intercept=".102" />
-              <feFuncB type="linear" slope=".82" intercept=".09" />
-            </feComponentTransfer>
-          </filter>
-          <clipPath id="outline" clipPathUnits="objectBoundingBox">
-            <path
-              transform="scale(.003333333 .0025)"
-              d="M0 287L39 274 71 260 90 239 95 219Q81 197 80 180Q70 186 65 151Q60 122 73 134C60 80 78 42 115 25Q159 5 202 37Q247 70 229 129Q242 127 232 165Q229 180 221 178L216 183Q214 205 206 221L206 241Q214 257 234 261L300 284V400H0Z"
-            />
-          </clipPath>
-        </defs>
-      </svg>
-
-      <div className="bound launch">
+      <div className="stars" />
+      <div className="horizon" />
+      <div className="bound deck">
         <div className="intro">
           <div className="availability micro">
-            <i />
-            Available for work
+            <i /> Available for work
           </div>
           <h1 aria-label="Zabeeh Ullah">
+            <span>Zabeeh</span>
             <span>
-              <b>Zabeeh</b>
-            </span>{" "}
-            <span>
-              <b>
-                Ullah<span className="dot">.</span>
-              </b>
+              Ullah<b>.</b>
             </span>
           </h1>
           <p className="role">
@@ -294,31 +293,56 @@ export function Opening() {
             </a>
           </div>
         </div>
-        <figure className="portrait">
-          <div className="paperPrint">
-            <div className="silhouette">
-              <img
-                src="/photo.jpg"
-                alt="Zabeeh Ullah"
-                width="300"
-                height="400"
-                fetchPriority="high"
-              />
-            </div>
+        <div className="scanner">
+          <div className="dial" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
           </div>
-          <Seal />
-        </figure>
+          <div
+            ref={ref}
+            className="chrome"
+            role="img"
+            aria-label={
+              active
+                ? "Liquid chrome sculpture. Drag or use the arrow keys to rotate."
+                : "Liquid chrome sculpture"
+            }
+            tabIndex={active ? 0 : undefined}
+          />
+          <div className="readout micro">
+            <span>FIG. 01 &nbsp;/&nbsp; LIQUID CHROME</span>
+            {active && (
+              <span>
+                <Orbit />
+                Drag to rotate
+              </span>
+            )}
+          </div>
+        </div>
       </div>
       <div className="bound flightDeck">
         <Networks />
         <a href="#projects" className="micro dive">
-          <ArrowDown />
-          Scroll to explore
+          <ArrowDown /> Scroll to explore
         </a>
-        <span className="micro location">
+        <div className="location micro">
           <MapPin />
           Peshawar, Pakistan
-        </span>
+          {(active || paused) && (
+            <button
+              className="pause"
+              aria-label={paused ? "Play motion" : "Pause motion"}
+              onClick={() => {
+                document.body.classList.toggle("paused", !paused);
+                set(!paused);
+              }}
+            >
+              {paused ? <Play /> : <Pause />}
+            </button>
+          )}
+        </div>
       </div>
     </section>
   );
