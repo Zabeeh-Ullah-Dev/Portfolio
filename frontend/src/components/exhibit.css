@@ -116,7 +116,7 @@
   grid-row: span 2;
 }
 .copy .micro {
-  color: var(--orange-ink);
+  color: var(--accent-ink);
 }
 .copy h3 {
   font: 400 clamp(42px, 5.6vw, 108px)/1.12 var(--display);
@@ -198,7 +198,7 @@
   background: #101114;
 }
 .thumbnails button[aria-pressed="true"] {
-  outline: 2px solid var(--orange-ink);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 3px;
 }
 .thumbnails button:focus-visible {

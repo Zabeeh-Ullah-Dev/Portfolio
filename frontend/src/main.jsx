@@ -3,7 +3,7 @@ import { Profile, Archive, Business, End } from "./components/Inside";
 import { createRoot } from "react-dom/client";
 import { lazy, Suspense, useState, useEffect } from "react";
 import { MotionConfig } from "motion/react";
-import "@fontsource/anton/latin-400.css";
+import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./studio.css";
@@ -13,6 +13,7 @@ const Feedback = lazy(() => import("./components/Feedback"));
 import "./controls.css";
 import "./edition.css";
 import "./studioNext.css";
+import "./lunar.css";
 import snapshot from "./services/data.json";
 const endpoint = (import.meta.env.VITE_API_URL || "") + "/api/";
 function Studio() {
@@ -39,12 +40,12 @@ function Studio() {
   }, []);
   return (
     <MotionConfig reducedMotion="user">
-      <Navigation />
+      <Navigation content={content} />
       <Suspense fallback={null}>
         <Feedback />
       </Suspense>
       <main>
-        <Opening content={content} />
+        <Opening />
         <Work projects={content.projects} />
         <Profile prs={content.prs} />
         <Archive rows={content.credentials} />

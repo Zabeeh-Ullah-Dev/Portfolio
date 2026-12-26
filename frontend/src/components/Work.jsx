@@ -253,13 +253,15 @@ export default function Work({ projects }) {
     <section
       id="projects"
       ref={stage}
-      className="paper slab"
+      className="slab"
       aria-roledescription="carousel"
       aria-label="Selected projects"
     >
       <div className="bound">
         <div className="galleryTop spread">
-          <h2 className="kicker">Selected projects</h2>
+          <h2>
+            Selected work<span>.</span>
+          </h2>
           <div className="flex items-center gap-2">
             <span className="counter mr-3">
               <b>{number(index + 1)}</b> / {number(count)}

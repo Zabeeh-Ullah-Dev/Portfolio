@@ -5,44 +5,6 @@
     transform: translateY(12px);
   }
 }
-/* The lighting follows the portrait's own silhouette. */
-#home .cutout:after {
-  filter: none;
-  background: linear-gradient(
-    103deg,
-    #0006 3%,
-    transparent 38% 54%,
-    color-mix(in srgb, var(--orange) 15%, transparent) 66%,
-    color-mix(in srgb, var(--orange) 62%, transparent) 82%,
-    var(--orange) 95%
-  );
-  mix-blend-mode: overlay;
-}
-#home .cutout:before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(
-    91deg,
-    transparent 57%,
-    color-mix(in srgb, var(--orange) 6%, transparent) 64%,
-    color-mix(in srgb, var(--orange) 36%, transparent) 77%,
-    transparent 99%
-  );
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-#home .person:before {
-  display: none;
-}
-#home .person {
-  filter: drop-shadow(-10px 2px 22px #0007)
-    drop-shadow(9px 1px 6px color-mix(in srgb, var(--orange) 34%, transparent))
-    drop-shadow(
-      20px 5px 34px color-mix(in srgb, var(--orange) 18%, transparent)
-    );
-}
 :root {
   --black: #101114;
   --steel: #c9cdd2;
@@ -81,7 +43,7 @@
   content: "";
   width: 9px;
   height: 9px;
-  background: var(--orange);
+  background: var(--accent);
 }
 .symbolMark svg {
   fill: currentColor;
@@ -93,7 +55,7 @@
   letter-spacing: -0.018em;
 }
 .slab h2 span {
-  color: var(--orange);
+  color: var(--accent);
 }
 @media (max-width: 540px) {
   .slab h2:not(.kicker) {
@@ -118,62 +80,24 @@
 .local i {
   width: 7px;
   height: 7px;
-  background: var(--orange);
+  background: var(--accent);
   border-radius: 50%;
 }
 .local svg {
   width: 15px;
   height: 15px;
-  color: var(--orange);
+  color: var(--accent);
 }
 .story .control:not(.solid) {
   border-color: var(--rule);
 }
 .story .control:not(.solid):hover {
-  border-color: var(--orange);
+  border-color: var(--accent);
 }
 .portraitFrame {
   width: 96%;
   max-width: 610px;
   margin: auto;
-}
-.architectural {
-  background:
-    linear-gradient(123deg, #151619ba, transparent 64%, #fff5),
-    url(/studio.webp) 43% center/cover;
-  aspect-ratio: 4/5;
-  position: relative;
-  isolation: isolate;
-}
-.architectural:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--steel);
-  clip-path: polygon(44% 0, 100% 0, 100% 100%, 10% 100%);
-}
-.architectural:after {
-  content: "";
-  position: absolute;
-  inset: 4%;
-  border: 1px solid #fff5;
-  border-bottom-color: var(--orange);
-}
-.architectural img {
-  position: absolute;
-  width: 95%;
-  height: auto;
-  bottom: 0;
-  right: 0;
-  clip-path: url(#outline);
-  filter: grayscale(1) contrast(1.15);
-}
-.portraitFrame:before {
-  content: "";
-  position: absolute;
-  inset: -15px -15px 56px 15%;
-  border-top: 2px solid var(--orange);
-  border-right: 2px solid var(--orange);
 }
 .portraitFrame figcaption {
   margin-top: 16px;
@@ -208,7 +132,7 @@
   margin-top: -23px;
 }
 .graph button[aria-pressed="true"] span {
-  background: var(--orange);
+  background: var(--accent);
   box-shadow: inset 0 2px #10111455;
 }
 .graph button:hover span {
@@ -248,7 +172,7 @@
 }
 .track details[open]:after {
   border-color: var(--black);
-  background: var(--orange);
+  background: var(--accent);
   box-shadow: 0 0 0 5px var(--snow);
 }
 .track summary {
@@ -259,7 +183,7 @@
   display: none;
 }
 .track summary:focus-visible {
-  outline: 2px solid var(--orange-ink);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 5px;
 }
 .track summary .spread,
@@ -290,7 +214,7 @@
   margin-bottom: 16px;
 }
 .track strong {
-  color: var(--orange-ink);
+  color: var(--accent-ink);
   font: 500 17px var(--mono);
 }
 .flow {
@@ -355,15 +279,15 @@
   translate: 0 -6%;
   background: linear-gradient(
     125deg,
-    var(--orange),
-    color-mix(in srgb, var(--orange), white 22%),
-    var(--orange)
+    var(--accent),
+    color-mix(in srgb, var(--accent), white 22%),
+    var(--accent)
   );
-  border-color: var(--orange);
+  border-color: var(--accent);
   box-shadow:
-    2px 2px var(--orange),
-    7px 7px var(--orange-ink),
-    11px 11px var(--orange),
+    2px 2px var(--accent),
+    7px 7px var(--accent-ink),
+    11px 11px var(--accent),
     22px 22px 26px #0007;
 }
 .callout {
@@ -383,7 +307,7 @@
 }
 .model button[aria-pressed="true"] .callout,
 .layerText strong {
-  color: var(--orange);
+  color: var(--accent);
 }
 .signal {
   position: absolute;
@@ -401,7 +325,7 @@
   height: 12px;
   top: 0;
   left: -3px;
-  background: var(--orange);
+  background: var(--accent);
   animation: send 4s ease-in-out 2 paused;
 }
 .signal i + i {
@@ -467,7 +391,7 @@
   margin-top: 12px;
 }
 .kit svg {
-  color: var(--orange);
+  color: var(--accent);
   transition: translate 0.3s;
 }
 .kit article:hover svg {
@@ -498,7 +422,7 @@
   left: -58px;
   background: var(--snow);
   z-index: 1;
-  color: var(--orange-ink);
+  color: var(--accent-ink);
   box-shadow: 0 0 0 4px var(--snow);
 }
 .commits p {
@@ -545,7 +469,7 @@
   color: var(--steel);
 }
 #certifications .categories button:hover {
-  border-color: var(--orange);
+  border-color: var(--accent);
   color: white;
 }
 #certifications .categories button[aria-pressed="true"] {
@@ -613,7 +537,7 @@
   font-size: 14px;
 }
 .museum svg.lucide-arrow-up-right {
-  color: var(--orange);
+  color: var(--accent);
 }
 .zoomProof {
   width: min(1140px, 96vw);
@@ -664,7 +588,7 @@
   transform: scale(1.035);
 }
 .serviceRow .micro {
-  color: var(--orange-ink);
+  color: var(--accent-ink);
 }
 .serviceRow strong {
   display: block;
@@ -683,7 +607,7 @@
   margin: 0 0 18px;
 }
 #hire .brand:focus-visible {
-  outline-color: var(--orange);
+  outline-color: var(--accent);
 }
 .hire {
   margin-top: 32px;
@@ -753,7 +677,7 @@ footer .spread:last-child {
   padding-right: 54px;
 }
 footer a:hover {
-  color: var(--orange);
+  color: var(--accent);
 }
 @media (max-width: 900px) {
   .serviceRow {

@@ -10,9 +10,9 @@
   content: "";
   background: linear-gradient(
     132deg,
-    var(--orange) 10%,
-    color-mix(in srgb, var(--orange), white 54%) 52%,
-    var(--orange) 72%
+    var(--accent) 10%,
+    color-mix(in srgb, var(--accent), white 54%) 52%,
+    var(--accent) 72%
   );
   mask: url(/zu.svg) center/contain no-repeat;
 }
@@ -66,7 +66,7 @@ dialog.shell {
   border-bottom: 1px solid var(--rule);
 }
 .shellTop .micro {
-  color: var(--orange);
+  color: var(--accent);
   padding-left: 16px;
   border-left: 1px solid var(--rule);
 }
@@ -120,7 +120,7 @@ dialog.shell {
 .commandInput label,
 .commandInput button,
 .shellTop .leave:hover {
-  color: var(--orange);
+  color: var(--accent);
 }
 .typed {
   margin-bottom: 21px;
@@ -142,7 +142,7 @@ dialog.shell {
   color: white;
 }
 .output p b {
-  color: var(--orange);
+  color: var(--accent);
 }
 .output article {
   border-bottom: 1px solid var(--rule);
@@ -195,7 +195,7 @@ dialog.shell {
   background: #121515;
 }
 .shell .commandInput label {
-  color: var(--orange);
+  color: var(--accent);
   background: #121515;
   display: block;
   flex: none;
@@ -208,13 +208,13 @@ dialog.shell {
   outline: none;
   font: 16px var(--mono);
   padding: 10px 0;
-  caret-color: var(--orange);
+  caret-color: var(--accent);
 }
 .commandInput input::placeholder {
   color: #9da0a0;
 }
 .commandInput:focus-within {
-  box-shadow: inset 0 2px var(--orange);
+  box-shadow: inset 0 2px var(--accent);
 }
 .commandInput button {
   width: 44px;

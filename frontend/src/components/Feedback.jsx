@@ -22,7 +22,6 @@ export default function Feedback() {
           scrollTrigger: { trigger: el, start: "top 96%", once: true },
           y: 22,
           immediateRender: false,
-          opacity: 0.32,
           duration: 0.62,
           ease: "power3.out",
           clearProps: "opacity,transform",

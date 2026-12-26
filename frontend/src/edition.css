@@ -1,22 +1,3 @@
-:root {
-  --grade: 0deg;
-  --orange-ink: #a43116;
-}
-:root[data-tone="ice"] {
-  --orange: #66caff;
-  --grade: 187deg;
-  --orange-ink: #09557c;
-}
-:root[data-tone="mint"] {
-  --orange: #6be8af;
-  --grade: 125deg;
-  --orange-ink: #126349;
-}
-:root[data-tone="rose"] {
-  --orange: #ff85ad;
-  --grade: 319deg;
-  --orange-ink: #9b214c;
-}
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -33,15 +14,11 @@
     clip-path: circle(var(--radius) at var(--origin));
   }
 }
-.scenery,
-.cutout:after {
-  filter: hue-rotate(var(--grade));
-}
 #contact label:focus-within {
-  color: color-mix(in srgb, var(--orange), white 25%);
+  color: color-mix(in srgb, var(--accent), white 25%);
 }
 :is(a, button, input, textarea, select):focus-visible {
-  outline-color: var(--orange);
+  outline-color: var(--accent);
 }
 .paper :focus-visible,
 #hire :focus-visible {
@@ -61,7 +38,7 @@
   border-radius: 100%;
   width: 19px;
   height: 19px;
-  background: var(--orange);
+  background: var(--accent);
   transition: transform 0.4s;
 }
 .colorSwitch:after {
@@ -70,7 +47,7 @@
   inset: 6px;
   border-radius: 100%;
   border: 1px solid #ffffff70;
-  border-right-color: var(--orange);
+  border-right-color: var(--accent);
   transition: transform 0.6s;
 }
 .colorSwitch:hover:after {
@@ -78,78 +55,6 @@
 }
 .colorSwitch:hover i {
   transform: scale(0.8);
-}
-.who {
-  display: flex;
-  font: 500 16px var(--mono);
-  letter-spacing: 0;
-  gap: 6px;
-  position: absolute;
-  top: calc(100% + 12px);
-  height: 39px;
-}
-.who svg {
-  color: var(--orange);
-  stroke-width: 3;
-  width: 17px;
-}
-.who i {
-  background: var(--orange);
-  width: 0.48em;
-  height: 1.06em;
-  animation: cursor 1.15s steps(2) 4;
-}
-@keyframes cursor {
-  50% {
-    opacity: 0.22;
-  }
-}
-.who:hover {
-  color: var(--orange);
-}
-.who:hover svg {
-  translate: 3px 0;
-}
-@media (max-width: 1200px) {
-  #home .actionLine {
-    align-items: stretch;
-  }
-}
-@media (max-width: 1000px) {
-  .mastActions {
-    margin-left: auto;
-    gap: 6px;
-  }
-}
-@media (max-width: 760px) {
-  #home .introText {
-    bottom: 24%;
-    width: 100%;
-  }
-  .who {
-    position: static;
-    height: 34px;
-    margin: 4px auto -5px;
-    font-size: 14px;
-  }
-  #home .actionLine {
-    gap: 10px;
-  }
-  .hireLink {
-    padding: 9px 13px;
-  }
-}
-@media (max-width: 370px) {
-  #home .actionLine a {
-    font-size: 12px;
-    gap: 6px;
-  }
-  #home .talkLink {
-    padding: 0 10px;
-  }
-  .outlets .control {
-    gap: 6px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-new(root) {
@@ -164,7 +69,7 @@
       bottom: 0;
       left: 0;
       height: 2px;
-      background: var(--orange);
+      background: var(--accent);
       width: 100%;
       transform-origin: left;
       animation: read linear both;

@@ -1,5 +1,5 @@
 import { education, results } from "../services/education";
-import { useState, useEffect, useRef } from "react";
+import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import {
   ArrowUpRight,
   ArrowLeft,
@@ -42,31 +42,43 @@ function SymbolMark({ icon }) {
   );
 }
 
+const Globe = lazy(() => import("./Globe"));
 function About() {
+  const [near, setNear] = useState(false);
+  const frame = useRef(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "500px" },
+    );
+    observer.observe(frame.current);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <section className="slab" id="about">
-      <div className="bound grid items-center gap-12 md:grid-cols-[39%_1fr] lg:gap-[8vw]">
-        <figure className="portraitFrame relative">
+    <section className="slab paper" id="about">
+      <div className="bound bio grid items-center gap-12 md:grid-cols-[1fr_36%] lg:gap-[8vw]">
+        <figure ref={frame} className="portraitFrame relative">
           <div className="architectural">
-            <img
-              loading="lazy"
-              src="/photo.jpg"
-              alt="Zabeeh Ullah"
-              width="300"
-              height="400"
-            />
+            {near && (
+              <Suspense fallback={null}>
+                <Globe />
+              </Suspense>
+            )}
           </div>
           <figcaption className="spread micro">
-            <span>Zabeeh Ullah</span>
-            <span>PK &nbsp; / &nbsp; 34° N</span>
+            <span>Drag to rotate</span>
+            <Clock />
           </figcaption>
         </figure>
         <div className="story">
           <div className="kicker">About me</div>
           <h2>
-            Software
-            <br />
-            engineer<span>.</span>
+            Behind the code<span>.</span>
           </h2>
           <p>
             I’m Zabeeh, a Computer Science student at CUSIT in Peshawar. I build
@@ -152,9 +164,7 @@ function Education() {
         <div className="grid gap-12 lg:grid-cols-[37%_1fr] items-start">
           <div>
             <h2>
-              Academic
-              <br />
-              journey<span>.</span>
+              My studies<span>.</span>
             </h2>
             <Progress />
           </div>
@@ -366,13 +376,11 @@ const contributions = {
 function Experience({ prs }) {
   return (
     <section className="slab paper" id="experience">
-      <div className="bound grid items-start gap-10 lg:grid-cols-[35%_1fr]">
-        <div className="lg:sticky top-32">
+      <div className="bound">
+        <div className="sourceHead">
           <div className="kicker">Open source</div>
           <h2>
-            Merged
-            <br />
-            changes<span>.</span>
+            Contributions<span>.</span>
           </h2>
           <a
             className="underline"
@@ -565,6 +573,7 @@ function Viewer({ list, index, select, close }) {
   );
 }
 export function Archive({ rows }) {
+  const rail = useRef(null);
   const [category, filter] = useState("All");
   const [active, select] = useState(null);
   const list = rows.filter(
@@ -586,18 +595,54 @@ export function Archive({ rows }) {
             <button
               key={cat}
               aria-pressed={category === cat}
-              onClick={() => filter(cat)}
+              onClick={() => {
+                filter(cat);
+                rail.current.scrollLeft = 0;
+              }}
             >
               {cat}
             </button>
           ))}
         </div>
-        <div className="museum grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="railControls">
+          <span className="micro" aria-live="polite">
+            {list.length} {list.length === 1 ? "credential" : "credentials"}
+          </span>
+          {list.length > 1 &&
+            [-1, 1].map((dir) => (
+              <button
+                key={dir}
+                aria-label={
+                  dir < 0 ? "Previous credentials" : "Next credentials"
+                }
+                className="control square"
+                onClick={() => {
+                  const el = rail.current;
+                  const step =
+                    el.children[1].offsetLeft - el.children[0].offsetLeft;
+                  const last =
+                    el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
+                  el.scrollTo({
+                    left:
+                      dir > 0 && last
+                        ? 0
+                        : dir < 0 && el.scrollLeft < 1
+                          ? el.scrollWidth
+                          : el.scrollLeft + step * dir,
+                    behavior: matchMedia("(prefers-reduced-motion:reduce)")
+                      .matches
+                      ? "instant"
+                      : "smooth",
+                  });
+                }}
+              >
+                {dir < 0 ? <ArrowLeft /> : <ArrowRight />}
+              </button>
+            ))}
+        </div>
+        <div className="museum" ref={rail}>
           {list.map((item, i) => (
-            <article
-              key={item.title}
-              className={i % 5 < 2 ? "lg:col-span-3" : "lg:col-span-2"}
-            >
+            <article key={item.title}>
               <button
                 className="proofButton"
                 onClick={() => select(i)}
@@ -715,6 +760,7 @@ export function Business({ endpoint }) {
       setPending(false);
     }
   }
+  const [focusService, showService] = useState(0);
   const [type, setType] = useState("");
   const [length, setLength] = useState(0);
   return (
@@ -725,31 +771,44 @@ export function Business({ endpoint }) {
           <h2>
             What I build<span>.</span>
           </h2>
-          {offers.map(([title, description], i) => (
-            <article
-              className="serviceRow grid items-center gap-5 md:gap-8"
-              key={title}
-            >
-              <img loading="lazy" src={"/object" + i + ".webp"} alt="" />
-              <div>
-                <div className="micro">
-                  Service &nbsp; / &nbsp; {count(i + 1)}
-                </div>
-                <h3>{title}</h3>
-              </div>
-              <div>
-                <strong>{problems[i]}</strong>
-                <p>{description}</p>
-                <a
-                  href="#contact"
-                  className="underline"
-                  onClick={() => setType(title)}
-                >
-                  Discuss your project <ArrowUpRight />
-                </a>
-              </div>
-            </article>
-          ))}
+          <div className="offerLayout">
+            <div className="serviceVisual">
+              <img
+                key={focusService}
+                alt=""
+                loading="lazy"
+                src={"/object" + (focusService ?? 0) + ".webp"}
+              />
+            </div>
+            <div>
+              {offers.map(([title, description], i) => (
+                <article className="serviceRow" key={title}>
+                  <h3>
+                    <button
+                      aria-expanded={focusService === i}
+                      aria-controls={"service-" + i}
+                      onClick={() => showService(i === focusService ? null : i)}
+                    >
+                      <span className="micro">{count(i + 1)}</span>
+                      {title}
+                      <Plus />
+                    </button>
+                  </h3>
+                  <div hidden={focusService !== i} id={"service-" + i}>
+                    <strong>{problems[i]}</strong>
+                    <p>{description}</p>
+                    <a
+                      href="#contact"
+                      className="underline"
+                      onClick={() => setType(title)}
+                    >
+                      Discuss your project <ArrowUpRight />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
       <section className="slab" id="contact">

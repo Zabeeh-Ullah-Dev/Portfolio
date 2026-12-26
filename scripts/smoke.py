@@ -22,7 +22,7 @@ def check(browser, width, height):
     page.evaluate("document.fonts.ready")
     locate = page.locator
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
-    for tone in ("ice", "mint", "rose", "ember"):
+    for tone in ("mint", "rose", "gold", "lunar"):
         locate(".colorSwitch").first.click()
         expect(locate("html")).to_have_attribute("data-tone", tone)
     locate(".who").click()
@@ -74,6 +74,7 @@ def check(browser, width, height):
             "document.querySelector('.bigImage img')?.naturalWidth > 0"
         )
         page.keyboard.press("Escape")
+    locate(".serviceRow h3 button").nth(2).click()
     locate(".serviceRow a").nth(2).click()
     expect(locate("select[name=type]")).to_have_value("React dashboards")
     locate("input[name=name]").fill("Test user")

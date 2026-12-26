@@ -118,7 +118,7 @@ const items = [
 const sectionId = (name) =>
   ({ Skills: "expertise", "Open Source": "experience" })[name] ||
   name.toLowerCase();
-export function Navigation() {
+export function Navigation({ content }) {
   const [open, setOpen] = useState(false),
     [current, select] = useState("Home");
   const toggle = useRef(null);
@@ -178,66 +178,57 @@ export function Navigation() {
           ))}
         </nav>
         <div className="mastActions">
+          <Identity content={content} />
           <ColorSwitch />
           <a href="#hire" className="hireLink">
-            Hire Me <ArrowUpRight />
+            Hire me <ArrowUpRight />
           </a>
         </div>
       </div>
     </header>
   );
 }
-export function Opening({ content }) {
+export function Opening() {
   const ref = useRef();
   useLayoutEffect(() => {
-    const media = gsap.matchMedia();
-    media.add(
-      "(prefers-reduced-motion: no-preference)",
+    const mm = gsap.matchMedia();
+    mm.add(
+      "(prefers-reduced-motion:no-preference)",
       () => {
-        const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
-        intro
-          .from(".nameplate", { clipPath: "inset(100% 0 0 0)", duration: 0.72 })
+        const timeline = gsap.timeline({
+          defaults: { ease: "power3.out", clearProps: "opacity,transform" },
+        });
+        timeline
+          .from(".solar", { scale: 0.78, opacity: 0, duration: 1.3 })
+          .from(".face", { y: 30, opacity: 0, duration: 0.88 }, 0.13)
           .from(
-            ".person",
-            {
-              opacity: 0,
-              y: 24,
-              duration: 0.76,
-              clearProps: "transform,translate,opacity",
-            },
-            0.15,
+            ".intro h1 b",
+            { yPercent: 105, stagger: 0.09, duration: 0.85 },
+            0.04,
           )
           .from(
-            ".introText,.actionLine,.base",
-            {
-              opacity: 0,
-              y: 10,
-              duration: 0.5,
-              stagger: 0.06,
-              clearProps: "transform,opacity",
-            },
-            0.31,
+            ".availability,.role,.actionLine,.flightDeck",
+            { opacity: 0, y: 13, stagger: 0.065, duration: 0.66 },
+            0.32,
           );
+        const drift = gsap.quickTo(".orbitSystem", "x", { duration: 1.2 });
+        const lift = gsap.quickTo(".orbitSystem", "y", { duration: 1.2 });
+        const point = (e) => {
+          if (e.pointerType === "mouse") {
+            drift((e.clientX / innerWidth - 0.5) * 24);
+            lift((e.clientY / innerHeight - 0.5) * 20);
+          }
+        };
+        const home = ref.current;
+        home.addEventListener("pointermove", point);
+        return () => home.removeEventListener("pointermove", point);
       },
       ref,
     );
-    media.add(
-      "(prefers-reduced-motion: no-preference) and (min-width: 960px)",
-      () => {
-        const move = gsap.quickTo(".scenery", "y", { duration: 0.45 });
-        function scroll() {
-          if (scrollY <= innerHeight * 1.2) move(scrollY * 0.12);
-        }
-        window.addEventListener("scroll", scroll, { passive: true });
-        return () => window.removeEventListener("scroll", scroll);
-      },
-      ref,
-    );
-    return () => media.revert();
+    return () => mm.revert();
   }, []);
   return (
-    <section id="home" ref={ref}>
-      <div className="scenery" />
+    <section ref={ref} id="home">
       <svg aria-hidden="true" className="mask">
         <defs>
           <clipPath id="outline" clipPathUnits="objectBoundingBox">
@@ -248,87 +239,76 @@ export function Opening({ content }) {
           </clipPath>
         </defs>
       </svg>
-      <div className="bound stage">
-        <div className="dateline micro">
-          <span>
+
+      <div className="bound launch">
+        <div className="intro">
+          <div className="availability micro">
             <i />
             Available for work
-          </span>
-          <span>
-            <MapPin /> Peshawar, Pakistan
-          </span>
-        </div>
-        <h1 aria-label="Zabeeh Ullah" className="nameplate">
-          <svg
-            viewBox="0 0 1200 242"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <text
-              x="0"
-              y="218"
-              textLength="562"
-              lengthAdjust="spacingAndGlyphs"
-            >
-              ZABEEH
-            </text>
-            <text
-              x="682"
-              y="218"
-              textLength="472"
-              lengthAdjust="spacingAndGlyphs"
-            >
-              ULLAH
-            </text>
-            <rect
-              fill="var(--orange)"
-              x="1163"
-              y="182"
-              width="36"
-              height="36"
-            />
-          </svg>
-        </h1>
-        <div className="person">
-          <div className="cutout">
-            <img
-              src="/photo.jpg"
-              alt="Zabeeh Ullah"
-              width="300"
-              height="400"
-              fetchPriority="high"
-            />
           </div>
-        </div>
-        <div className="introText">
-          <p>
+          <h1 aria-label="Zabeeh Ullah">
+            <span>
+              <b>Zabeeh</b>
+            </span>{" "}
+            <span>
+              <b>
+                Ullah<span className="dot">.</span>
+              </b>
+            </span>
+          </h1>
+          <p className="role">
             Software Engineer <span>&amp;</span>
             <br />
             Full-Stack MERN Developer
           </p>
-          <Identity content={content} />
+          <div className="actionLine">
+            <a className="hot" href="#projects">
+              Explore projects <ArrowDown />
+            </a>
+            <a
+              className="cv"
+              href={resume + "assets/Zabeeh-Ullah-ATS-Resume.pdf"}
+            >
+              <FileDown />
+              Résumé
+            </a>
+          </div>
         </div>
-        <div className="actionLine">
-          <a className="hot" href="#projects">
-            Explore Projects <ArrowDown />
-          </a>
-          <a href="#contact" className="talkLink">
-            Let’s Talk <ArrowUpRight />
-          </a>
+        <div className="astro">
+          <div className="orbitSystem" aria-hidden="true">
+            <div className="solar" />
+            <div className="orbit">
+              <i />
+              <i />
+            </div>
+            <div className="orbit second">
+              <i />
+            </div>
+            <div className="ticks" />
+          </div>
+          <div className="face">
+            <div className="silhouette">
+              <img
+                alt="Zabeeh Ullah"
+                src="/photo.jpg"
+                width="300"
+                height="400"
+                fetchPriority="high"
+              />
+            </div>
+          </div>
         </div>
-        <div className="base">
-          <Networks />
-          <a href="#projects" className="descend micro">
-            <ArrowDown /> Scroll to explore
-          </a>
-          <a
-            href={resume + "assets/Zabeeh-Ullah-ATS-Resume.pdf"}
-            className="cv"
-          >
-            <FileDown />
-            Download Resume
-          </a>
-        </div>
+      </div>
+      <div className="bound flightDeck">
+        <Networks />
+        <a href="#projects" className="micro dive">
+          <ArrowDown />
+          Scroll to explore
+        </a>
+        <span className="micro location">
+          <MapPin />
+          Peshawar, Pakistan
+        </span>
       </div>
     </section>
   );

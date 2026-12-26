@@ -2,9 +2,9 @@ import { useRef, useState, useLayoutEffect } from "react";
 import { CornerDownLeft, Terminal, Folder, X } from "lucide-react";
 import { createPortal } from "react-dom";
 
-const tones = ["ember", "ice", "mint", "rose"];
+const tones = ["lunar", "mint", "rose", "gold"];
 try {
-  const saved = localStorage.getItem("studio-tone");
+  const saved = localStorage.getItem("lunar-tone");
   if (tones.includes(saved)) document.documentElement.dataset.tone = saved;
 } catch {}
 export function ColorSwitch() {
@@ -23,7 +23,7 @@ export function ColorSwitch() {
       root.dataset.tone = next;
       window.dispatchEvent(new Event("tone"));
       try {
-        localStorage.setItem("studio-tone", next);
+        localStorage.setItem("lunar-tone", next);
       } catch {}
     };
     const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
