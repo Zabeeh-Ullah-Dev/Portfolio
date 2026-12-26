@@ -5,134 +5,302 @@
       "summary": "An adaptive study coach that turns goals into focus sessions, streaks, points and daily quizzes.",
       "challenge": "At SLAY HACKS 2026, I tackled a familiar problem. What should you study next when your original plan slips?",
       "architecture": "A React study desk connects the timer, adaptive plans and quizzes. The Express API supports MongoDB persistence when configured.",
-      "status": "Demo mode \u00b7 No persistent storage",
+      "status": "Demo mode · No persistent storage",
       "tags": "React,TypeScript,Express,MongoDB",
-      "image": "/project0.webp",
+      "image": "/workshots/slayyourday.webp",
       "link": "https://slayyourday.vercel.app",
-      "repo": "https://github.com/Zabeeh-Ullah-Dev/slayyourday"
+      "repo": "https://github.com/Zabeeh-Ullah-Dev/slayyourday",
+      "slug": "slayyourday",
+      "category": "Study planning",
+      "problem": "What should I study next when my plan slips?",
+      "role": "Full-stack development",
+      "flow": [
+        "Study desk",
+        "Express API",
+        "MongoDB · optional"
+      ],
+      "lesson": "A missed study block changes the whole plan. Putting the next task beside the timer makes it easier to start again.",
+      "phone": "/workshots/slayyourday-phone.webp"
     },
     {
       "title": "CodeVerse (Axiom Code)",
       "summary": "Practice C++ and JavaScript with coding games, algorithm visualizers and 200 data structure and algorithm problems.",
       "challenge": "Students can memorize a loop without seeing how it changes a data structure. Step-by-step visualizations connect the code to the result.",
       "architecture": "The React frontend runs JavaScript exercises locally and simulates C++. An Express and MongoDB service supports accounts separately.",
-      "status": "Guest version \u00b7 No sign-in or server sync. The deployed build failed to start during testing. Screenshot from local development.",
+      "status": "Local guest build · C++ is simulated. Accounts require a separate backend.",
       "tags": "React,JavaScript,Express,MongoDB",
-      "image": "/project1.webp",
-      "link": "https://learn-cpp-js-games.vercel.app",
-      "repo": "https://github.com/Zabeeh-Ullah-Dev/learn-cpp-js-games"
+      "image": "/workshots/codeverse.webp",
+      "link": "",
+      "repo": "https://github.com/Zabeeh-Ullah-Dev/learn-cpp-js-games",
+      "slug": "codeverse",
+      "category": "Interactive learning",
+      "problem": "How can students see what a loop does to their data?",
+      "role": "Full-stack development",
+      "flow": [
+        "Practice problem",
+        "JavaScript or simulated C++",
+        "Visual trace"
+      ],
+      "lesson": "Pausing after one operation makes a changing array much easier to follow than a finished diagram.",
+      "phone": "/workshots/codeverse-phone.webp"
     },
     {
       "title": "FixNear",
       "summary": "Find a plumber, electrician, mechanic or technician by service and neighborhood, then compare prices and reviews.",
       "challenge": "A long list of providers makes it hard to narrow a search to people nearby.",
       "architecture": "React filters sample listings and keeps simulated booking requests in the browser. No provider receives a booking.",
-      "status": "Prototype \u00b7 Example providers and reviews",
+      "status": "Prototype · Example providers and reviews",
       "tags": "React,Vite,Lucide",
-      "image": "/project2.webp",
+      "image": "/workshots/fixnear.webp",
       "link": "https://fixnear-flax.vercel.app",
-      "repo": "https://github.com/Zabeeh-Ullah-Dev/FixNear"
+      "repo": "https://github.com/Zabeeh-Ullah-Dev/FixNear",
+      "slug": "fixnear",
+      "category": "Local services",
+      "problem": "Which nearby professional fits the job and the budget?",
+      "role": "Frontend development",
+      "flow": [
+        "Sample listings",
+        "Trade + location filters",
+        "Booking preview"
+      ],
+      "lesson": "A useful result starts with two constraints. Filtering by both trade and neighborhood cuts down the comparison work.",
+      "phone": "/workshots/fixnear-phone.webp"
     },
     {
       "title": "ExpenseSplit",
       "summary": "Organize group expenses, record purchases and see who owes money at a glance.",
       "challenge": "Shared costs get hard to follow when different people pay for meals, rent and travel.",
       "architecture": "A React dashboard groups expenses and uses Recharts to show spending over time. The demo starts with example browser data.",
-      "status": "Local data \u00b7 No multi-user sync",
+      "status": "Local data · No multi-user sync",
       "tags": "React,Tailwind CSS,Recharts",
-      "image": "/project3.webp",
+      "image": "/workshots/expensesplit.webp",
       "link": "https://expensesplit-gamma.vercel.app",
-      "repo": "https://github.com/Zabeeh-Ullah-Dev/ExpenseSplit"
+      "repo": "https://github.com/Zabeeh-Ullah-Dev/ExpenseSplit",
+      "slug": "expensesplit",
+      "category": "Shared expenses",
+      "problem": "Who owes what when everyone pays for different things?",
+      "role": "Frontend development",
+      "flow": [
+        "Group expenses",
+        "Balance calculation",
+        "Recharts dashboard"
+      ],
+      "lesson": "A total alone leaves a group guessing. Pairing the balance with the purchases makes it possible to check the numbers.",
+      "phone": "/workshots/expensesplit-phone.webp"
     },
     {
-      "title": "Exact LMS",
-      "summary": "A learning management system for students, teachers and administrators.",
+      "title": "Exact LMS / GDC Badraga LMS",
+      "summary": "The public sign-in screen for Government Degree College Badraga’s learning management system.",
       "challenge": "Course materials, deadlines and feedback often live in separate tools. The plan brings them into role-specific workspaces.",
       "architecture": "The React entry screen is deployed. Planned course, lesson, quiz, assignment and progress modules depend on the Express API and MongoDB configuration.",
-      "status": "Frontend only \u00b7 Authentication and database pending",
+      "status": "Frontend only · Authentication and database pending",
       "tags": "React,Node.js,Express,MongoDB",
-      "image": "/project4.webp",
-      "link": "https://lms-zabeeh.vercel.app",
-      "repo": "https://github.com/Zabeeh-Ullah-Dev/learning-management-system"
+      "image": "/workshots/exact-lms.webp",
+      "link": "https://lms-zabeeh.vercel.app/#/login",
+      "repo": "https://github.com/Zabeeh-Ullah-Dev/learning-management-system",
+      "slug": "exact-lms",
+      "category": "Education",
+      "problem": "How can students and staff start from the same entry point?",
+      "role": "Frontend development",
+      "flow": [
+        "Public sign-in",
+        "Planned Express API",
+        "Planned MongoDB store"
+      ],
+      "lesson": "A sign-in screen is only the entry point. Access checks for each role belong on the server before any course records are returned.",
+      "phone": "/workshots/exact-lms-phone.webp"
     }
   ],
   "credentials": [
-    {
-      "title": "Google Prompting Essentials",
-      "issuer": "Google",
-      "date": "Dec 24, 2026",
-      "link": "https://coursera.org/verify/specialization/YJPCO9ZZSVN0",
-      "category": "AI"
-    },
     {
       "title": "Google Project Management Professional Certificate",
       "issuer": "Google",
       "date": "Dec 25, 2026",
       "link": "https://coursera.org/verify/professional-cert/YT4F8HA4CP3I",
-      "category": "Project management"
+      "category": "Project management",
+      "image": "/credentials/1.webp"
     },
     {
-      "title": "McKinsey.org Forward Program",
-      "issuer": "McKinsey & Company",
-      "date": "December 2026",
-      "link": "https://www.credly.com/badges/30960dcc-913a-4922-a436-1a576617336f/linked_in_profile",
-      "category": "Leadership"
-    },
-    {
-      "title": "2026 Aspire Leaders Program",
-      "issuer": "Aspire Institute",
-      "date": "December 2026",
-      "link": "",
-      "category": "Leadership"
-    },
-    {
-      "title": "CCNA: Introduction to Networks",
-      "issuer": "Cisco Networking Academy",
-      "date": "May 22, 2026",
-      "link": "https://www.netacad.com/certificates/?issuanceId=56381ddb-53af-46b2-a0e8-7fa8ed8fc694",
-      "category": "Networking"
-    },
-    {
-      "title": "Google AI Essentials",
+      "title": "Google Prompting Essentials",
       "issuer": "Google",
-      "date": "Nov 11, 2026",
-      "link": "https://coursera.org/verify/specialization/0YMT1YDTL3Y6",
-      "category": "AI"
+      "date": "Dec 24, 2026",
+      "link": "https://coursera.org/verify/specialization/YJPCO9ZZSVN0",
+      "category": "AI",
+      "image": "/credentials/0.webp"
     },
     {
       "title": "Google AI Professional Certificate",
       "issuer": "Google",
       "date": "Nov 9, 2026",
       "link": "https://coursera.org/verify/professional-cert/FKB1E7DO8WA4",
-      "category": "AI"
+      "category": "AI",
+      "image": "/credentials/6.webp"
+    },
+    {
+      "title": "McKinsey.org Forward Program",
+      "issuer": "McKinsey & Company",
+      "date": "December 2026",
+      "link": "https://www.credly.com/badges/30960dcc-913a-4922-a436-1a576617336f/linked_in_profile",
+      "category": "Leadership",
+      "image": "/credentials/2.webp"
+    },
+    {
+      "title": "2026 Aspire Leaders Program",
+      "issuer": "Aspire Institute",
+      "date": "December 2026",
+      "link": "",
+      "category": "Leadership",
+      "image": "/credentials/3.webp"
+    },
+    {
+      "title": "Google AI Essentials",
+      "issuer": "Google",
+      "date": "Nov 11, 2026",
+      "link": "https://coursera.org/verify/specialization/0YMT1YDTL3Y6",
+      "category": "AI",
+      "image": "/credentials/5.webp"
     },
     {
       "title": "AI Fundamentals",
       "issuer": "Google",
       "date": "Nov 4, 2026",
       "link": "https://coursera.org/verify/ZFNI8J40W2IW",
-      "category": "AI"
+      "category": "AI",
+      "image": "/credentials/7.webp"
     },
     {
       "title": "Introduction to AI",
       "issuer": "Google",
       "date": "Nov 3, 2026",
       "link": "https://coursera.org/verify/EARH3DX840GQ",
-      "category": "AI"
+      "category": "AI",
+      "image": "/credentials/8.webp"
+    },
+    {
+      "title": "CCNA: Introduction to Networks",
+      "issuer": "Cisco Networking Academy",
+      "date": "May 22, 2026",
+      "link": "https://www.netacad.com/certificates/?issuanceId=56381ddb-53af-46b2-a0e8-7fa8ed8fc694",
+      "category": "Networking",
+      "image": "/credentials/4.webp"
     },
     {
       "title": "WordPress Website Development Course",
       "issuer": "Coursera",
       "date": "July 2026",
       "link": "https://www.coursera.org/account/accomplishments/verify/O8ZW6C11BBBY",
-      "category": "Development"
+      "category": "Development",
+      "image": "/credentials/9.webp"
     },
     {
       "title": "Introduction to HTML, CSS and JavaScript",
       "issuer": "IBM",
       "date": "June 2026",
       "link": "https://www.coursera.org/account/accomplishments/verify/2HZD03X6GYES",
-      "category": "Development"
+      "category": "Development",
+      "image": "/credentials/10.webp"
+    }
+  ],
+  "name": "Zabeeh Ullah",
+  "role": "Software Engineer & Full-Stack MERN Developer",
+  "email": "zabeehullah2005@gmail.com",
+  "location": "Peshawar, Pakistan",
+  "domain": "https://zabeeh-ullah.netlify.app",
+  "cv": "https://zabeeh-ullah-dev.github.io/zabeeh-ullah-cv/assets/Zabeeh-Ullah-ATS-Resume.pdf",
+  "social": {
+    "GitHub": "https://github.com/Zabeeh-Ullah-Dev",
+    "LinkedIn": "https://pk.linkedin.com/in/zabeeh-ullah-1b6094382",
+    "Upwork": "https://www.upwork.com/freelancers/~0179472960fdde189b",
+    "Fiverr": "https://www.fiverr.com/zabeehullah_dev",
+    "WhatsApp": "https://wa.me/923070509981"
+  },
+  "asOf": "2026-12-26",
+  "merged": 76,
+  "search": "https://github.com/search?q=is%3Apr+is%3Amerged+author%3AZabeeh-Ullah-Dev+-user%3AZabeeh-Ullah-Dev&type=pullrequests",
+  "cgpa": "3.72",
+  "semester": "5th",
+  "gpas": [
+    [
+      3.69,
+      3.69
+    ],
+    [
+      3.92,
+      3.83
+    ],
+    [
+      3.39,
+      3.67
+    ],
+    [
+      3.83,
+      null
+    ]
+  ],
+  "graduation": "September 2028",
+  "degree": "BS Computer Science",
+  "school": "City University of Science and Information Technology, Peshawar",
+  "intro": "I build tools that help students plan their day, neighbors find local services and friends split the bill.",
+  "featured": [
+    {
+      "link": "https://github.com/flisk-sh/flisk-cli/pull/1401",
+      "title": "fix(mcp): reject non-string command parts",
+      "date": "2026-12-26T09:41:51Z",
+      "changes": [
+        6,
+        41,
+        16
+      ]
+    },
+    {
+      "link": "https://github.com/flisk-sh/flisk-cli/pull/1400",
+      "title": "fix(mcp): ignore request messages without an id",
+      "date": "2026-12-26T09:11:14Z",
+      "changes": [
+        4,
+        38,
+        0
+      ]
+    },
+    {
+      "link": "https://github.com/flisk-sh/flisk-cli/pull/1336",
+      "title": "fix(discovery): refuse skipped stack names and report stranded manifests (#1009)",
+      "date": "2026-12-25T14:27:20Z",
+      "changes": [
+        7,
+        145,
+        30
+      ]
+    },
+    {
+      "link": "https://github.com/flisk-sh/flisk-export/pull/103",
+      "title": "fix(render): include required secret names",
+      "date": "2026-12-25T14:10:32Z",
+      "changes": [
+        2,
+        77,
+        11
+      ]
+    },
+    {
+      "link": "https://github.com/geolens-io/geolens/pull/4711",
+      "title": "fix(backup): override inherited postgres stop signal",
+      "date": "2026-12-24T21:36:06Z",
+      "changes": [
+        3,
+        14,
+        0
+      ]
+    },
+    {
+      "link": "https://github.com/tabler/tabler-icons/pull/1937",
+      "title": "Add list-numbers-increment icon",
+      "date": "2026-12-24T13:43:57Z",
+      "changes": [
+        1,
+        22,
+        0
+      ]
     }
   ]
 }

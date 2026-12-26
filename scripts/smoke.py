@@ -1,92 +1,69 @@
-"""Optional, read-only browser regression checks against the local production build."""
-
+"""Check the production build on localhost. Contact submission is intercepted."""
 from pathlib import Path
 from shutil import which
 import json
+from playwright.sync_api import sync_playwright, expect
 
-from playwright.sync_api import expect, sync_playwright
+data = json.loads((Path(__file__).resolve().parents[1]/"backend/seed.json").read_text())
+base = "http://127.0.0.1:3100"
 
-
-def check(browser, width, height):
-    errors = []
-    page = browser.new_page(
-        viewport={"width": width, "height": height},
-        reduced_motion="reduce",
-        has_touch=width < 768,
-    )
-    page.on("pageerror", lambda exc: errors.append(str(exc)))
+def check(browser, width, motion):
+    page = browser.new_page(viewport={"width":width,"height":800}, reduced_motion=motion)
     page.set_default_timeout(8000)
-    # Never send a contact inquiry during a regression run.
-    page.route("**/api/contact", lambda route: route.abort())
-    page.goto("http://localhost:3000/")
+    errors = []
+    page.on("pageerror",lambda error: errors.append(str(error)))
+    page.route("**/api/contact",lambda route: route.fulfill(status=201,json={"saved":True}))
+    page.goto(base)
+    loc = page.locator
     page.evaluate("document.fonts.ready")
-    locate = page.locator
-    assert page.evaluate("document.body.scrollWidth <= innerWidth")
-    locate(".who").click()
-    for command, expected in [
-        ("whoami", "Zabeeh"),
-        ("cd skills", "React"),
-        ("cd projects", "FixNear"),
-    ]:
-        locate("#shellInput").fill(command)
-        page.keyboard.press("Enter")
-        expect(locate(".output").last).to_contain_text(expected)
-    page.keyboard.press("Escape")
-    expect(locate(".who")).to_be_focused()
-    locate(".actionLine .hot").click()
-    data = json.loads(
-        (Path(__file__).resolve().parents[1] / "backend/seed.json").read_text(
-            encoding="utf-8"
-        )
-    )
-    for index, item in enumerate(data["projects"]):
-        demo = locate(".projectActions a").nth(index)
-        expect(demo).to_be_visible()
-        expect(demo).to_have_attribute("href", item["link"])
-        expect(demo).to_have_attribute("target", "_blank")
-        image = locate(".projectScene").nth(index)
-        image.scroll_into_view_if_needed()
-        image.locator("img").evaluate("img=>img.decode()")
-        image.click()
-        expect(locate("#studyName")).to_have_text(item["title"])
-        expect(locate(".study .outlets a").first).to_have_attribute(
-            "href", item["link"]
-        )
-        expect(locate(".study .outlets a").last).to_have_attribute("href", item["repo"])
-        for tab in locate(".switches button").all():
-            tab.click()
-            page.wait_for_function(
-                "document.querySelector('.enlarged img')?.naturalWidth > 0"
-            )
+    assert page.evaluate("document.body.scrollWidth<=innerWidth && document.querySelector('.reach').getBoundingClientRect().bottom<innerHeight")
+    if motion == "no-preference":
+        loc("#pause").click()
+        expect(loc("html")).to_have_class("js paused")
+    if width < 900:
+        loc("#menu").click()
+        expect(loc("nav a").first).to_be_focused()
         page.keyboard.press("Escape")
-    for key in (".model button", ".graph button", ".categories button"):
-        for button in locate(key).all():
-            button.click()
-            expect(button).to_have_attribute("aria-pressed", "true")
-    locate(".categories button").first.click()
-    expect(locate(".proofButton")).to_have_count(len(data["credentials"]))
-    for button in locate(".proofButton").all():
-        button.click()
-        page.wait_for_function(
-            "document.querySelector('.bigImage img')?.naturalWidth > 0"
-        )
+        expect(loc("#menu")).to_be_focused()
+    loc(".rail").focus()
+    page.keyboard.press("ArrowRight")
+    page.wait_for_function("document.querySelector('.rail').scrollLeft>40")
+    page.keyboard.press("End")
+    expect(loc("#next")).to_be_disabled()
+    for index,p in enumerate(data["projects"]):
+        card=loc(".project").nth(index)
+        expect(card.locator(".shot")).to_have_attribute("href","/work/"+p["slug"]+"/")
+        expect(card.get_by_text("GitHub")).to_have_attribute("href",p["repo"])
+        if p["link"]:
+            expect(card.get_by_text("Live Demo")).to_have_attribute("href",p["link"])
+        else:
+            expect(card.get_by_text("Live Demo")).to_have_count(0)
+    for btn in loc("[data-index]").all():
+        btn.click()
+        loc("dialog[open] img").evaluate("img=>img.decode()")
         page.keyboard.press("Escape")
-    locate(".serviceRow h3 button").nth(2).click()
-    locate(".serviceRow a").nth(2).click()
-    expect(locate("select[name=type]")).to_have_value("React dashboards")
-    locate("input[name=name]").fill("Test user")
-    locate("input[name=email]").fill("browser@example.invalid")
-    locate("textarea[name=message]").fill("This should never reach storage.")
-    locate("#contact form button").click()
-    expect(locate("#contact [role=status]")).to_contain_text("unconfirmed")
-    assert not errors, errors
+    loc("[data-service]").first.click()
+    expect(loc("[name=service]")).to_have_value("Business websites")
+    loc("[value=Internship]").check()
+    expect(loc("#freelance")).to_be_hidden()
+    loc("[name=name]").fill("Test contact")
+    loc("[name=email]").fill("test@example.com")
+    loc("textarea").fill("Simulated contact form test.")
+    loc("#inquiry button").click()
+    expect(loc("#inquiry p")).to_contain_text("received")
+    for p in data["projects"]:
+        page.goto(base+"/work/"+p["slug"]+"/")
+        expect(loc("h1")).to_have_text(p["title"])
+        page.evaluate("document.fonts.ready")
+        assert page.evaluate("document.body.scrollWidth<=innerWidth"),p["slug"]
+        for img in loc(".case img").all():
+            img.evaluate("i=>{i.loading='eager';return i.decode()}")
+    assert not errors,errors
+    print(width, motion, "passed")
     page.close()
-    print(f"{width} × {height} passed")
 
-
-if __name__ == "__main__":
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(executable_path=which("chromium"))
-        for size in [(1440, 900), (390, 844)]:
-            check(browser, *size)
-        browser.close()
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=which("chromium"))
+    for width,motion in [(360,"reduce"),(1440,"no-preference")]:
+        check(browser,width,motion)
+    browser.close()
