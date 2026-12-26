@@ -47,7 +47,7 @@ export function Channel({ name, floating = false, label = false }) {
               (item) =>
                 !el.contains(item) &&
                 item.matches(
-                  "a,button,select,input,textarea,.deliverable,.journey li,.museum article,.grades,.directories,.description p,.diff p,.storyCopy p,.explain p,.extras p,.contact p",
+                  "a,button,select,input,textarea,summary,.slab p, .slab h3, .slab label, .slab h2, .slab img, .slab li, .slab strong, .slab h4, .slab .micro, .slab .callout, .slab .diff",
                 ),
             ),
         );
@@ -109,11 +109,15 @@ const items = [
   "Projects",
   "About",
   "Education",
-  "Expertise",
+  "Skills",
+  "Open Source",
   "Certifications",
   "Services",
   "Contact",
 ];
+const sectionId = (name) =>
+  ({ Skills: "expertise", "Open Source": "experience" })[name] ||
+  name.toLowerCase();
 export function Navigation() {
   const [open, setOpen] = useState(false),
     [current, select] = useState("Home");
@@ -124,7 +128,7 @@ export function Navigation() {
         items
           .filter(
             (x) =>
-              document.getElementById(x.toLowerCase())?.getBoundingClientRect()
+              document.getElementById(sectionId(x))?.getBoundingClientRect()
                 .top <
               innerHeight * 0.32,
           )
@@ -162,12 +166,12 @@ export function Navigation() {
         >
           {open ? <X /> : <Menu />}
         </button>
-        <nav>
+        <nav aria-label="Main">
           {items.map((x) => (
             <a
               key={x}
               aria-current={x === current ? "location" : undefined}
-              href={"#" + x.toLowerCase()}
+              href={"#" + sectionId(x)}
             >
               {x}
             </a>

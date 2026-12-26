@@ -1,6 +1,6 @@
-# Zabeeh Ullah — The Developer’s Digital Studio
+# Zabeeh Ullah — Kinetic Engineering Gallery
 
-React and Vite portfolio with a separately deployable Express API. Use Node.js 24 and MongoDB 8 or Atlas. The canonical production domain is https://zabeeh-ullah.netlify.app/.
+React, Tailwind CSS and Vite portfolio with a Node.js and Express API. Use Node.js 24, Python 3.10+ and MongoDB 8 or Atlas. Python prepares the offline data, validates the images and builds the optional Blender artwork. The canonical production domain is https://zabeeh-ullah.netlify.app/.
 
 ## Local setup
 
@@ -30,26 +30,26 @@ Visit http://localhost:3000. The development and preview servers proxy /api to p
 
 ## Content and verification
 
-Public projects and credentials live in backend/seed.json. Seeding updates matching titles without clearing collections. Mirror changes in frontend/src/services/data.json for offline rendering. GitHub merged PRs refresh on request every 15 minutes, with a public snapshot in backend/merged.json and the frontend fallback. GitHub credentials stay on the server.
+Public projects and credentials live in backend/seed.json. Seeding updates matching titles without clearing collections. The frontend predev and prebuild hooks run scripts/prepare.py to validate public URLs, check WebP dimensions and regenerate frontend/src/services/data.json for offline rendering. No pip packages are required. GitHub merged PRs refresh on request every 15 minutes, with a public snapshot in backend/merged.json and the frontend fallback. GitHub credentials stay on the server.
 
-The SVG is a hand trace of the submitted ZU logo. The original portrait from the previous site's assets/photo.jpg is clipped using a CSS and SVG mask. A CSS mask keeps the original logo paths and matches the selected accent. CSS shadows and edge lighting follow the same theme without changing the portrait file. The studio portrait uses the original pixels with a grayscale CSS treatment over a generated architectural background. The opening uses GSAP, the desk photo uses Motion for React and the project carousel uses CSS transforms. The interactive request diagram uses CSS perspective. Reduced-motion settings disable the entrance and parallax animations. WhatsApp uses the confirmed number in frontend/src/components/Opening.jsx and opens a message for review. No message is sent automatically. The desktop and mobile tabs show captures of the deployments, except CodeVerse. SlayYourDay’s promotional layers show the local repository’s built-in sample study history. Exact LMS dashboard and course images come from its own student components mounted locally with its course and academic fixtures. Hosted authentication is still pending. The ExpenseSplit form was captured by navigating from its dashboard. CodeVerse’s live bundle threw a JavaScript initialization error. For those screenshots only, a local copy moved OOP_SYSTEM_BLUEPRINTS below BASE_OOP_SYSTEM_BLUEPRINTS in frontend/src/data/oop/modules.js. No external code or deployment was changed. Recheck the live demo before removing the warning.
+The SVG is a hand trace of the submitted ZU logo. The original portrait from the previous site's assets/photo.jpg is clipped using a CSS and SVG mask. A CSS mask keeps the original logo paths and matches the selected accent. CSS shadows and edge lighting follow the same theme without changing the portrait file. The studio portrait uses the original pixels with a grayscale CSS treatment over a generated architectural background. The opening uses GSAP and sections animate with ScrollTrigger. Motion for React coordinates perspective changes between product renders. The interactive request diagram uses CSS perspective. Reduced-motion settings disable the entrance and parallax animations. WhatsApp uses the confirmed number in frontend/src/components/Opening.jsx and opens a message for review. No message is sent automatically. The desktop and mobile tabs show captures of the deployments, except CodeVerse. SlayYourDay’s promotional layers show the local repository’s built-in sample study history. Exact LMS uses the deployed sign-in screen only. Hosted authentication is still pending. The ExpenseSplit form was captured by navigating from its dashboard. CodeVerse’s live bundle threw a JavaScript initialization error. For those screenshots only, a local copy moved OOP_SYSTEM_BLUEPRINTS below BASE_OOP_SYSTEM_BLUEPRINTS in frontend/src/data/oop/modules.js. No external code or deployment was changed. Recheck the live demo before removing the warning.
 
 The gallery has eleven credentials. Eight previews are WebP renders of Zabeeh’s supplied PDFs. The McKinsey badge, IBM coursework and WordPress course previews come from the existing issuer pages. Source PDFs and their metadata are excluded. The Coursera verification codes for Google AI Professional and AI Fundamentals come from the supplied PDFs. Cisco verification requires sign-in. Aspire has no public verification URL. Run `npm run seed` from the backend directory after updating a previously seeded database to synchronize the credential records.
 
 ## Project exhibition
 
-Five project panels move between persistent positions using CSS perspective and pointer lighting. Select a side panel to center it or select the featured panel to open the case study. Mobile screens show the active project and the edges of its nearest neighbors. GSAP handles the opening and section entrances.
+The gallery shows one project at a time. Each product display uses a render of the real interface mapped to a different three-dimensional scene. CSS adds pointer lighting and depth without requiring WebGL. Five smaller images provide direct navigation.
 
 Use the previous and next buttons, the named selectors, horizontal swipes or the left and right keys while the showcase is active. Open the visual or the case-study link to inspect the original screens and deployment notes. Escape closes the dialog. System reduced motion skips 3D movement and scroll reveals.
 
-The original data is in src/services/data.json inside frontend. Additional capture metadata lives in frontend/src/components/Work.jsx in project order. Keep those records aligned when editing this fixed five-project selection.
+Edit backend/seed.json for project data. Additional capture metadata lives in frontend/src/components/Work.jsx in project order. Keep those records aligned when editing this fixed five-project selection.
 
 ## Studio controls
 
 - The small circle beside Hire Me cycles through ember, ice, mint and rose. The selection stays in local browser storage. Browsers without the View Transition API and devices requesting reduced motion apply changes instantly.
 - Select Terminal in the hero to open the full-screen portfolio shell. Use `whoami`, `ls`, `cd skills`, `cd projects`, `cd education`, `cd certificates`, `cd experience`, `cd services`, or `cd contact`. Type `cd ..` to return home. The shell also supports `pwd`, `help`, `clear`, Tab completion and arrow-key history. Press Escape or type `exit` to return to the graphical page. Commands run locally as predefined interface actions. The app never runs operating system commands.
-- The education timeline and the terminal share `frontend/src/services/education.js`, based on the [public CV](https://github.com/Zabeeh-Ullah-Dev/zabeeh-ullah-cv/blob/main/src/data/cvData.ts). Select a semester to inspect its SGPA and CGPA. The certificate gallery supports grid and list views, categories and a keyboard-navigable full-size viewer. Terminal users can open each certificate from `cd certificates`.
-- Studio view uses five Blender renders with actual screen captures on the devices. The full-size images are lazy-loaded near the gallery. Interface view shows detail crops, while the case studies provide original screenshots. See the project notes for any limitations of the hosted versions.
+- The education timeline and the terminal share `frontend/src/services/education.js`, based on the [public CV](https://github.com/Zabeeh-Ullah-Dev/zabeeh-ullah-cv/blob/main/src/data/cvData.ts). Select a semester to inspect its SGPA and CGPA. The certificate gallery supports category filters and a keyboard-navigable full-size viewer. Terminal users can open each certificate from `cd certificates`.
+- Studio view uses five Blender renders with actual screen captures on the devices. The full-size images are lazy-loaded near the gallery. Case studies provide original screenshots and implementation notes. See the project notes for any limitations of the hosted versions.
 - A static build can display all sections using the local snapshot. The contact form needs the running Express service and MongoDB. On a static host, set VITE_API_URL before building. The app only confirms receipt when the API reports a successful save.
 
 ## Regenerating the Studio images
@@ -57,11 +57,19 @@ The original data is in src/services/data.json inside frontend. Additional captu
 The optimized files are already included. To rebuild from the screen captures, run these commands from the repository root with Blender 4.3.2 and ImageMagick installed. Use `draft` in place of `final` for a quick preview, and supply only the project numbers you need.
 
 ```sh
-blender -b -P design/product.py -- final 0 1 2 3 4
-for i in 0 1 2 3 4; do
-  convert "design/renders/real$i.png" -quality 89 "frontend/public/studio/$i.webp"
-  convert "design/renders/real$i.png" -resize 224x140 -quality 82 "frontend/public/studio/small$i.webp"
-done
+blender -b -P design/gallery.py -- final 0 1 2 3 4
 ```
 
 The service sculptures can also be rebuilt with `blender -b -P design/services.py`. Convert each resulting `design/renders/artN.png` to `frontend/public/objectN.webp` at quality 90.
+
+## Browser checks
+
+With the local preview running on port 3000, install Playwright in a Python virtual environment and run the regression checks from the repository root.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/smoke.py
+```
+
+The script checks desktop and phone layouts with reduced motion, changes colors, opens the terminal and project studies, checks project links and screen captures, opens the certificate previews and exercises the form’s offline state. It intercepts the contact request before it reaches the server. Keep server validation covered with `npm --prefix backend test`.

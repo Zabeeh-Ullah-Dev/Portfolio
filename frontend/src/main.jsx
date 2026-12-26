@@ -1,6 +1,7 @@
+import "./tailwind.css";
 import { Profile, Archive, Business, End } from "./components/Inside";
 import { createRoot } from "react-dom/client";
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { MotionConfig } from "motion/react";
 import "@fontsource/anton/latin-400.css";
 import "@fontsource-variable/manrope";
@@ -8,7 +9,7 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./studio.css";
 import { Opening, Navigation, Channel } from "./components/Opening";
 import Work from "./components/Work";
-import Feedback from "./components/Feedback";
+const Feedback = lazy(() => import("./components/Feedback"));
 import "./controls.css";
 import "./edition.css";
 import "./studioNext.css";
@@ -39,7 +40,9 @@ function Studio() {
   return (
     <MotionConfig reducedMotion="user">
       <Navigation />
-      <Feedback />
+      <Suspense fallback={null}>
+        <Feedback />
+      </Suspense>
       <main>
         <Opening content={content} />
         <Work projects={content.projects} />

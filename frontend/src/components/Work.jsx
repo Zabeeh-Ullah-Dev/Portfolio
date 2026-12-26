@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   ArrowRight,
   ArrowLeft,
   Maximize2,
-  Camera,
-  PanelsTopLeft,
   X,
 } from "lucide-react";
 import git from "simple-icons/icons/github.svg?raw";
@@ -15,38 +13,38 @@ import "./exhibit.css";
 const details = [
   {
     type: "AI study coach",
-    main: "study",
-    cards: ["tasks", "studyMob"],
+    solution:
+      "Bring the next task, a focus timer and a short quiz together on one study desk.",
     extras: { Dashboard: "study", Goals: "tasks", "Study stats": "studyMob" },
     note: "The dashboard and goals use the app’s built-in sample data in a local build. The hosted demo has no persistent database.",
   },
   {
     type: "Code practice",
-    main: "viz",
-    cards: ["code", "dsa"],
+    solution:
+      "Pair each practice problem with a visual trace that students can step through at their own pace.",
     extras: { Visualizer: "viz", Challenges: "dsa", Code: "code" },
-    note: "Captured from the local guest build after a startup fix. C++ execution is simulated. The hosted frontend failed to start during testing.",
+    note: "The local guest build simulates C++ execution. Accounts and saved progress require the local backend. The hosted app failed to initialize during testing.",
   },
   {
     type: "Local services",
-    main: "project2",
-    cards: ["mobile2"],
+    solution:
+      "Let people filter by location and trade before comparing providers and opening a booking form.",
     extras: {},
     note: "This prototype uses example providers. Booking requests stay in the browser.",
   },
   {
     type: "Shared expenses",
-    main: "project3",
-    cards: ["split"],
+    solution:
+      "Record who paid once and calculate each person’s share in the group ledger.",
     extras: { "Split form": "split" },
     note: "The demo uses sample groups and local data. Expenses do not sync between users.",
   },
   {
     type: "Learning platform",
-    main: "dash",
-    cards: ["courses"],
-    extras: { Dashboard: "dash", Courses: "courses" },
-    note: "The student portal and courses are local frontend previews with sample data. Only the sign-in page is deployed.",
+    solution:
+      "Start with one sign-in page for the college. Role-specific workspaces are planned.",
+    extras: {},
+    note: "The public site displays the sign-in page. Authentication and database configuration are pending.",
   },
 ];
 const number = (n) => String(n).padStart(2, "0");
@@ -93,7 +91,9 @@ function Badges({ project }) {
   );
 }
 function Study({ project, detail, index, close }) {
-  const [tab, set] = useState("Desktop");
+  const [tab, set] = useState(
+    index < 2 ? Object.keys(detail.extras)[0] : "Desktop",
+  );
   const images = {
     Desktop: project.image,
     Mobile: "/mobile" + index + ".webp",
@@ -156,7 +156,13 @@ function Study({ project, detail, index, close }) {
         <Destinations project={project} />
         {[
           ["Challenge", project.challenge],
-          ["Features", project.summary],
+          ["Solution", detail.solution],
+          [
+            "Features",
+            index === 4
+              ? "The deployed frontend provides a college sign-in screen on desktop and mobile."
+              : project.summary,
+          ],
           ["Architecture", project.architecture],
         ].map(([heading, body]) => (
           <div className="caseRow" key={heading}>
@@ -168,45 +174,12 @@ function Study({ project, detail, index, close }) {
     </dialog>
   );
 }
-function Artwork({ id, detail }) {
-  return (
-    <span className={"poster art" + id} aria-hidden="true">
-      <span className="pattern" />
-      <span className="floatUI">
-        <span className="window">
-          <span className="chrome">
-            <i />
-            <i />
-            <i />
-          </span>
-          <img
-            src={"/" + detail.main + ".webp"}
-            loading="eager"
-            draggable="false"
-            alt=""
-          />
-        </span>
-        {detail.cards.map((name, i) => (
-          <span key={name} className={"inset crop" + i}>
-            <img
-              src={"/" + name + ".webp"}
-              loading="eager"
-              draggable="false"
-              alt=""
-            />
-          </span>
-        ))}
-      </span>
-      <span className="light" />
-    </span>
-  );
-}
 export default function Work({ projects }) {
   const [index, select] = useState(0);
-  const [studio, setStudio] = useState(true);
+
   const [show, setShow] = useState(false);
 
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() || navigator.hardwareConcurrency <= 2;
   const stage = useRef(),
     swipe = useRef(null),
     blockClick = useRef(false);
@@ -262,7 +235,8 @@ export default function Work({ projects }) {
     if (!e.isPrimary || e.button !== 0) return;
     blockClick.current = false;
     swipe.current = [e.clientX, e.clientY];
-    if (e.pointerType === "mouse") e.target.setPointerCapture(e.pointerId);
+    if (e.pointerType === "mouse")
+      e.currentTarget.setPointerCapture(e.pointerId);
   }
   function up(e) {
     if (!swipe.current || !e.isPrimary) return;
@@ -274,156 +248,131 @@ export default function Work({ projects }) {
       move(x < 0 ? 1 : -1);
     }
   }
+  const timing = { duration: reduce ? 0 : 0.42, ease: [0.17, 0.75, 0.28, 1] };
   return (
     <section
-      className="slab showFloor"
       id="projects"
-      aria-label="Selected projects"
-      aria-roledescription="carousel"
       ref={stage}
+      className="paper slab"
+      aria-roledescription="carousel"
+      aria-label="Selected projects"
     >
       <div className="bound">
-        <div className="workHeader">
-          <div className="indexLine micro">
-            <i /> Selected work
-          </div>
-          <div className="viewMode" role="group" aria-label="Project view">
-            <button aria-pressed={studio} onClick={() => setStudio(true)}>
-              <Camera />
-              Studio
-            </button>
-            <button aria-pressed={!studio} onClick={() => setStudio(false)}>
-              <PanelsTopLeft />
-              Interface
-            </button>
-          </div>
-        </div>
-      </div>
-      <div className="projectBill" key={project.repo}>
-        <h2>{project.title.split(" (")[0]}</h2>
-      </div>
-      <div
-        className="runway"
-        onPointerDown={down}
-        onPointerUp={up}
-        onPointerCancel={() => (swipe.current = null)}
-        onClickCapture={(e) => {
-          if (blockClick.current && e.detail) {
-            e.preventDefault();
-            e.stopPropagation();
-          }
-          blockClick.current = false;
-        }}
-      >
-        {projects.map((item, i) => {
-          const step =
-            ((i - index + count + Math.floor(count / 2)) % count) -
-            Math.floor(count / 2);
-          const front = step === 0;
-          return (
+        <div className="galleryTop spread">
+          <h2 className="kicker">Selected projects</h2>
+          <div className="flex items-center gap-2">
+            <span className="counter mr-3">
+              <b>{number(index + 1)}</b> / {number(count)}
+            </span>
             <button
-              key={item.repo}
-              tabIndex={front ? 0 : -1}
-              className="panelView"
-              data-slot={step}
-              style={{ "--slot": step }}
-              aria-label={
-                front
-                  ? "Open " + item.title + " case study"
-                  : "Select " + item.title
-              }
-              aria-haspopup={front ? "dialog" : undefined}
-              onClick={() => (front ? setShow(true) : select(i))}
-              onPointerMove={front ? pan : undefined}
-              onPointerLeave={reset}
+              className="control square"
+              aria-label="Previous project"
+              onClick={() => move(-1)}
             >
-              {studio ? (
-                <span className="device">
-                  <img
-                    draggable="false"
-                    loading="lazy"
-                    src={"/studio/" + i + ".webp"}
-                    width="1360"
-                    height="850"
-                    alt=""
-                  />
-                  <span className="light" />
-                </span>
-              ) : (
-                <Artwork id={i} detail={details[i]} />
-              )}
-              {front && (
-                <span className="inspect">
-                  <Maximize2 />
-                </span>
-              )}
+              <ArrowLeft />
             </button>
-          );
-        })}
-      </div>
-      <div className="bound">
-        <div className="transport">
-          <button
-            className="control square"
-            aria-label="Previous project"
-            onClick={() => move(-1)}
-          >
-            <ArrowLeft />
-          </button>
-          <span className="counter">
-            <strong>{number(index + 1)}</strong> / {number(count)}
-          </span>
-          <div className="projectSteps">
-            {projects.map((p, i) => (
-              <button
-                key={p.repo}
-                aria-label={"Show " + p.title}
-                aria-pressed={i === index}
-                onClick={() => select(i)}
-              />
-            ))}
+            <button
+              className="control square"
+              aria-label="Next project"
+              onClick={() => move(1)}
+            >
+              <ArrowRight />
+            </button>
           </div>
-          <button
-            className="control square"
-            aria-label="Next project"
-            onClick={() => move(1)}
-          >
-            <ArrowRight />
-          </button>
         </div>
-        <div className="information" aria-live="polite" aria-atomic="true">
-          <div className="description" key={project.repo}>
-            <div className="micro">
-              {index === 1 ? "Axiom Code / " : ""}
-              {detail.type}
-            </div>
-
-            <p>{project.summary}</p>
-            <Badges project={project} />
-            <p className="condition">
-              {index === 1
-                ? "Local guest build · Live demo unavailable"
-                : index === 4
-                  ? "Local dashboard preview · Live sign-in screen only"
-                  : index === 0
-                    ? "Sample data · Demo without persistent storage"
+        <div className="projectLayout grid items-center gap-y-6">
+          <div
+            className="description min-w-0"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <div className="copy" key={project.repo}>
+              <div className="micro">
+                P.{number(index + 1)} &nbsp; / &nbsp;{" "}
+                {index === 1 ? "Axiom Code" : detail.type}
+              </div>
+              <h3>{project.title.split(" (")[0]}</h3>
+              <p>{project.summary}</p>
+              <Badges project={project} />
+              <p className="condition">
+                {index === 1
+                  ? "Local guest build · Simulated C++ · Hosted demo failed to start"
+                  : index === 2
+                    ? "Frontend prototype · Sample listings and local requests"
                     : project.status}
-            </p>
-          </div>
-          <div className="workLinks">
+              </p>
+            </div>
             <Destinations project={project} />
-            <button className="underline" onClick={() => setShow(true)}>
+            <button
+              className="underline"
+              onClick={() => setShow(true)}
+              aria-haspopup="dialog"
+            >
               View case study <ArrowRight />
             </button>
           </div>
+          <button
+            className="projectScene relative w-full"
+            aria-label={"Open " + project.title + " case study"}
+            aria-haspopup="dialog"
+            onPointerDown={down}
+            onPointerUp={up}
+            onPointerCancel={() => (swipe.current = null)}
+            onPointerMove={pan}
+            onPointerLeave={reset}
+            onClick={(e) => {
+              if (!blockClick.current || !e.detail) setShow(true);
+              blockClick.current = false;
+            }}
+          >
+            <AnimatePresence initial={false} mode="sync">
+              <motion.span
+                className="plate"
+                key={project.repo}
+                initial={
+                  reduce
+                    ? false
+                    : { opacity: 0, z: -240, rotateY: -17, x: "10%" }
+                }
+                animate={{ opacity: 1, z: 0, x: "0%", rotateY: 0 }}
+                exit={{ opacity: 0, z: -360, rotateY: 16, x: "-14%" }}
+                transition={timing}
+              >
+                <span className="productDisplay">
+                  <img
+                    src={"/studio/stage" + index + ".webp"}
+                    draggable={false}
+                    width="1360"
+                    height="850"
+                    loading="lazy"
+                    alt=""
+                  />
+                </span>
+              </motion.span>
+            </AnimatePresence>
+            <span className="inspect">
+              <Maximize2 />
+            </span>
+          </button>
+          <div className="thumbnails grid grid-cols-5 gap-2 md:gap-4">
+            {projects.map((p, i) => (
+              <button
+                key={p.repo}
+                aria-pressed={i === index}
+                aria-label={"Show " + p.title}
+                onClick={() => select(i)}
+              >
+                <img
+                  src={"/studio/thumb" + i + ".webp"}
+                  loading="lazy"
+                  alt=""
+                  width="328"
+                  height="205"
+                />
+              </button>
+            ))}
+          </div>
         </div>
-        <a
-          className="more"
-          href="https://github.com/Zabeeh-Ullah-Dev?tab=repositories"
-        >
-          <Github />
-          More projects on GitHub <ArrowUpRight />
-        </a>
         {show && (
           <Study
             project={project}

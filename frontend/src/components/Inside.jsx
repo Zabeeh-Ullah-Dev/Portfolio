@@ -1,18 +1,14 @@
 import { education, results } from "../services/education";
 import { useState, useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   ArrowLeft,
   ArrowRight,
   ArrowDown,
-  LayoutGrid,
-  List,
-  Check,
   FileText,
-  GraduationCap,
   GitMerge,
   MapPin,
+  Plus,
   Clock3,
   Maximize2,
   X,
@@ -29,6 +25,10 @@ import cpp from "simple-icons/icons/cplusplus.svg?raw";
 import mysql from "simple-icons/icons/mysql.svg?raw";
 import vercel from "simple-icons/icons/vercel.svg?raw";
 import netlify from "simple-icons/icons/netlify.svg?raw";
+import tailwind from "simple-icons/icons/tailwindcss.svg?raw";
+import python from "simple-icons/icons/python.svg?raw";
+import html from "simple-icons/icons/html5.svg?raw";
+import css from "simple-icons/icons/css.svg?raw";
 import "./chapters.css";
 
 const count = (i) => String(i).padStart(2, "0");
@@ -41,89 +41,140 @@ function SymbolMark({ icon }) {
     />
   );
 }
-function Index({ n, children }) {
+
+function About() {
   return (
-    <div className="indexLine micro">
-      <i /> {n} / {children}
-    </div>
+    <section className="slab" id="about">
+      <div className="bound grid items-center gap-12 md:grid-cols-[39%_1fr] lg:gap-[8vw]">
+        <figure className="portraitFrame relative">
+          <div className="architectural">
+            <img
+              loading="lazy"
+              src="/photo.jpg"
+              alt="Zabeeh Ullah"
+              width="300"
+              height="400"
+            />
+          </div>
+          <figcaption className="spread micro">
+            <span>Zabeeh Ullah</span>
+            <span>PK &nbsp; / &nbsp; 34° N</span>
+          </figcaption>
+        </figure>
+        <div className="story">
+          <div className="kicker">About me</div>
+          <h2>
+            Software
+            <br />
+            engineer<span>.</span>
+          </h2>
+          <p>
+            I’m Zabeeh, a Computer Science student at CUSIT in Peshawar. I build
+            full-stack web apps with React, Node.js, Express and MongoDB.
+          </p>
+          <p>
+            I like problems I can see up close. How do I get back on track after
+            missing a study session? How much do I owe a friend after a trip?
+            Those questions became SlayYourDay and ExpenseSplit.
+          </p>
+          <p>
+            In open source, I’ve been working on the small details that make a
+            developer’s day easier, from clearer warnings to commands that work
+            with spaces in file paths.
+          </p>
+          <div className="local micro flex-wrap">
+            <span>
+              <MapPin /> Peshawar, Pakistan
+            </span>
+            <span>
+              <i /> Available for work
+            </span>
+          </div>
+          <div className="flex gap-3 flex-wrap">
+            <a
+              className="control"
+              href={resume}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <FileText /> View CV
+            </a>
+            <a className="control solid" href="#contact">
+              Let’s talk <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
-const chapters = [
-  [
-    "My story",
-    "I’m Zabeeh, a Computer Science student and full-stack developer based in Peshawar, Pakistan.",
-    "I build tools for problems I run into myself. Planning a study session became SlayYourDay. Keeping track of shared bills became ExpenseSplit.",
-  ],
-  [
-    "How I work",
-    "I start with one task a person needs to finish.",
-    "For FixNear, that meant narrowing a long list of service providers to someone nearby. In open source, it often means reproducing a bug and writing a test for it before changing the code.",
-  ],
-];
-function About() {
-  const [view, setView] = useState(0);
-  const reduced = useReducedMotion();
+function Progress() {
+  const [term, select] = useState(results.length - 1);
   return (
-    <section className="paper slab" id="about">
+    <figure className="transcript">
+      <figcaption className="spread micro">
+        <span>Semester GPA</span> <span>Scale / 4.00</span>
+      </figcaption>
+      <div className="graph grid grid-cols-4 gap-2">
+        {results.map(([grade], i) => (
+          <button
+            key={i}
+            aria-pressed={term === i}
+            onClick={() => select(i)}
+            aria-label={
+              grade.toFixed(2) +
+              " S" +
+              count(i + 1) +
+              ", semester " +
+              (i + 1) +
+              " GPA"
+            }
+          >
+            <span style={{ height: grade * 25 + "%" }}>
+              <b>{grade.toFixed(2)}</b>
+            </span>{" "}
+            S{count(i + 1)}
+          </button>
+        ))}
+      </div>
+      <div className="spread micro" aria-live="polite">
+        <span>Semester {count(term + 1)}</span>
+        <strong>{results[term][1].toFixed(2)} CGPA</strong>
+      </div>
+    </figure>
+  );
+}
+function Education() {
+  return (
+    <section id="education" className="slab paper">
       <div className="bound">
-        <div className="bioTop">
-          <Index n="01">About me</Index>
-          <span className="micro">
-            <MapPin />
-            Peshawar, Pakistan
-          </span>
-        </div>
-        <div className="bioFeature">
+        <div className="kicker">Education</div>
+        <div className="grid gap-12 lg:grid-cols-[37%_1fr] items-start">
           <div>
             <h2>
-              Behind
+              Academic
               <br />
-              the code<span>.</span>
+              journey<span>.</span>
             </h2>
-            <div className="storyChoices">
-              {chapters.map(([name], i) => (
-                <button
-                  key={name}
-                  aria-pressed={i === view}
-                  onClick={() => setView(i)}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-            <div className="storyCopy" aria-live="polite" key={view}>
-              <p>{chapters[view][1]}</p>
-              <p>{chapters[view][2]}</p>
-            </div>
-            <div className="quickJump">
-              <a className="underline" href={resume}>
-                <FileText />
-                Online résumé
-                <ArrowUpRight />
-              </a>
-              <a className="underline" href="#education">
-                <GraduationCap />
-                Education
-                <ArrowDown />
-              </a>
-            </div>
+            <Progress />
           </div>
-          <figure className="studioImage">
-            <motion.img
-              loading="lazy"
-              initial={reduced ? false : { scale: 1.13 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.4 }}
-              src="/desk.webp"
-              width="1440"
-              height="960"
-              alt="Studio illustration with a monitor and desk in side light"
-            />
-            <figcaption className="micro">
-              <Clock />
-            </figcaption>
-          </figure>
+          <div className="track">
+            {education.map(([name, institute, date, grade], i) => (
+              <details key={name} open={!i}>
+                <summary>
+                  <span className="micro">{date}</span>
+                  <span className="spread">
+                    {name}
+                    <Plus />
+                  </span>
+                </summary>
+                <div>
+                  <p>{institute}</p>
+                  <strong>{grade}</strong>
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -145,7 +196,7 @@ export const stack = [
     "Asynchronous JavaScript · Deployment",
   ],
   [
-    "Express",
+    "Express.js",
     express,
     "API",
     "The contact endpoint checks the submission rate, rejects spam and validates each field before passing the inquiry to the database.",
@@ -161,11 +212,37 @@ export const stack = [
 ];
 export const toolsets = [
   [
-    "Foundations",
+    "Frontend",
+    [
+      ["React", react],
+      ["HTML", html],
+      ["CSS", css],
+      ["Tailwind", tailwind],
+    ],
+    "Responsive layouts and reusable interfaces",
+  ],
+  [
+    "Backend",
+    [
+      ["Node.js", node],
+      ["Express.js", express],
+    ],
+    "REST APIs, input validation and error handling",
+  ],
+  [
+    "Databases",
+    [
+      ["MongoDB", mongo],
+      ["MySQL", mysql],
+    ],
+    "Data modeling and queries",
+  ],
+  [
+    "Languages",
     [
       ["C/C++", cpp],
-      ["MySQL", mysql],
       ["JavaScript", js],
+      ["Python", python],
     ],
     "Object-oriented programming, data structures and algorithms",
   ],
@@ -182,151 +259,75 @@ export const toolsets = [
   [
     "Practice",
     [],
-    "AI fundamentals, prompt engineering, responsible AI, project management and problem-solving",
+    "AI fundamentals, prompt engineering, responsible AI and project management",
   ],
 ];
-function Education() {
-  const [term, setTerm] = useState(3);
-  const y = (v) => 150 - (v - 3) * 130;
+function Skills() {
+  const [layer, select] = useState(0);
+  const [name, icon, role, description, tools] = stack[layer];
   return (
-    <section className="paper slab" id="education">
+    <section id="expertise" className="slab">
       <div className="bound">
-        <Index n="02">Academic record</Index>
-        <div className="spread">
-          <h2>Education</h2>
-          <a href="#certifications" className="underline">
-            Credentials <ArrowDown />
-          </a>
-        </div>
-        <ol className="journey">
-          {education.map(([degree, school, date, score]) => (
-            <li key={degree}>
-              <time className="micro">{date}</time>
-              <h3>{degree}</h3>
-              <p>{school}</p>
-              <b>{score}</b>
-            </li>
-          ))}
-        </ol>
-        <div className="transcript">
-          <div>
-            <div className="micro">BS Computer Science</div>
-            <h3>Semester {count(term + 1)}</h3>
-            <div className="marks" aria-live="polite">
-              <span>
-                {results[term][0]} <small>SGPA</small>
-              </span>
-              <span>
-                {results[term][1]} <small>CGPA</small>
-              </span>
+        <div className="kicker">Technical skills</div>
+        <h2>
+          Inside the stack<span>.</span>
+        </h2>
+        <div className="flow grid items-center md:grid-cols-2">
+          <div
+            className="model"
+            role="group"
+            aria-label="Explore the MERN layers"
+          >
+            <div className="signal" aria-hidden="true">
+              <i />
+              <i />
+            </div>
+            {stack.map(([tech, mark, job], i) => (
+              <button
+                key={tech}
+                aria-pressed={i === layer}
+                onClick={() => select(i)}
+                aria-label={tech + " " + job}
+              >
+                <span className="metal">
+                  <SymbolMark icon={mark} />
+                </span>
+                <span className="callout">{tech}</span>
+              </button>
+            ))}
+          </div>
+          <div className="layerText">
+            <div className="micro">
+              Example flow &nbsp; / &nbsp; Contact form
+            </div>
+            <div key={layer} aria-live="polite">
+              <h3>
+                <SymbolMark icon={icon} />
+                {name}
+              </h3>
+              <strong className="micro">
+                {count(layer + 1)} &nbsp; / &nbsp; {role}
+              </strong>
+              <p>{description}</p>
+              <div className="tools">{tools}</div>
             </div>
           </div>
-          <div className="grades">
-            <svg
-              viewBox="0 0 600 165"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              {[20, 85, 150].map((pos) => (
-                <path key={pos} d={"M0 " + pos + " H600"} stroke="#ffffff25" />
-              ))}
-              <polyline
-                fill="none"
-                points={results
-                  .map(([score], i) => 75 + 150 * i + "," + y(score))
-                  .join(" ")}
-                pathLength="1"
-              />
-            </svg>
-            {results.map(([sgpa], i) => (
-              <button
-                aria-label={
-                  "S" +
-                  count(i + 1) +
-                  " · Semester " +
-                  (i + 1) +
-                  ", SGPA " +
-                  sgpa
-                }
-                key={i}
-                onClick={() => setTerm(i)}
-                aria-pressed={term === i}
-              >
-                <i style={{ top: y(sgpa) / 1.65 + "%" }} />
-                <span>S{count(i + 1)}</span>
-              </button>
-            ))}
-          </div>
         </div>
-      </div>
-    </section>
-  );
-}
-function Skills() {
-  const [step, pick] = useState(0);
-  const [name, mark, role, text, tools] = stack[step];
-  const [set, change] = useState(1);
-  return (
-    <section className="slab" id="expertise">
-      <div className="bound">
-        <Index n="03">Expertise</Index>
-        <div className="engineHead">
-          <h2>Technical skills</h2>
-          <p>
-            Follow your message from the contact form to the database. Select a
-            layer to see how it works.
-          </p>
-        </div>
-        <div className="signalMap">
-          {stack.map(([label, icon, part], i) => (
-            <button
-              key={label}
-              aria-pressed={step === i}
-              onClick={() => pick(i)}
-            >
-              <span className="micro">
-                {count(i + 1)} / {part}
-              </span>
-              <SymbolMark icon={icon} />
-              <strong>{label}</strong>
-            </button>
+        <div className="kit grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {toolsets.map(([title, marks, text]) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              <div className="flex flex-wrap gap-4">
+                {marks.map(([title, icon]) => (
+                  <span className="inline-flex items-center gap-2" key={title}>
+                    <SymbolMark icon={icon} />
+                    {title}
+                  </span>
+                ))}
+              </div>
+              <p>{text}</p>
+            </article>
           ))}
-        </div>
-        <div className="explain">
-          <div key={name} aria-live="polite">
-            <h3>
-              <SymbolMark icon={mark} />
-              {name}
-            </h3>
-            <p>{text}</p>
-            <small>{tools}</small>
-          </div>
-          <button className="underline" onClick={() => pick((step + 1) % 4)}>
-            {step === 3 ? "Start again" : "Next step"}
-            <ArrowRight />
-          </button>
-        </div>
-        <div className="extras">
-          <div>
-            {toolsets.map(([label], i) => (
-              <button
-                key={label}
-                aria-pressed={i === set}
-                onClick={() => change(i)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <div key={set} aria-live="polite">
-            {toolsets[set][1].map(([label, mark]) => (
-              <span key={label} title={label}>
-                <SymbolMark icon={mark} />
-                {label}
-              </span>
-            ))}
-            <p>{toolsets[set][2]}</p>
-          </div>
         </div>
       </div>
     </section>
@@ -363,88 +364,75 @@ const contributions = {
   ],
 };
 function Experience({ prs }) {
-  const [filter, filterBy] = useState("All");
-  const [selected, set] = useState("");
-  const repo = (pr) => pr.link.split("/").slice(3, 5).join("/");
-  const list = prs.filter((pr) => filter === "All" || repo(pr) === filter);
-  const active = list.find((p) => p.link === selected) || list[0];
-  if (!active) return null;
-  const number = (p) => p.link.split("/").pop();
-  const info = (p) => contributions[repo(p) + "/" + number(p)];
-  const current = info(active);
   return (
     <section className="slab paper" id="experience">
-      <div className="bound">
-        <Index n="04">Experience</Index>
-        <div className="spread">
-          <h2>Open source</h2>
-          <a className="underline" href="https://github.com/Zabeeh-Ullah-Dev">
-            <SymbolMark icon={github} />
-            GitHub
-            <ArrowUpRight />
+      <div className="bound grid items-start gap-10 lg:grid-cols-[35%_1fr]">
+        <div className="lg:sticky top-32">
+          <div className="kicker">Open source</div>
+          <h2>
+            Merged
+            <br />
+            changes<span>.</span>
+          </h2>
+          <a
+            className="underline"
+            href="https://github.com/Zabeeh-Ullah-Dev"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <SymbolMark icon={github} /> GitHub profile <ArrowUpRight />
           </a>
         </div>
-        <div className="repoFilters">
-          {["All", ...new Set(prs.map(repo))].map((label) => (
-            <button
-              key={label}
-              aria-pressed={label === filter}
-              onClick={() => {
-                filterBy(label);
-                set("");
-              }}
-            >
-              {label === "All" ? "All repositories" : label.split("/")[1]}
-            </button>
-          ))}
-        </div>
         <div className="commits">
-          <div className="patchList">
-            {list.map((pr) => (
-              <button
-                key={pr.link}
-                aria-pressed={pr === active}
-                onClick={() => set(pr.link)}
-              >
+          {prs.map(({ title, link, date }) => {
+            const [org, repo, , number] = new URL(link).pathname
+              .slice(1)
+              .split("/");
+            const [headline, text, files, adds, removes] = contributions[
+              [org, repo, number].join("/")
+            ] || [title];
+            return (
+              <article key={link}>
                 <GitMerge />
-                <span>
-                  <small>
-                    {repo(pr)} #{number(pr)}
-                  </small>
-                  <strong>{info(pr)?.[0] || pr.title}</strong>
-                </span>
-                <ArrowRight />
-              </button>
-            ))}
-          </div>
-          <article className="diff" key={active.link} aria-live="polite">
-            <div className="micro">
-              <Check />
-              Merged · {active.date.slice(0, 10)}
-            </div>
-            <h3>{current?.[0] || active.title}</h3>
-            <p>{current?.[1] || repo(active) + " #" + number(active)}</p>
-            {current && (
-              <div className="changeBar">
-                <div>
-                  <i
-                    style={{
-                      width:
-                        (current[3] / (current[3] + current[4])) * 100 + "%",
-                    }}
-                  />
+                <div className="spread micro flex-wrap">
+                  <span>
+                    {org}/{repo}
+                  </span>
+                  <time>
+                    {new Date(date).toLocaleDateString("en-GB", {
+                      timeZone: "UTC",
+                      day: "2-digit",
+                      month: "short",
+                      year: "numeric",
+                    })}
+                  </time>
                 </div>
-                <small>
-                  {current[2]} files changed &nbsp; +{current[3]} / −
-                  {current[4]}
-                </small>
-              </div>
-            )}
-            <a className="underline" href={active.link} title={active.title}>
-              View pull request
-              <ArrowUpRight />
-            </a>
-          </article>
+                <h3>{headline}</h3>
+                <p>{text}</p>
+                <div className="spread flex-wrap">
+                  <a
+                    className="underline"
+                    href={link}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Merged #{number} <ArrowUpRight />
+                  </a>
+                  {files && (
+                    <div className="diff">
+                      {files} files <b>+{adds}</b> <em>−{removes}</em>
+                      <i
+                        aria-hidden="true"
+                        style={{
+                          "--percent": (adds / (adds + removes)) * 100 + "%",
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -577,74 +565,77 @@ function Viewer({ list, index, select, close }) {
   );
 }
 export function Archive({ rows }) {
-  const [filter, set] = useState("All"),
-    [active, preview] = useState(null),
-    [compact, toggle] = useState(false);
+  const [category, filter] = useState("All");
+  const [active, select] = useState(null);
   const list = rows.filter(
-    (item) => filter === "All" || filter === item.category,
+    (row) => category === "All" || row.category === category,
   );
   return (
     <section className="slab" id="certifications">
       <div className="bound">
-        <Index n="05">Credentials</Index>
-        <div className="spread">
-          <h2>
-            Certifications<sup> / {count(rows.length)}</sup>
-          </h2>
-          <button
-            aria-label={compact ? "Gallery view" : "List view"}
-            className="displaySwitch"
-            onClick={() => toggle(!compact)}
-          >
-            {compact ? <LayoutGrid /> : <List />}
-            {compact ? "Gallery" : "List"}
-          </button>
-        </div>
-        <div className="categories">
-          {["All", ...new Set(rows.map((r) => r.category))].map((x) => (
-            <button key={x} onClick={() => set(x)} aria-pressed={filter === x}>
-              {x}
+        <div className="kicker">Credential archive</div>
+        <h2>
+          Certifications<span>.</span>
+        </h2>
+        <div
+          className="categories flex gap-2 flex-wrap"
+          role="group"
+          aria-label="Filter certificates"
+        >
+          {["All", ...new Set(rows.map((row) => row.category))].map((cat) => (
+            <button
+              key={cat}
+              aria-pressed={category === cat}
+              onClick={() => filter(cat)}
+            >
+              {cat}
             </button>
           ))}
         </div>
-        <div
-          className={"museum " + (compact ? "compact" : "")}
-          key={filter + compact}
-        >
+        <div className="museum grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
           {list.map((item, i) => (
-            <article key={item.title}>
+            <article
+              key={item.title}
+              className={i % 5 < 2 ? "lg:col-span-3" : "lg:col-span-2"}
+            >
               <button
-                className="proofRow"
-                onClick={() => preview(i)}
+                className="proofButton"
+                onClick={() => select(i)}
                 aria-haspopup="dialog"
+                aria-label={"Preview " + item.title}
               >
-                <span className="proofButton">
-                  <Certificate item={item} />
-                  <Maximize2 />
-                </span>
-                <span className="caption">
-                  <small>
-                    {item.issuer} · {item.date}
-                  </small>
-                  <strong>{item.title}</strong>
-                </span>
+                <Certificate item={item} />
+                <Maximize2 />
               </button>
+              <div className="micro">
+                {item.issuer} &nbsp; / &nbsp; {item.date}
+              </div>
+              <h3>
+                <button onClick={() => select(i)}>{item.title}</button>
+              </h3>
               <Verification item={item} />
             </article>
           ))}
         </div>
-        {active !== null && (
+        {active !== null && list[active] && (
           <Viewer
             list={list}
             index={active}
-            select={preview}
-            close={() => preview(null)}
+            select={select}
+            close={() => select(null)}
           />
         )}
       </div>
     </section>
   );
 }
+const problems = [
+  "Customers can’t find your opening hours or work out how to book.",
+  "Your team copies the same information between spreadsheets.",
+  "It takes three screens to answer one question.",
+  "Your app needs data from another system.",
+  "A slow page or a failing release is holding things up.",
+];
 const localTime = new Intl.DateTimeFormat("en-US", {
   hour: "2-digit",
   minute: "2-digit",
@@ -686,7 +677,6 @@ export const offers = [
   ],
 ];
 export function Business({ endpoint }) {
-  const [service, expand] = useState(0);
   const [feedback, setFeedback] = useState("");
   const [pending, setPending] = useState(false);
   async function submit(event) {
@@ -729,67 +719,60 @@ export function Business({ endpoint }) {
   const [length, setLength] = useState(0);
   return (
     <>
-      <section id="services" className="slab">
+      <section id="services" className="slab paper">
         <div className="bound">
-          <Index n="06">What I build</Index>
-          <div className="spread">
-            <h2>Services</h2>
-            <div className="micro">{count(service + 1)} / 05</div>
-          </div>
-          <div className="sculptures">
-            {offers.map(([title], i) => (
-              <button
-                key={title}
-                className="serviceOption"
-                aria-pressed={service === i}
-                onClick={() => expand(i)}
-              >
-                <img loading="lazy" src={"/object" + i + ".webp"} alt="" />
-                <span className="micro">{count(i + 1)}</span>
-                <strong>{title}</strong>
-              </button>
-            ))}
-          </div>
-          <div className="deliverable" key={service} aria-live="polite">
-            <h3>{offers[service][0]}</h3>
-            <p>{offers[service][1]}</p>
-            <a
-              className="underline"
-              href="#contact"
-              onClick={() => setType(offers[service][0])}
+          <div className="kicker">Services</div>
+          <h2>
+            What I build<span>.</span>
+          </h2>
+          {offers.map(([title, description], i) => (
+            <article
+              className="serviceRow grid items-center gap-5 md:gap-8"
+              key={title}
             >
-              Discuss this service
-              <ArrowUpRight />
-            </a>
-          </div>
+              <img loading="lazy" src={"/object" + i + ".webp"} alt="" />
+              <div>
+                <div className="micro">
+                  Service &nbsp; / &nbsp; {count(i + 1)}
+                </div>
+                <h3>{title}</h3>
+              </div>
+              <div>
+                <strong>{problems[i]}</strong>
+                <p>{description}</p>
+                <a
+                  href="#contact"
+                  className="underline"
+                  onClick={() => setType(title)}
+                >
+                  Discuss your project <ArrowUpRight />
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
-      <section id="hire">
+      <section className="slab" id="contact">
         <div className="bound">
-          <h2>Hire me</h2>
-          <div>
-            {["Upwork", "Fiverr", "WhatsApp"].map((n) => (
-              <Channel key={n} name={n} label />
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="contact" className="slab">
-        <div className="bound">
-          <Index n="07">Contact</Index>
-          <div className="callTitle">
-            <h2>
-              Let’s talk<span>.</span>
-            </h2>
-            <ArrowUpRight />
-          </div>
-          <div className="contact">
-            <div>
+          <div className="kicker">Contact</div>
+          <h2>
+            Let’s build
+            <br />
+            something <span>useful.</span>
+          </h2>
+          <div className="grid gap-14 lg:grid-cols-[38%_1fr] lg:gap-[8vw]">
+            <div id="hire">
+              <h3>Hire me</h3>
               <p>
-                I’m open to freelance projects and software engineering
-                internships. Tell me what you’re working on.
+                Have a project or an engineering internship in mind? Tell me
+                what you need, where you’re stuck and when you’d like to start.
               </p>
-              <div className="local micro">
+              <div className="hire flex gap-3 flex-wrap">
+                {["Upwork", "Fiverr", "WhatsApp"].map((name) => (
+                  <Channel key={name} name={name} label />
+                ))}
+              </div>
+              <div className="local micro flex-wrap">
                 <span>
                   <MapPin />
                   Peshawar, Pakistan
@@ -868,19 +851,28 @@ export function Business({ endpoint }) {
 }
 export function End() {
   return (
-    <footer className="bound">
-      <div className="endLinks">
-        <Logo />
-        <a href="#education">Education</a>
-        <a href="#experience">Open source</a>
-        <a href="#certifications">Certifications</a>
-        <Channel name="WhatsApp" label />
-        <a href="#home">
-          Back to top <ArrowDown />
-        </a>
-      </div>
-      <div className="endMark" aria-hidden="true">
-        Zabeeh Ullah<span>.</span>
+    <footer>
+      <div className="bound">
+        <div className="spread flex-wrap">
+          <Logo />
+          <div className="flex flex-wrap gap-x-6 gap-y-4">
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#experience">Open source</a>
+            <a href="#certifications">Certifications</a>
+          </div>
+          <a href="#home">
+            Back to top <ArrowDown className="rotate-180" />
+          </a>
+        </div>
+        <div className="spread flex-wrap">
+          <div className="micro">© {new Date().getFullYear()} Zabeeh Ullah</div>
+          <Networks />
+          <a href={resume}>
+            View CV <ArrowUpRight />
+          </a>
+        </div>
       </div>
     </footer>
   );

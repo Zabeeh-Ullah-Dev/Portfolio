@@ -34,26 +34,9 @@
   }
 }
 .scenery,
-.artifact img,
-.deskShot img,
 .cutout:after {
   filter: hue-rotate(var(--grade));
 }
-.cutaway [aria-pressed="true"] .chip {
-  border-color: color-mix(in srgb, var(--orange), white 55%);
-  box-shadow:
-    1px 1px var(--orange),
-    4px 4px color-mix(in srgb, var(--orange), black 18%),
-    8px 8px color-mix(in srgb, var(--orange), black 35%),
-    11px 11px color-mix(in srgb, var(--orange), black 51%),
-    15px 15px 27px #0006;
-}
-.techStory .micro,
-.cutaway [aria-pressed="true"] .callout {
-  color: var(--orange-ink);
-}
-.change button:hover,
-.serviceOption button:hover,
 #contact label:focus-within {
   color: color-mix(in srgb, var(--orange), white 25%);
 }
@@ -173,83 +156,7 @@
     animation: none;
   }
 }
-.device {
-  display: block;
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 5px;
-  pointer-events: none;
-  transform: rotateX(calc(var(--pitch, 0deg) * 0.48))
-    rotateY(calc(var(--yaw, 0deg) * 0.52));
-  transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.2, 1);
-}
-.device img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.68s cubic-bezier(0.2, 0.75, 0.2, 1);
-}
-.viewMode {
-  display: flex;
-  gap: 3px;
-  background: #0d0d0df5;
-  color: white;
-  border: 1px solid #ffffff48;
-  border-radius: 5px;
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  padding: 4px;
-  box-shadow: 0 4px 18px #0002;
-}
-.viewMode button {
-  gap: 7px;
-  font-size: 13px;
-  font-weight: 650;
-  padding: 8px 12px;
-  border-radius: 2px;
-}
-.viewMode button[aria-pressed="true"] {
-  color: var(--ink);
-  background: var(--chalk);
-}
-.viewMode svg {
-  width: 16px;
-  height: 16px;
-}
-.viewMode button:hover:not([aria-pressed="true"]) {
-  color: var(--orange);
-}
 @media (prefers-reduced-motion: no-preference) {
-  .device,
-  .projectMedia .poster {
-    animation: openLens 0.45s ease-out;
-  }
-  @keyframes openLens {
-    from {
-      opacity: 0.2;
-      scale: 0.965;
-    }
-  }
-  .proofButton:after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      115deg,
-      transparent 31%,
-      #ffffff57 47%,
-      transparent 59%
-    );
-    translate: -100% 0;
-  }
-  .proofButton:hover:after {
-    translate: 100% 0;
-    transition: translate 0.85s;
-  }
   @supports (animation-timeline: scroll()) {
     header:after {
       content: "";
