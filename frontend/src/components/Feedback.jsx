@@ -1,48 +1,54 @@
-import { useLayoutEffect } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-gsap.registerPlugin(ScrollTrigger);
+import { useEffect } from "react";
 export default function Feedback() {
-  useLayoutEffect(() => {
-    if (navigator.hardwareConcurrency <= 2) return;
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion:no-preference)", () => {
-      for (const section of document.querySelectorAll("main .slab")) {
-        ScrollTrigger.create({
-          trigger: section,
-          start: "top 85%",
-          once: true,
-          onEnter: () => section.classList.add("inFrame"),
-        });
-      }
-      for (const el of document.querySelectorAll(
-        ".slab h2, .story p, .track details, .commits article, .serviceRow, .kit article, #contact form",
-      )) {
-        gsap.from(el, {
-          scrollTrigger: { trigger: el, start: "top 96%", once: true },
-          y: 22,
-          immediateRender: false,
-          duration: 0.62,
-          ease: "power3.out",
-          clearProps: "opacity,transform",
-        });
-      }
-      gsap.from(".architectural", {
-        scrollTrigger: {
-          trigger: ".portraitFrame",
-          start: "top 92%",
-          once: true,
-        },
-        clipPath: "inset(0 0 85%)",
-        duration: 0.95,
-        ease: "power3.out",
-        clearProps: "clipPath",
-      });
-      const resize = new ResizeObserver(() => ScrollTrigger.refresh());
-      resize.observe(document.body);
-      return () => resize.disconnect();
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          target.classList.add("entered");
+          observer.unobserve(target);
+        }
+      },
+      { rootMargin: "0px 0px -4% 0px" },
+    );
+    const targets = document.querySelectorAll(
+      ".slab h2,.projectRow,.commits article,.ruled,.projectScene,.description,.story p,.portraitFrame,.track details,.kit article,.layerText,#contact label,.serviceVisual",
+    );
+    targets.forEach((el, i) => {
+      el.style.setProperty("--delay", (i % 3) * 65 + "ms");
+      el.classList.add("observed");
+      observer.observe(el);
     });
-    return () => media.revert();
+    let raf;
+    function progress() {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() =>
+        document.documentElement.style.setProperty(
+          "--progress",
+          Math.max(
+            0,
+            Math.min(
+              1,
+              scrollY /
+                Math.max(
+                  1,
+                  document.documentElement.scrollHeight - innerHeight,
+                ),
+            ),
+          ),
+        ),
+      );
+    }
+    const size = new ResizeObserver(progress);
+    size.observe(document.body);
+    addEventListener("scroll", progress, { passive: true });
+    progress();
+    return () => {
+      observer.disconnect();
+      size.disconnect();
+      cancelAnimationFrame(raf);
+      removeEventListener("scroll", progress);
+    };
   }, []);
   return null;
 }

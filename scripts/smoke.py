@@ -22,9 +22,6 @@ def check(browser, width, height):
     page.evaluate("document.fonts.ready")
     locate = page.locator
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
-    for tone in ("mint", "rose", "gold", "lunar"):
-        locate(".colorSwitch").first.click()
-        expect(locate("html")).to_have_attribute("data-tone", tone)
     locate(".who").click()
     for command, expected in [
         ("whoami", "Zabeeh"),
@@ -37,20 +34,16 @@ def check(browser, width, height):
     page.keyboard.press("Escape")
     expect(locate(".who")).to_be_focused()
     locate(".actionLine .hot").click()
-    locate(".galleryTop button").first.press("ArrowLeft")
-    expect(locate(".counter b")).to_have_text("05")
     data = json.loads(
         (Path(__file__).resolve().parents[1] / "backend/seed.json").read_text(
             encoding="utf-8"
         )
     )
     for index, item in enumerate(data["projects"]):
-        locate(".thumbnails button").nth(index).click()
-        expect(locate(".counter b")).to_have_text(f"{index+1:02}")
-        page.wait_for_function(
-            "document.querySelector('.projectScene img:last-of-type')?.naturalWidth === 1360"
-        )
-        locate(".projectScene").click()
+        image = locate(".projectScene").nth(index)
+        image.scroll_into_view_if_needed()
+        image.locator("img").evaluate("img=>img.decode()")
+        image.click()
         expect(locate("#studyName")).to_have_text(item["title"])
         expect(locate(".study .outlets a").first).to_have_attribute(
             "href", item["link"]

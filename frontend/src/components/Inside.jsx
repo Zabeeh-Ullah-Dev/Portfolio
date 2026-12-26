@@ -9,6 +9,8 @@ import {
   GitMerge,
   MapPin,
   Plus,
+  Pause,
+  Play,
   Clock3,
   Maximize2,
   X,
@@ -29,7 +31,6 @@ import tailwind from "simple-icons/icons/tailwindcss.svg?raw";
 import python from "simple-icons/icons/python.svg?raw";
 import html from "simple-icons/icons/html5.svg?raw";
 import css from "simple-icons/icons/css.svg?raw";
-import "./chapters.css";
 
 const count = (i) => String(i).padStart(2, "0");
 function SymbolMark({ icon }) {
@@ -170,7 +171,7 @@ function Education() {
           </div>
           <div className="track">
             {education.map(([name, institute, date, grade], i) => (
-              <details key={name} open={!i}>
+              <details className="ruled" key={name} open={!i}>
                 <summary>
                   <span className="micro">{date}</span>
                   <span className="spread">
@@ -272,6 +273,39 @@ export const toolsets = [
     "AI fundamentals, prompt engineering, responsible AI and project management",
   ],
 ];
+function Strip() {
+  const [paused, pause] = useState(false);
+  const marks = Array.from(
+    new Map(
+      [...stack, ...toolsets.flatMap(([, items]) => items)].map(
+        ([name, icon]) => [name, icon],
+      ),
+    ),
+  );
+  return (
+    <div className="strip ruled" data-paused={paused}>
+      <div className="ribbon">
+        {[0, 1].map((i) => (
+          <div className="sequence" aria-hidden={i === 1} key={i}>
+            {marks.map(([name, icon]) => (
+              <span key={name}>
+                <SymbolMark icon={icon} />
+                {name}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+      <button
+        className="square control"
+        onClick={() => pause(!paused)}
+        aria-label={paused ? "Play skills" : "Pause skills"}
+      >
+        {paused ? <Play /> : <Pause />}
+      </button>
+    </div>
+  );
+}
 function Skills() {
   const [layer, select] = useState(0);
   const [name, icon, role, description, tools] = stack[layer];
@@ -282,6 +316,7 @@ function Skills() {
         <h2>
           Inside the stack<span>.</span>
         </h2>
+        <Strip />
         <div className="flow grid items-center md:grid-cols-2">
           <div
             className="model"
@@ -400,7 +435,7 @@ function Experience({ prs }) {
               [org, repo, number].join("/")
             ] || [title];
             return (
-              <article key={link}>
+              <article className="ruled" key={link}>
                 <GitMerge />
                 <div className="spread micro flex-wrap">
                   <span>
@@ -782,7 +817,7 @@ export function Business({ endpoint }) {
             </div>
             <div>
               {offers.map(([title, description], i) => (
-                <article className="serviceRow" key={title}>
+                <article className="serviceRow ruled" key={title}>
                   <h3>
                     <button
                       aria-expanded={focusService === i}

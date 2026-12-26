@@ -2,59 +2,6 @@ import { useRef, useState, useLayoutEffect } from "react";
 import { CornerDownLeft, Terminal, Folder, X } from "lucide-react";
 import { createPortal } from "react-dom";
 
-const tones = ["lunar", "mint", "rose", "gold"];
-try {
-  const saved = localStorage.getItem("lunar-tone");
-  if (tones.includes(saved)) document.documentElement.dataset.tone = saved;
-} catch {}
-export function ColorSwitch() {
-  const root = document.documentElement;
-  const [tone, select] = useState(root.dataset.tone || tones[0]);
-  useLayoutEffect(() => {
-    const sync = () => select(root.dataset.tone || tones[0]);
-    window.addEventListener("tone", sync);
-    return () => window.removeEventListener("tone", sync);
-  }, []);
-  const lock = useRef(false);
-  const next = tones[(tones.indexOf(tone) + 1) % tones.length];
-  function change(event) {
-    if (lock.current) return;
-    const apply = () => {
-      root.dataset.tone = next;
-      window.dispatchEvent(new Event("tone"));
-      try {
-        localStorage.setItem("lunar-tone", next);
-      } catch {}
-    };
-    const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    if (!document.startViewTransition || reduced) return apply();
-    const { left, top, width, height } =
-      event.currentTarget.getBoundingClientRect();
-    const x = left + width / 2,
-      y = top + height / 2;
-    const r = Math.hypot(
-      Math.max(x, innerWidth - x),
-      Math.max(y, innerHeight - y),
-    );
-    root.style.setProperty("--origin", x + "px " + y + "px");
-    root.style.setProperty("--radius", r + "px");
-    lock.current = true;
-    document.startViewTransition(apply).finished.finally(() => {
-      lock.current = false;
-    });
-  }
-  const label = "Change color from " + tone + " to " + next;
-  return (
-    <button
-      className="colorSwitch"
-      title={label}
-      aria-label={label}
-      onClick={change}
-    >
-      <i />
-    </button>
-  );
-}
 import { channels, resume } from "./Opening";
 import { offers, stack, toolsets, Verification, images } from "./Inside";
 import { education, results } from "../services/education";
@@ -309,7 +256,7 @@ function Shell({ content, close }) {
         <span className="shellLogo" aria-hidden="true" />
         <span>zabeeh@studio</span>
         <span className="micro">Terminal</span>
-        <ColorSwitch />
+
         <button className="leave" onClick={close}>
           Exit <X />
         </button>

@@ -1,6 +1,6 @@
-import { ColorSwitch, Identity } from "./Console";
-import { useLayoutEffect, useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
+import { Identity } from "./Console";
+import { useEffect, useRef, useState } from "react";
+
 import {
   ArrowUpRight,
   ArrowDown,
@@ -47,7 +47,7 @@ export function Channel({ name, floating = false, label = false }) {
               (item) =>
                 !el.contains(item) &&
                 item.matches(
-                  "a,button,select,input,textarea,summary,.slab p, .slab h3, .slab label, .slab h2, .slab img, .slab li, .slab strong, .slab h4, .slab .micro, .slab .callout, .slab .diff",
+                  "a,button,select,input,textarea,summary,.portrait, .slab p, .slab h3, .slab label, .slab h2, .slab img, .slab li, .slab strong, .slab h4, .slab .micro, .slab .callout, .slab .diff",
                 ),
             ),
         );
@@ -179,7 +179,7 @@ export function Navigation({ content }) {
         </nav>
         <div className="mastActions">
           <Identity content={content} />
-          <ColorSwitch />
+
           <a href="#hire" className="hireLink">
             Hire me <ArrowUpRight />
           </a>
@@ -188,49 +188,69 @@ export function Navigation({ content }) {
     </header>
   );
 }
-export function Opening() {
-  const ref = useRef();
-  useLayoutEffect(() => {
-    const mm = gsap.matchMedia();
-    mm.add(
-      "(prefers-reduced-motion:no-preference)",
-      () => {
-        const timeline = gsap.timeline({
-          defaults: { ease: "power3.out", clearProps: "opacity,transform" },
-        });
-        timeline
-          .from(".solar", { scale: 0.78, opacity: 0, duration: 1.3 })
-          .from(".face", { y: 30, opacity: 0, duration: 0.88 }, 0.13)
-          .from(
-            ".intro h1 b",
-            { yPercent: 105, stagger: 0.09, duration: 0.85 },
-            0.04,
-          )
-          .from(
-            ".availability,.role,.actionLine,.flightDeck",
-            { opacity: 0, y: 13, stagger: 0.065, duration: 0.66 },
-            0.32,
-          );
-        const drift = gsap.quickTo(".orbitSystem", "x", { duration: 1.2 });
-        const lift = gsap.quickTo(".orbitSystem", "y", { duration: 1.2 });
-        const point = (e) => {
-          if (e.pointerType === "mouse") {
-            drift((e.clientX / innerWidth - 0.5) * 24);
-            lift((e.clientY / innerHeight - 0.5) * 20);
-          }
-        };
-        const home = ref.current;
-        home.addEventListener("pointermove", point);
-        return () => home.removeEventListener("pointermove", point);
-      },
-      ref,
-    );
-    return () => mm.revert();
-  }, []);
+function Seal() {
   return (
-    <section ref={ref} id="home">
+    <svg className="seal" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <path
+          id="sealPath"
+          d="M60 60m-43,0a43,43 0 1,1 86,0a43,43 0 1,1 -86,0"
+        />
+      </defs>
+      <circle cx="60" cy="60" r="58" fill="var(--page)" stroke="currentColor" />
+      <circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" />
+      <text fill="currentColor">
+        <textPath href="#sealPath" textLength="269" lengthAdjust="spacing">
+          SOFTWARE ENGINEER • MERN DEVELOPER •{" "}
+        </textPath>
+      </text>
+      <g fill="currentColor">
+        {Array.from({ length: 12 }, (_, i) => (
+          <path
+            key={i}
+            d="M58 60L56 32H64L62 60Z"
+            transform={"rotate(" + i * 30 + " 60 60)"}
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}
+export function Opening() {
+  return (
+    <section id="home">
       <svg aria-hidden="true" className="mask">
         <defs>
+          {[
+            ["etch-rust", [0.659, 0.263, 0.102]],
+            ["etch-green", [0.184, 0.29, 0.227]],
+          ].map(([id, mid]) => (
+            <filter key={id} id={id} colorInterpolationFilters="sRGB">
+              <feColorMatrix type="saturate" values="0" />
+              <feComponentTransfer>
+                <feFuncR
+                  type="table"
+                  tableValues={".102 " + mid[0] + " .85 .957"}
+                />
+                <feFuncG
+                  type="table"
+                  tableValues={".102 " + mid[1] + " .812 .941"}
+                />
+                <feFuncB
+                  type="table"
+                  tableValues={".09 " + mid[2] + " .741 .91"}
+                />
+              </feComponentTransfer>
+            </filter>
+          ))}
+          <filter id="print" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+              <feFuncR type="linear" slope=".855" intercept=".102" />
+              <feFuncG type="linear" slope=".84" intercept=".102" />
+              <feFuncB type="linear" slope=".82" intercept=".09" />
+            </feComponentTransfer>
+          </filter>
           <clipPath id="outline" clipPathUnits="objectBoundingBox">
             <path
               transform="scale(.003333333 .0025)"
@@ -263,7 +283,7 @@ export function Opening() {
           </p>
           <div className="actionLine">
             <a className="hot" href="#projects">
-              Explore projects <ArrowDown />
+              Explore projects <ArrowUpRight />
             </a>
             <a
               className="cv"
@@ -274,30 +294,20 @@ export function Opening() {
             </a>
           </div>
         </div>
-        <div className="astro">
-          <div className="orbitSystem" aria-hidden="true">
-            <div className="solar" />
-            <div className="orbit">
-              <i />
-              <i />
-            </div>
-            <div className="orbit second">
-              <i />
-            </div>
-            <div className="ticks" />
-          </div>
-          <div className="face">
+        <figure className="portrait">
+          <div className="paperPrint">
             <div className="silhouette">
               <img
-                alt="Zabeeh Ullah"
                 src="/photo.jpg"
+                alt="Zabeeh Ullah"
                 width="300"
                 height="400"
                 fetchPriority="high"
               />
             </div>
           </div>
-        </div>
+          <Seal />
+        </figure>
       </div>
       <div className="bound flightDeck">
         <Networks />

@@ -56,18 +56,13 @@ export default function Globe() {
       >
         <svg viewBox="0 0 400 400" aria-hidden="true">
           <defs>
-            <radialGradient id="sea" cx=".32" cy=".21" r=".8">
-              <stop stopColor="#174567" />
-              <stop offset=".85" stopColor="#040e21" />
-              <stop offset="1" stopColor="#175577" />
-            </radialGradient>
             <pattern
               id="land"
               width="3.4"
               height="3.4"
               patternUnits="userSpaceOnUse"
             >
-              <circle cx="1" cy="1" r="1.05" fill="var(--accent)" />
+              <circle cx="1" cy="1" r="1.05" fill="var(--forest)" />
             </pattern>
           </defs>
           <circle
@@ -75,26 +70,37 @@ export default function Globe() {
             cy="200"
             r="192"
             fill="none"
-            stroke="#6087a5"
+            stroke="var(--ink)"
             strokeDasharray="1 5"
           />
-          <circle cx="200" cy="200" r="174" fill="url(#sea)" stroke="#7adfff" />
+          <circle
+            cx="200"
+            cy="200"
+            r="174"
+            fill="var(--page)"
+            stroke="var(--forest)"
+          />
           <path
             d={path(grid)}
-            stroke="#92c5f33b"
+            stroke="var(--sand)"
             strokeWidth=".4"
             fill="none"
           />
           <path d={path(land)} fill="url(#land)" />
           {geoDistance(center, home) < Math.PI / 2 && (
             <g transform={"translate(" + x + " " + y + ")"}>
-              <circle r="12" fill="none" stroke="white" className="beacon" />
-              <circle r="5" fill="#fff" stroke="#071423" />
+              <circle
+                r="12"
+                fill="none"
+                stroke="var(--rust)"
+                className="beacon"
+              />
+              <circle r="5" fill="var(--page)" stroke="var(--rust)" />
               {x < 304 && (
                 <>
                   <path
                     d="M0 0l20 -25h55"
-                    stroke="white"
+                    stroke="var(--rust)"
                     fill="none"
                     strokeWidth="1"
                   />
@@ -103,10 +109,11 @@ export default function Globe() {
                     y="-47"
                     width="70"
                     height="23"
-                    fill="white"
+                    fill="var(--rust)"
                     rx="5"
                   />
                   <text
+                    fill="var(--page)"
                     x="53"
                     y="-31"
                     textAnchor="middle"

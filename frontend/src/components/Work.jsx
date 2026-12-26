@@ -1,14 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  ArrowLeft,
-  Maximize2,
-  X,
-} from "lucide-react";
+
+import { ArrowUpRight, ArrowRight, X } from "lucide-react";
 import git from "simple-icons/icons/github.svg?raw";
-import "./exhibit.css";
 
 const details = [
   {
@@ -174,215 +167,82 @@ function Study({ project, detail, index, close }) {
     </dialog>
   );
 }
-export default function Work({ projects }) {
-  const [index, select] = useState(0);
-
+function ProjectRow({ index, project }) {
+  const detail = details[index];
   const [show, setShow] = useState(false);
-
-  const reduce = useReducedMotion() || navigator.hardwareConcurrency <= 2;
-  const stage = useRef(),
-    swipe = useRef(null),
-    blockClick = useRef(false);
-  const project = projects[index],
-    detail = details[index],
-    count = projects.length;
-  const move = (step) =>
-    select((previous) => (previous + step + count) % count);
-  useEffect(() => {
-    function onKey(e) {
-      if (
-        show ||
-        e.altKey ||
-        e.metaKey ||
-        e.ctrlKey ||
-        e.shiftKey ||
-        e.target.closest("input,textarea,select,dialog,[contenteditable]")
-      )
-        return;
-      const box = stage.current.getBoundingClientRect();
-      if (
-        !stage.current.contains(e.target) &&
-        (!e.target.matches('body, a[href="#projects"]') ||
-          box.top > innerHeight * 0.5 ||
-          box.bottom < innerHeight * 0.5)
-      )
-        return;
-      if (["ArrowRight", "ArrowLeft"].includes(e.key)) {
-        e.preventDefault();
-        move(e.key === "ArrowRight" ? 1 : -1);
-      }
-    }
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [show, count]);
-  function pan(e) {
-    if (reduce || e.pointerType !== "mouse") return;
-    const el = e.currentTarget,
-      rect = el.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5,
-      y = (e.clientY - rect.top) / rect.height - 0.5;
-    el.style.setProperty("--drift", -x * 9 + "px");
-    el.style.setProperty("--pitch", -y * 10 + "deg");
-    el.style.setProperty("--yaw", x * 13 + "deg");
-    el.style.setProperty("--sx", (x + 0.5) * 100 + "%");
-    el.style.setProperty("--sy", (y + 0.5) * 100 + "%");
+  function follow(event) {
+    if (event.pointerType !== "mouse") return;
+    const el = event.currentTarget,
+      box = el.getBoundingClientRect();
+    el.style.setProperty("--x", event.clientX - box.left + "px");
+    el.style.setProperty("--y", event.clientY - box.top + "px");
   }
-  function reset(e) {
-    for (const key of ["--drift", "--pitch", "--yaw", "--sx", "--sy"])
-      e.currentTarget.style.removeProperty(key);
-  }
-  function down(e) {
-    if (!e.isPrimary || e.button !== 0) return;
-    blockClick.current = false;
-    swipe.current = [e.clientX, e.clientY];
-    if (e.pointerType === "mouse")
-      e.currentTarget.setPointerCapture(e.pointerId);
-  }
-  function up(e) {
-    if (!swipe.current || !e.isPrimary) return;
-    const x = e.clientX - swipe.current[0],
-      y = e.clientY - swipe.current[1];
-    swipe.current = null;
-    if (Math.abs(x) > 42 && Math.abs(x) > Math.abs(y) * 1.35) {
-      blockClick.current = true;
-      move(x < 0 ? 1 : -1);
-    }
-  }
-  const timing = { duration: reduce ? 0 : 0.42, ease: [0.17, 0.75, 0.28, 1] };
   return (
-    <section
-      id="projects"
-      ref={stage}
-      className="slab"
-      aria-roledescription="carousel"
-      aria-label="Selected projects"
-    >
+    <article className="projectRow ruled">
+      <button
+        className="projectScene"
+        onPointerMove={follow}
+        aria-label={"Open " + project.title + " case study"}
+        aria-haspopup="dialog"
+        onClick={() => setShow(true)}
+      >
+        <img
+          loading="lazy"
+          width="1360"
+          height="850"
+          alt=""
+          src={"/studio/stage" + index + ".webp"}
+        />
+        <span aria-hidden="true">View</span>
+      </button>
+      <div className="description">
+        <div className="copy" key={project.repo}>
+          <div className="micro">
+            P.{number(index + 1)} &nbsp; / &nbsp;{" "}
+            {index === 1 ? "Axiom Code" : detail.type}
+          </div>
+          <h3>{project.title.split(" (")[0]}</h3>
+          <p>{project.summary}</p>
+          <Badges project={project} />
+          <p className="condition">
+            {index === 1
+              ? "Local guest build · Simulated C++ · Hosted demo failed to start"
+              : index === 2
+                ? "Frontend prototype · Sample listings and local requests"
+                : project.status}
+          </p>
+        </div>
+        <Destinations project={project} />
+        <button
+          className="underline"
+          onClick={() => setShow(true)}
+          aria-haspopup="dialog"
+        >
+          View case study <ArrowRight />
+        </button>
+      </div>
+
+      {show && (
+        <Study
+          project={project}
+          index={index}
+          detail={detail}
+          close={() => setShow(false)}
+        />
+      )}
+    </article>
+  );
+}
+export default function Work({ projects }) {
+  return (
+    <section id="projects" className="slab">
       <div className="bound">
-        <div className="galleryTop spread">
-          <h2>
-            Selected work<span>.</span>
-          </h2>
-          <div className="flex items-center gap-2">
-            <span className="counter mr-3">
-              <b>{number(index + 1)}</b> / {number(count)}
-            </span>
-            <button
-              className="control square"
-              aria-label="Previous project"
-              onClick={() => move(-1)}
-            >
-              <ArrowLeft />
-            </button>
-            <button
-              className="control square"
-              aria-label="Next project"
-              onClick={() => move(1)}
-            >
-              <ArrowRight />
-            </button>
-          </div>
-        </div>
-        <div className="projectLayout grid items-center gap-y-6">
-          <div
-            className="description min-w-0"
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            <div className="copy" key={project.repo}>
-              <div className="micro">
-                P.{number(index + 1)} &nbsp; / &nbsp;{" "}
-                {index === 1 ? "Axiom Code" : detail.type}
-              </div>
-              <h3>{project.title.split(" (")[0]}</h3>
-              <p>{project.summary}</p>
-              <Badges project={project} />
-              <p className="condition">
-                {index === 1
-                  ? "Local guest build · Simulated C++ · Hosted demo failed to start"
-                  : index === 2
-                    ? "Frontend prototype · Sample listings and local requests"
-                    : project.status}
-              </p>
-            </div>
-            <Destinations project={project} />
-            <button
-              className="underline"
-              onClick={() => setShow(true)}
-              aria-haspopup="dialog"
-            >
-              View case study <ArrowRight />
-            </button>
-          </div>
-          <button
-            className="projectScene relative w-full"
-            aria-label={"Open " + project.title + " case study"}
-            aria-haspopup="dialog"
-            onPointerDown={down}
-            onPointerUp={up}
-            onPointerCancel={() => (swipe.current = null)}
-            onPointerMove={pan}
-            onPointerLeave={reset}
-            onClick={(e) => {
-              if (!blockClick.current || !e.detail) setShow(true);
-              blockClick.current = false;
-            }}
-          >
-            <AnimatePresence initial={false} mode="sync">
-              <motion.span
-                className="plate"
-                key={project.repo}
-                initial={
-                  reduce
-                    ? false
-                    : { opacity: 0, z: -240, rotateY: -17, x: "10%" }
-                }
-                animate={{ opacity: 1, z: 0, x: "0%", rotateY: 0 }}
-                exit={{ opacity: 0, z: -360, rotateY: 16, x: "-14%" }}
-                transition={timing}
-              >
-                <span className="productDisplay">
-                  <img
-                    src={"/studio/stage" + index + ".webp"}
-                    draggable={false}
-                    width="1360"
-                    height="850"
-                    loading="lazy"
-                    alt=""
-                  />
-                </span>
-              </motion.span>
-            </AnimatePresence>
-            <span className="inspect">
-              <Maximize2 />
-            </span>
-          </button>
-          <div className="thumbnails grid grid-cols-5 gap-2 md:gap-4">
-            {projects.map((p, i) => (
-              <button
-                key={p.repo}
-                aria-pressed={i === index}
-                aria-label={"Show " + p.title}
-                onClick={() => select(i)}
-              >
-                <img
-                  src={"/studio/thumb" + i + ".webp"}
-                  loading="lazy"
-                  alt=""
-                  width="328"
-                  height="205"
-                />
-              </button>
-            ))}
-          </div>
-        </div>
-        {show && (
-          <Study
-            project={project}
-            detail={detail}
-            index={index}
-            close={() => setShow(false)}
-          />
-        )}
+        <h2>
+          Selected <em>work.</em>
+        </h2>
+        {projects.map((project, index) => (
+          <ProjectRow key={project.repo} index={index} project={project} />
+        ))}
       </div>
     </section>
   );

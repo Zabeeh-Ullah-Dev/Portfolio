@@ -2,18 +2,15 @@ import "./tailwind.css";
 import { Profile, Archive, Business, End } from "./components/Inside";
 import { createRoot } from "react-dom/client";
 import { lazy, Suspense, useState, useEffect } from "react";
-import { MotionConfig } from "motion/react";
-import "@fontsource-variable/space-grotesk";
-import "@fontsource-variable/manrope";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "./studio.css";
+
+import "@fontsource-variable/fraunces/standard.css";
+import "@fontsource-variable/fraunces/standard-italic.css";
+import "@fontsource-variable/instrument-sans";
+import "./print.css";
+import "./terminal.css";
 import { Opening, Navigation, Channel } from "./components/Opening";
 import Work from "./components/Work";
 const Feedback = lazy(() => import("./components/Feedback"));
-import "./controls.css";
-import "./edition.css";
-import "./studioNext.css";
-import "./lunar.css";
 import snapshot from "./services/data.json";
 const endpoint = (import.meta.env.VITE_API_URL || "") + "/api/";
 function Studio() {
@@ -39,7 +36,7 @@ function Studio() {
     return () => ctrl.abort();
   }, []);
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <Navigation content={content} />
       <Suspense fallback={null}>
         <Feedback />
@@ -55,7 +52,7 @@ function Studio() {
       <aside aria-label="Quick contact">
         <Channel name="WhatsApp" floating />
       </aside>
-    </MotionConfig>
+    </>
   );
 }
 createRoot(document.getElementById("root")).render(<Studio />);
