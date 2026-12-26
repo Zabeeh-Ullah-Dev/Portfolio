@@ -46,8 +46,8 @@ function Studio() {
       </Suspense>
       <main>
         <Opening paused={paused} set={setPaused} />
-        <About />
         <Work projects={content.projects} />
+        <About />
         <Profile prs={content.prs} />
         <Archive rows={content.credentials} />
         <Business endpoint={endpoint} paused={paused} />

@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 
-import { ArrowUpRight, ArrowRight, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ArrowLeft,
+  Monitor,
+  Smartphone,
+  X,
+} from "lucide-react";
 import git from "simple-icons/icons/github.svg?raw";
 
 const details = [
@@ -89,6 +96,7 @@ function Study({ project, detail, index, close }) {
   );
   const images = {
     Desktop: project.image,
+    Studio: "/studio/stage" + index + ".webp",
     Mobile: "/mobile" + index + ".webp",
     ...Object.fromEntries(
       Object.entries(detail.extras).map(([key, value]) => [
@@ -144,6 +152,12 @@ function Study({ project, detail, index, close }) {
           <img key={tab} alt={project.title + " — " + tab} src={images[tab]} />
         </div>
         <p className="condition">{project.status}</p>
+        {index === 1 && (
+          <p>Local guest build · Simulated C++ · Hosted demo failed to start</p>
+        )}
+        {index === 2 && (
+          <p>Frontend prototype · Sample listings and local requests</p>
+        )}
         <p className="sourceNote">{detail.note}</p>
         <Badges project={project} />
         <Destinations project={project} />
@@ -167,58 +181,35 @@ function Study({ project, detail, index, close }) {
     </dialog>
   );
 }
-function ProjectRow({ index, project, hidden }) {
+function ProjectRow({ index, project, mobile }) {
   const detail = details[index];
   const [show, setShow] = useState(false);
-  function follow(event) {
-    if (event.pointerType !== "mouse") return;
-    const el = event.currentTarget,
-      box = el.getBoundingClientRect();
-    el.style.setProperty(
-      "--x",
-      ((event.clientX - box.left) / box.width - 0.5) * 11 + "deg",
-    );
-    el.style.setProperty(
-      "--y",
-      (0.5 - (event.clientY - box.top) / box.height) * 11 + "deg",
-    );
-  }
   return (
-    <article className="projectRow" inert={hidden || undefined}>
+    <article className="projectRow">
       <button
         className="projectScene"
-        onPointerMove={follow}
         aria-label={"Open " + project.title + " case study"}
         aria-haspopup="dialog"
         onClick={() => setShow(true)}
       >
         <img
+          key={mobile ? "phone" : "desktop"}
+          className={mobile ? "phone" : "desktop"}
           loading="lazy"
-          width="1360"
-          height="850"
           alt=""
-          src={"/studio/stage" + index + ".webp"}
+          src={mobile ? "/mobile" + index + ".webp" : project.image}
         />
-        <span aria-hidden="true">View</span>
+        <span aria-hidden="true">
+          <ArrowUpRight />
+        </span>
       </button>
       <div className="description">
-        <div className="copy" key={project.repo}>
-          <div className="micro">
-            P.{number(index + 1)} &nbsp; / &nbsp;{" "}
-            {index === 1 ? "Axiom Code" : detail.type}
-          </div>
-          <h3>{project.title.split(" (")[0]}</h3>
-          <p>{project.summary}</p>
-          <Badges project={project} />
-          <p className="condition">
-            {index === 1
-              ? "Local guest build · Simulated C++ · Hosted demo failed to start"
-              : index === 2
-                ? "Frontend prototype · Sample listings and local requests"
-                : project.status}
-          </p>
+        <div className="micro">
+          {number(index + 1)} / {detail.type}
         </div>
-        <Destinations project={project} />
+        <h3>{project.title}</h3>
+        <p>{project.summary}</p>
+        <Badges project={project} />
         <button
           className="underline"
           onClick={() => setShow(true)}
@@ -227,7 +218,6 @@ function ProjectRow({ index, project, hidden }) {
           View case study <ArrowRight />
         </button>
       </div>
-
       {show && (
         <Study
           project={project}
@@ -239,148 +229,99 @@ function ProjectRow({ index, project, hidden }) {
     </article>
   );
 }
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowLeft } from "lucide-react";
-gsap.registerPlugin(ScrollTrigger);
+
 export default function Work({ projects }) {
-  const flight = useRef(),
-    view = useRef(),
-    pin = useRef();
-  const [index, set] = useState(0),
-    last = projects.length - 1;
+  const view = useRef();
+  const [mobile, setMobile] = useState(false);
+  const [edges, setEdges] = useState({ start: true, end: false });
   useEffect(() => {
-    const area = view.current,
-      media = gsap.matchMedia();
-    media.add(
-      "(min-width:1000px) and (min-height:720px) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
-      () => {
-        area.scrollLeft = 0;
-        area.classList.add("pinned");
-        const animation = gsap.to(area.firstChild, {
-          x: () => -area.clientWidth * last,
-          ease: "none",
-          scrollTrigger: {
-            trigger: flight.current,
-            start: "top 83px",
-            end: () => "+=" + area.clientWidth * last * 0.8,
-            pin: true,
-            snap: {
-              snapTo: 1 / last,
-              directional: false,
-              inertia: false,
-              delay: 0.25,
-              duration: 0.3,
-            },
-            scrub: 0.32,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => set(Math.round(self.progress * last)),
-          },
-        });
-        pin.current = animation.scrollTrigger;
-        return () => {
-          pin.current = null;
-          area.classList.remove("pinned");
-          set(0);
-        };
-      },
-    );
-    return () => media.revert();
-  }, [last]);
-  function go(i) {
-    if (i < 0 || i > last) return;
-    const t = pin.current;
-    if (t)
-      window.scrollTo({
-        top: t.start + ((t.end - t.start) * i) / last,
-        behavior: "instant",
-      });
-    else
-      view.current.scrollTo({
-        left: view.current.clientWidth * i,
+    const el = view.current;
+    function refresh() {
+      const start = el.scrollLeft < 2,
+        end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
+      setEdges((old) =>
+        old.start === start && old.end === end ? old : { start, end },
+      );
+    }
+    const observer = new ResizeObserver(refresh);
+    observer.observe(el);
+    el.addEventListener("scroll", refresh, { passive: true });
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("scroll", refresh);
+    };
+  }, [projects.length]);
+  function move(direction) {
+    const rail = view.current;
+    const step = rail.children[1]?.offsetLeft - rail.children[0]?.offsetLeft;
+    if (step)
+      rail.scrollBy({
+        left: direction * step,
         behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
           ? "instant"
           : "smooth",
       });
   }
   return (
-    <section id="projects" className="slab">
-      <div
-        className="hangar"
-        ref={flight}
-        onKeyDown={(e) => {
-          if (e.target.closest("dialog")) return;
-          if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
-            e.preventDefault();
-            go(index + (e.key === "ArrowRight" ? 1 : -1));
-            flight.current
-              .querySelector(".selector")
-              .focus({ preventScroll: true });
-          }
-        }}
-      >
-        <div className="bound spread">
-          <div>
-            <div className="kicker">Project deck</div>
-            <h2>
-              Selected <em>work.</em>
-            </h2>
-          </div>
-          <div className="selector" tabIndex={-1}>
-            <span className="micro" aria-live="polite">
-              {number(index + 1)} / {number(last + 1)}
-            </span>
+    <section id="projects" className="slab" aria-labelledby="workTitle">
+      <div className="bound">
+        <div className="spread galleryHeader">
+          <h2 id="workTitle">
+            Selected <em>work.</em>
+          </h2>
+          <div className="viewTools">
+            <div
+              role="group"
+              aria-label="Preview layout"
+              className="deviceSwitch"
+            >
+              <button aria-pressed={!mobile} onClick={() => setMobile(false)}>
+                <Monitor /> Desktop
+              </button>
+              <button aria-pressed={mobile} onClick={() => setMobile(true)}>
+                <Smartphone /> Mobile
+              </button>
+            </div>
             <button
               className="control square"
-              aria-label="Previous project"
-              disabled={!index}
-              onClick={() => go(index - 1)}
+              aria-label="Previous projects"
+              disabled={edges.start}
+              onClick={() => move(-1)}
             >
               <ArrowLeft />
             </button>
             <button
               className="control square"
-              disabled={index === last}
-              aria-label="Next project"
-              onClick={() => go(index + 1)}
+              aria-label="Next projects"
+              disabled={edges.end}
+              onClick={() => move(1)}
             >
               <ArrowRight />
             </button>
           </div>
         </div>
         <div
-          className="runway"
           ref={view}
-          onScroll={(e) => {
-            if (!pin.current)
-              set(
-                Math.round(
-                  e.currentTarget.scrollLeft / e.currentTarget.clientWidth,
-                ),
-              );
+          className="gallery"
+          tabIndex={0}
+          role="region"
+          aria-label="Project previews"
+          onKeyDown={(e) => {
+            if (e.target.closest("dialog")) return;
+            if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+              e.preventDefault();
+              e.currentTarget.focus({ preventScroll: true });
+              move(e.key === "ArrowRight" ? 1 : -1);
+            }
           }}
         >
-          <div className="rail">
-            {projects.map((project, i) => (
-              <ProjectRow
-                project={project}
-                key={project.repo}
-                index={i}
-                hidden={index !== i}
-              />
-            ))}
-          </div>
-        </div>
-        <div className="bound destinations">
-          {projects.map((p, i) => (
-            <button
-              key={p.repo}
-              aria-label={p.title}
-              aria-pressed={i === index}
-              onClick={() => go(i)}
-            >
-              {number(i + 1)}
-            </button>
+          {projects.map((project, i) => (
+            <ProjectRow
+              key={project.repo}
+              project={project}
+              index={i}
+              mobile={mobile}
+            />
           ))}
         </div>
       </div>
