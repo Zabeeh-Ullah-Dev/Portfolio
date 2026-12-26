@@ -12,12 +12,16 @@ def check(browser, width, height):
     page.route("**/api/contact", lambda route: route.fulfill(status=201, json={"saved": True}))
     page.goto("http://localhost:3000/")
     locate = page.locator
-    if width > 700:
-        locate(".boot button").click()
-    locate(".boot").wait_for(state="detached")
+    page.wait_for_function("document.fonts.status === 'loaded'")
+    expect(locate("#home h1")).to_be_visible()
+    expect(locate(".horizon")).to_have_css("background-image", 'url("http://localhost:3000/eclipse.webp")')
     expect(locate(".chrome canvas")).to_have_count(0)
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
 
+    assert page.evaluate("""[...document.querySelectorAll('.actionLine a')].every(a => {
+        const rect = a.getBoundingClientRect()
+        return rect.left >= 0 && rect.right <= innerWidth
+    })""")
     locate(".actionLine .hot").click()
     page.wait_for_function("""() => Math.abs(document.querySelector('#projects')
       .getBoundingClientRect().top - document.querySelector('header').offsetHeight)<2""")
@@ -52,6 +56,6 @@ def check(browser, width, height):
 if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=which("chromium"), args=["--disable-webgl"])
-        for size in [(1280, 800), (390, 844)]:
+        for size in [(1280, 800), (390, 844), (320, 710)]:
             check(browser, *size)
         browser.close()

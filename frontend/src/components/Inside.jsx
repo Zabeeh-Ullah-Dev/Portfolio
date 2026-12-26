@@ -1,3 +1,4 @@
+import Activity from "./Activity";
 import { education, results } from "../services/education";
 import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import {
@@ -16,7 +17,7 @@ import {
   Maximize2,
   X,
 } from "lucide-react";
-import { Channel, Logo, Networks, resume } from "./Opening";
+import { Sculpture, Channel, Logo, Networks, resume } from "./Opening";
 import mongo from "simple-icons/icons/mongodb.svg?raw";
 import node from "simple-icons/icons/nodedotjs.svg?raw";
 import react from "simple-icons/icons/react.svg?raw";
@@ -506,6 +507,9 @@ function Experience({ prs }) {
             <SymbolMark icon={github} /> GitHub profile <ArrowUpRight />
           </a>
         </div>
+        {prs.some((p) => Number.isFinite(Date.parse(p.date))) && (
+          <Activity prs={prs} />
+        )}
         <div className="commits">
           <svg
             className="route"
@@ -846,7 +850,7 @@ export const offers = [
     "Track down a bug, reduce slow page loads or get a stalled release running on your hosting provider.",
   ],
 ];
-export function Business({ endpoint }) {
+export function Business({ endpoint, paused }) {
   const [feedback, setFeedback] = useState("");
   const [sent, signal] = useState(0);
   const [pending, setPending] = useState(false);
@@ -940,11 +944,12 @@ export function Business({ endpoint }) {
       </section>
       <section className="slab" id="contact">
         <div className="bound">
+          <Sculpture paused={paused} />
           <div className="kicker">Contact</div>
           <h2>
             Let’s build
             <br />
-            something <span>useful.</span>
+            something <span>extraordinary.</span>
           </h2>
           <div className="grid gap-14 lg:grid-cols-[38%_1fr] lg:gap-[8vw]">
             <div id="hire">

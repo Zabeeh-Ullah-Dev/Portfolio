@@ -140,9 +140,6 @@ function effects(canvas, cursor) {
       onEnter: () => decode(title),
     });
   });
-  const reveal = () => document.querySelectorAll("h1 span").forEach(decode);
-  if (document.querySelector(".boot")) listen("readyFlight", reveal);
-  else reveal();
   gsap.fromTo(
     ".words span",
     { opacity: 0.58 },

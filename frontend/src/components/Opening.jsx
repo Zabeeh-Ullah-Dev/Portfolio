@@ -127,6 +127,9 @@ export function Navigation({ content }) {
   const toggle = useRef(null);
   useEffect(() => {
     const refresh = () => {
+      toggle.current
+        .closest("header")
+        .classList.toggle("scrolled", scrollY > 40);
       select(
         items
           .filter(
@@ -138,9 +141,15 @@ export function Navigation({ content }) {
           .pop() || "Home",
       );
     };
+    const mq = matchMedia("(min-width:1200px)");
+    const close = () => setOpen(false);
+    mq.addEventListener("change", close);
     refresh();
     window.addEventListener("scroll", refresh, { passive: true });
-    return () => window.removeEventListener("scroll", refresh);
+    return () => {
+      mq.removeEventListener("change", close);
+      window.removeEventListener("scroll", refresh);
+    };
   }, []);
   return (
     <header
@@ -148,7 +157,11 @@ export function Navigation({ content }) {
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           setOpen(false);
-          toggle.current.focus();
+          const menu = e.currentTarget.querySelector("details");
+          if (menu?.open) {
+            menu.open = false;
+            menu.querySelector("summary").focus();
+          } else toggle.current.focus();
         }
       }}
       onBlur={(e) => {
@@ -170,15 +183,46 @@ export function Navigation({ content }) {
           {open ? <X /> : <Menu />}
         </button>
         <nav aria-label="Main">
-          {items.map((x) => (
-            <a
-              key={x}
-              aria-current={x === current ? "location" : undefined}
-              href={"#" + sectionId(x)}
+          {items
+            .filter(
+              (x) =>
+                open ||
+                !["Open Source", "Education", "Certifications"].includes(x),
+            )
+            .map((x) => (
+              <a
+                key={x}
+                aria-current={x === current ? "location" : undefined}
+                href={"#" + sectionId(x)}
+              >
+                {x}
+              </a>
+            ))}
+          {!open && (
+            <details
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget))
+                  e.currentTarget.open = false;
+              }}
             >
-              {x}
-            </a>
-          ))}
+              <summary>
+                More <span>⌄</span>
+              </summary>
+              <div>
+                {["Education", "Open Source", "Certifications"].map((x) => (
+                  <a
+                    key={x}
+                    href={"#" + sectionId(x)}
+                    onClick={(e) =>
+                      (e.currentTarget.closest("details").open = false)
+                    }
+                  >
+                    {x}
+                  </a>
+                ))}
+              </div>
+            </details>
+          )}
         </nav>
         <div className="mastActions">
           <Identity content={content} />
@@ -191,47 +235,22 @@ export function Navigation({ content }) {
     </header>
   );
 }
-export function Boot() {
-  const [show, reveal] = useState(
-    () =>
-      !matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash,
-  );
-  const dialog = useRef(null);
-  useEffect(() => {
-    if (!show) return;
-    const el = dialog.current;
-    el.showModal();
-    const timer = setTimeout(() => reveal(false), 2000);
-    return () => {
-      clearTimeout(timer);
-      el.close();
-      document.dispatchEvent(new Event("readyFlight"));
-    };
-  }, [show]);
-  return show ? (
-    <dialog
-      ref={dialog}
-      className="boot"
-      aria-label="System boot"
-      onCancel={() => reveal(false)}
-    >
-      <div>
-        <span className="shellLogo" />
-        <div className="spread micro">
-          <span>System boot</span>
-          <span>ZU / 2050</span>
-        </div>
-        <div className="load" />
-        <button className="control" onClick={() => reveal(false)}>
-          Skip <ArrowUpRight />
-        </button>
-      </div>
-    </dialog>
-  ) : null;
-}
-export function Opening() {
+export function Sculpture({ paused }) {
   const ref = useRef();
-  const [paused, set] = useState(false);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "350px" },
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
   const [active, ready] = useState(false);
   useEffect(() => {
     const host = ref.current,
@@ -242,7 +261,8 @@ export function Opening() {
       const id = ++serial;
       cleanup?.();
       ready(false);
-      if (media.matches || paused || !window.WebGL2RenderingContext) return;
+      if (!near || media.matches || paused || !window.WebGL2RenderingContext)
+        return;
       import("./Chrome")
         .then(({ mountChrome }) => {
           if (serial === id) {
@@ -259,11 +279,55 @@ export function Opening() {
       cleanup?.();
       media.removeEventListener("change", start);
     };
-  }, [paused]);
+  }, [paused, near]);
+  return (
+    <div className="scanner">
+      <div className="dial" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
+      <div
+        ref={ref}
+        className="chrome"
+        role="img"
+        aria-label={
+          active
+            ? "Liquid chrome sculpture. Drag or use the arrow keys to rotate."
+            : "Liquid chrome sculpture"
+        }
+        tabIndex={active ? 0 : undefined}
+      />
+      <div className="readout micro">
+        <span>FIG. 01 &nbsp;/&nbsp; LIQUID CHROME</span>
+        {active && (
+          <span>
+            <Orbit />
+            Drag to rotate
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+export function Opening({ paused, set }) {
   return (
     <section id="home">
-      <div className="stars" />
-      <div className="horizon" />
+      <div className="stars" aria-hidden="true">
+        {Array.from({ length: 36 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              left: ((i * 37) % 100) + "%",
+              top: ((i * 73) % 100) + "%",
+              animationDelay: -i * 0.73 + "s",
+              animationDuration: 8 + (i % 7) + "s",
+            }}
+          />
+        ))}
+      </div>
+      <div className="horizon" aria-hidden="true" />
       <div className="bound deck">
         <div className="intro">
           <div className="availability micro">
@@ -276,49 +340,19 @@ export function Opening() {
             </span>
           </h1>
           <p className="role">
-            Software Engineer <span>&amp;</span>
-            <br />
-            Full-Stack MERN Developer
+            Software Engineer <span>&amp;</span> Full-Stack MERN Developer
           </p>
           <div className="actionLine">
             <a className="hot" href="#projects">
-              Explore projects <ArrowUpRight />
+              View my work <ArrowUpRight />
             </a>
             <a
               className="cv"
               href={resume + "assets/Zabeeh-Ullah-ATS-Resume.pdf"}
             >
               <FileDown />
-              Résumé
+              Download CV
             </a>
-          </div>
-        </div>
-        <div className="scanner">
-          <div className="dial" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
-          <div
-            ref={ref}
-            className="chrome"
-            role="img"
-            aria-label={
-              active
-                ? "Liquid chrome sculpture. Drag or use the arrow keys to rotate."
-                : "Liquid chrome sculpture"
-            }
-            tabIndex={active ? 0 : undefined}
-          />
-          <div className="readout micro">
-            <span>FIG. 01 &nbsp;/&nbsp; LIQUID CHROME</span>
-            {active && (
-              <span>
-                <Orbit />
-                Drag to rotate
-              </span>
-            )}
           </div>
         </div>
       </div>
@@ -330,7 +364,7 @@ export function Opening() {
         <div className="location micro">
           <MapPin />
           Peshawar, Pakistan
-          {(active || paused) && (
+          {
             <button
               className="pause"
               aria-label={paused ? "Play motion" : "Pause motion"}
@@ -341,7 +375,7 @@ export function Opening() {
             >
               {paused ? <Play /> : <Pause />}
             </button>
-          )}
+          }
         </div>
       </div>
     </section>
