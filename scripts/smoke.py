@@ -40,6 +40,10 @@ def check(browser, width, height):
         )
     )
     for index, item in enumerate(data["projects"]):
+        demo = locate(".projectActions a").nth(index)
+        expect(demo).to_be_visible()
+        expect(demo).to_have_attribute("href", item["link"])
+        expect(demo).to_have_attribute("target", "_blank")
         image = locate(".projectScene").nth(index)
         image.scroll_into_view_if_needed()
         image.locator("img").evaluate("img=>img.decode()")

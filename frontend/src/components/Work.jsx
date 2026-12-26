@@ -57,17 +57,23 @@ function Github() {
     />
   );
 }
+function LiveDemo({ project }) {
+  return (
+    <a
+      className="control solid"
+      href={project.link}
+      aria-label={`Live Demo for ${project.title} (opens in a new tab)`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Live Demo <ArrowUpRight />
+    </a>
+  );
+}
 function Destinations({ project }) {
   return (
     <div className="outlets">
-      <a
-        className="control solid"
-        href={project.link}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Live Demo <ArrowUpRight />
-      </a>
+      <LiveDemo project={project} />
       <a
         className="control"
         href={project.repo}
@@ -210,13 +216,16 @@ function ProjectRow({ index, project, mobile }) {
         <h3>{project.title}</h3>
         <p>{project.summary}</p>
         <Badges project={project} />
-        <button
-          className="underline"
-          onClick={() => setShow(true)}
-          aria-haspopup="dialog"
-        >
-          View case study <ArrowRight />
-        </button>
+        <div className="projectActions">
+          <LiveDemo project={project} />
+          <button
+            className="underline"
+            onClick={() => setShow(true)}
+            aria-haspopup="dialog"
+          >
+            Case study <ArrowRight />
+          </button>
+        </div>
       </div>
       {show && (
         <Study

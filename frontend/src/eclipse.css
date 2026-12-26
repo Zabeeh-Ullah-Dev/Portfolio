@@ -554,8 +554,23 @@ a.hireLink svg {
   background: #ebf4ee;
   color: #13584c;
 }
-.description .underline {
+.projectActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  width: 100%;
   margin-top: auto;
+}
+.projectActions .control {
+  padding: 0 14px;
+  height: 42px;
+  gap: 6px;
+  font-size: 14px;
+}
+.projectActions .underline {
+  font-size: 14px;
   color: var(--orange);
 }
 .square.control {
