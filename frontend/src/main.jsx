@@ -10,6 +10,7 @@ import "lenis/dist/lenis.css";
 import "./flight.css";
 import "./terminal.css";
 import "./eclipse.css";
+import "./tidal.css";
 import { Opening, Navigation, Channel } from "./components/Opening";
 import Work from "./components/Work";
 const Feedback = lazy(() => import("./components/Feedback"));
@@ -42,7 +43,7 @@ function Studio() {
     <>
       <Navigation content={content} />
       <Suspense fallback={null}>
-        <Feedback />
+        <Feedback paused={paused} />
       </Suspense>
       <main>
         <Opening paused={paused} set={setPaused} />

@@ -21,6 +21,14 @@ function effects() {
       signal: controller.signal,
     });
   }
+  listen("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const card = event.target.closest(".kit article");
+    if (!card) return;
+    const box = card.getBoundingClientRect();
+    card.style.setProperty("--mx", event.clientX - box.left + "px");
+    card.style.setProperty("--my", event.clientY - box.top + "px");
+  });
   listen("click", (e) => {
     const anchor = e.target.closest('a[href^="#"]');
     if (
@@ -51,20 +59,35 @@ function effects() {
     });
   });
   for (const node of document.querySelectorAll(
-    ".slab h2,.kit article,.serviceRow,.track details",
+    ".slab h2,.serviceRow,.track details,.portraitFrame,.activity,.commits article,.flow,.serviceVisual,#contact form,footer .bound",
   )) {
     gsap.from(node, {
-      y: 20,
-      opacity: 0.25,
+      y: 26,
+      opacity: 0.42,
       duration: 0.62,
       ease: "power3.out",
       clearProps: "transform,opacity",
       scrollTrigger: { trigger: node, start: "top 96%", once: true },
     });
   }
+  for (const selector of [".gallery", ".kit", ".museum", ".graph"]) {
+    const row = document.querySelector(selector);
+    if (!row) continue;
+    const chart = selector === ".graph";
+    gsap.from(chart ? row.querySelectorAll("button span") : row.children, {
+      ...(chart
+        ? { scaleY: 0.1, transformOrigin: "bottom" }
+        : { y: 30, opacity: 0.3 }),
+      duration: 0.78,
+      ease: "power3.out",
+      stagger: 0.085,
+      clearProps: "transform,opacity,transformOrigin",
+      scrollTrigger: { trigger: row, start: "top 94%", once: true },
+    });
+  }
   gsap.fromTo(
     ".words span",
-    { opacity: 0.58 },
+    { opacity: 0.75 },
     {
       opacity: 1,
       stagger: 0.08,
@@ -100,11 +123,12 @@ function effects() {
     lenis.destroy();
   };
 }
-export default function Feedback() {
+export default function Feedback({ paused }) {
   useEffect(() => {
+    if (paused) return;
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion:no-preference)", effects);
     return () => media.revert();
-  }, []);
+  }, [paused]);
   return null;
 }

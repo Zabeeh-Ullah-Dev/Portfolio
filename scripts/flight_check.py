@@ -15,6 +15,9 @@ def check(browser, width, height):
     page.wait_for_function("document.fonts.status === 'loaded'")
     expect(locate("#home h1")).to_be_visible()
     locate(".artwork img").evaluate("img => img.decode()")
+    expect(locate("#about .portrait img")).to_be_visible()
+    expect(locate("#about .planet, #about .locate, #about .architectural")).to_have_count(0)
+    expect(locate("#about")).not_to_contain_text("Drag to rotate")
     expect(locate(".chrome canvas")).to_have_count(0)
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
 

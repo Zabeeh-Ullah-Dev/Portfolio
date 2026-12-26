@@ -1,3 +1,4 @@
+import Glass from "./Glass";
 import { Identity } from "./Console";
 import { useEffect, useRef, useState } from "react";
 
@@ -7,7 +8,6 @@ import {
   FileDown,
   Pause,
   Play,
-  Orbit,
   Menu,
   X,
   MapPin,
@@ -299,15 +299,6 @@ export function Sculpture({ paused }) {
         }
         tabIndex={active ? 0 : undefined}
       />
-      <div className="readout micro">
-        <span>FIG. 01 &nbsp;/&nbsp; LIQUID CHROME</span>
-        {active && (
-          <span>
-            <Orbit />
-            Drag to rotate
-          </span>
-        )}
-      </div>
     </div>
   );
 }
@@ -323,14 +314,29 @@ export function Opening({ paused, set }) {
             <span>Zabeeh </span>
             <span>
               Ullah<b>.</b>
+              <svg
+                className="signature"
+                viewBox="0 0 290 30"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  pathLength="1"
+                  d="M4 24Q102 -1 282 8Q187 12 135 25"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="4"
+                />
+              </svg>
             </span>
           </h1>
           <p className="role">
             Software Engineer <span>&amp;</span> Full-Stack MERN Developer
           </p>
           <p className="lead">
-            I build web apps for studying, finding local services and splitting
-            expenses with friends.
+            I build tools that help students plan their day, neighbors find
+            local services and friends split the bill.
           </p>
           <div className="actionLine">
             <a className="hot" href="#projects">
@@ -345,34 +351,7 @@ export function Opening({ paused, set }) {
             </a>
           </div>
         </div>
-        <figure
-          className="artwork"
-          aria-hidden="true"
-          onPointerMove={(e) => {
-            if (paused || e.pointerType !== "mouse") return;
-            const box = e.currentTarget.getBoundingClientRect();
-            e.currentTarget.style.setProperty(
-              "--tiltX",
-              (0.5 - (e.clientY - box.top) / box.height) * 12 + "deg",
-            );
-            e.currentTarget.style.setProperty(
-              "--tiltY",
-              ((e.clientX - box.left) / box.width - 0.5) * 16 + "deg",
-            );
-          }}
-          onPointerLeave={(e) => {
-            e.currentTarget.style.removeProperty("--tiltX");
-            e.currentTarget.style.removeProperty("--tiltY");
-          }}
-        >
-          <img
-            src="/glass-code.webp"
-            width="1024"
-            height="1024"
-            alt=""
-            fetchPriority="high"
-          />
-        </figure>
+        <Glass paused={paused} />
       </div>
       <div className="bound flightDeck">
         <Networks />

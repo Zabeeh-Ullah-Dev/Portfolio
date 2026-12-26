@@ -1,6 +1,6 @@
 import Activity from "./Activity";
 import { education, results } from "../services/education";
-import { lazy, Suspense, useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   ArrowUpRight,
   ArrowLeft,
@@ -8,6 +8,7 @@ import {
   ArrowDown,
   FileText,
   GitMerge,
+  GraduationCap,
   MapPin,
   Plus,
   Rocket,
@@ -54,27 +55,11 @@ function Illuminated({ text }) {
     </p>
   );
 }
-const Globe = lazy(() => import("./Globe"));
 export function About() {
-  const [near, setNear] = useState(false);
-  const frame = useRef(null);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setNear(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "500px" },
-    );
-    observer.observe(frame.current);
-    return () => observer.disconnect();
-  }, []);
   return (
     <section className="slab paper" id="about">
       <div className="bound bio grid items-center gap-12 md:grid-cols-[1fr_36%] lg:gap-[8vw]">
-        <figure ref={frame} className="portraitFrame relative">
+        <figure className="portraitFrame relative">
           <div className="portrait">
             <img
               src="/photo.jpg"
@@ -84,15 +69,8 @@ export function About() {
               height="400"
             />
           </div>
-          <div className="architectural">
-            {near && (
-              <Suspense fallback={null}>
-                <Globe />
-              </Suspense>
-            )}
-          </div>
           <figcaption className="spread micro">
-            <span>Drag to rotate</span>
+            <span>Peshawar, Pakistan</span>
             <Clock />
           </figcaption>
         </figure>
@@ -106,7 +84,7 @@ export function About() {
           <Illuminated text="In open source, I’ve been working on the small details that make a developer’s day easier, from clearer warnings to commands that work with spaces in file paths." />
           <div className="local micro flex-wrap">
             <span>
-              <MapPin /> Peshawar, Pakistan
+              <GraduationCap /> CUSIT
             </span>
             <span>
               <i /> Available for work

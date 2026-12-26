@@ -371,25 +371,7 @@ footer:before {
 a.hireLink svg {
   color: #a2f4dc;
 }
-.artwork {
-  position: relative;
-  perspective: 1050px;
-  mix-blend-mode: multiply;
-  justify-self: center;
-  width: 103%;
-  max-width: 680px;
-}
-.artwork img {
-  width: 100%;
-  filter: brightness(1.05);
-  mask-image: linear-gradient(0deg, transparent, #000 10% 96%, transparent);
-  transition: transform 0.65s var(--ease);
-  transform: rotateX(var(--tiltX, 0deg)) rotateY(var(--tiltY, 0deg));
-}
 @media (prefers-reduced-motion: no-preference) {
-  .artwork img {
-    animation: floatGlass 7s ease-in-out infinite;
-  }
   .intro > * {
     animation: enter 0.8s var(--ease) backwards;
   }
@@ -408,15 +390,6 @@ a.hireLink svg {
       translate: 0 16px;
     }
   }
-  @keyframes floatGlass {
-    50% {
-      translate: 0 -1.7%;
-    }
-  }
-}
-body.paused .artwork img {
-  animation-play-state: paused;
-  transform: none;
 }
 .flightDeck {
   min-height: 78px;
