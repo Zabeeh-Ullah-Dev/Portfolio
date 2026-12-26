@@ -1702,3 +1702,34 @@ html.paused *:after {
     min-width: 25px;
   }
 }
+/* Reserve offscreen sections until browsers need to paint them. */
+#about,
+#services,
+#credentials,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 980px;
+}
+#about {
+  contain-intrinsic-block-size: auto 1710px;
+}
+#credentials {
+  contain-intrinsic-block-size: auto 745px;
+}
+@media (max-width: 730px) {
+  #about {
+    contain-intrinsic-block-size: auto 2360px;
+  }
+  #services {
+    contain-intrinsic-block-size: auto 1550px;
+  }
+  #credentials {
+    contain-intrinsic-block-size: auto 910px;
+  }
+  #contact {
+    contain-intrinsic-block-size: auto 1090px;
+  }
+}
+[data-count] {
+  font-variant-numeric: tabular-nums;
+}

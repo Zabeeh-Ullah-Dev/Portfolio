@@ -1,3 +1,4 @@
+import { transformSync } from "esbuild";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -357,7 +358,9 @@ function Work() {
               style={{ viewTransitionName: p.slug }}
             >
               <img
-                src={p.image}
+                src={"/workshots/" + p.slug + "-card.webp"}
+                fetchPriority="low"
+                decoding="async"
                 width="1360"
                 height="850"
                 loading="lazy"
@@ -790,7 +793,10 @@ for (const name of ["space-grotesk", "inter", "jetbrains-mono"])
     dist + name + ".woff2",
   );
 function asset(name, ext) {
-  const source = fs.readFileSync("src/" + name + "." + ext);
+  const source = transformSync(fs.readFileSync("src/" + name + "." + ext), {
+    loader: ext,
+    minify: true,
+  }).code;
   const filename =
     name +
     "-" +

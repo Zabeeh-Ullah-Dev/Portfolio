@@ -85,10 +85,11 @@ if (!still() && "IntersectionObserver" in window) {
             el.style.minWidth = "";
             return;
           }
-          el.textContent = (+value * (1 - (1 - n) ** 3)).toFixed(
+          const text = (+value * (1 - (1 - n) ** 3)).toFixed(
             value.includes(".") ? 2 : 0,
           );
-          requestAnimationFrame(count);
+          if (text !== el.textContent) el.textContent = text;
+          setTimeout(() => requestAnimationFrame(count), 55);
         }
         requestAnimationFrame(count);
       }
