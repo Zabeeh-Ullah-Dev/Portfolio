@@ -49,11 +49,11 @@ void main(){
  s+=strip(z+.91,.022,.10)*.42;
  s*=1.-.92*strip(x+.16*z-.24,.16,.08)*smoothstep(-.5,.1,y);
  s*=1.-.84*strip(y+.02,.085,.062);
- vec3 metal=mix(vec3(.027,.031,.039),vec3(.655,.679,.71),smoothstep(0.,.76,s));
+ vec3 metal=mix(vec3(.012,.16,.17),vec3(.3,.78,.74),smoothstep(0.,.76,s));
  metal=mix(metal,vec3(.93,.922,.90),smoothstep(.72,1.12,s));
  float heat=strip(a+.68,.042,.11)+.9*strip(x-.84,.022,.065)+.65*strip(z-.58,.022,.028)*smoothstep(.1,.8,x);
- metal=mix(metal,vec3(1.,.416,.075),clamp(heat,0.,1.));
- metal+=f*(.31+max(-normal.y,0.)*.58)*vec3(1.,.73,.55);
+ metal=mix(metal,vec3(.01,.73,.66),clamp(heat,0.,1.));
+ metal+=f*(.31+max(-normal.y,0.)*.58)*vec3(.67,.99,.91);
  gl_FragColor=vec4(clamp(metal,0.,1.),1.);
 }`;
 

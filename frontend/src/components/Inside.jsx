@@ -974,8 +974,8 @@ export function Business({ endpoint, paused }) {
             </div>
             <form onSubmit={submit} className={pending ? "pending" : ""}>
               <div className="transmission micro">
-                <span>COMMS / 01</span>
-                <span>{pending ? "Sending…" : "Channel open"}</span>
+                <span>Project inquiry</span>
+                <span>{pending ? "Sending…" : ""}</span>
               </div>
               <label>
                 Your name
@@ -1034,7 +1034,7 @@ export function Business({ endpoint, paused }) {
                 />
               </label>
               <button className="hot" disabled={pending}>
-                {pending ? "Sending…" : "Send transmission"} <ArrowUpRight />
+                {pending ? "Sending…" : "Send message"} <ArrowUpRight />
               </button>
               <div role="status">
                 {feedback}

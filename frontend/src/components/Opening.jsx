@@ -109,8 +109,8 @@ export function Logo() {
 }
 const items = [
   "Home",
-  "About",
   "Projects",
+  "About",
   "Education",
   "Skills",
   "Open Source",
@@ -228,7 +228,7 @@ export function Navigation({ content }) {
           <Identity content={content} />
 
           <a href="#hire" className="hireLink">
-            Hire me <ArrowUpRight />
+            Let’s talk <ArrowUpRight />
           </a>
         </div>
       </div>
@@ -314,33 +314,23 @@ export function Sculpture({ paused }) {
 export function Opening({ paused, set }) {
   return (
     <section id="home">
-      <div className="stars" aria-hidden="true">
-        {Array.from({ length: 36 }, (_, i) => (
-          <i
-            key={i}
-            style={{
-              left: ((i * 37) % 100) + "%",
-              top: ((i * 73) % 100) + "%",
-              animationDelay: -i * 0.73 + "s",
-              animationDuration: 8 + (i % 7) + "s",
-            }}
-          />
-        ))}
-      </div>
-      <div className="horizon" aria-hidden="true" />
       <div className="bound deck">
         <div className="intro">
           <div className="availability micro">
             <i /> Available for work
           </div>
           <h1 aria-label="Zabeeh Ullah">
-            <span>Zabeeh</span>
+            <span>Zabeeh </span>
             <span>
               Ullah<b>.</b>
             </span>
           </h1>
           <p className="role">
             Software Engineer <span>&amp;</span> Full-Stack MERN Developer
+          </p>
+          <p className="lead">
+            I build web apps for studying, finding local services and splitting
+            expenses with friends.
           </p>
           <div className="actionLine">
             <a className="hot" href="#projects">
@@ -355,6 +345,34 @@ export function Opening({ paused, set }) {
             </a>
           </div>
         </div>
+        <figure
+          className="artwork"
+          aria-hidden="true"
+          onPointerMove={(e) => {
+            if (paused || e.pointerType !== "mouse") return;
+            const box = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty(
+              "--tiltX",
+              (0.5 - (e.clientY - box.top) / box.height) * 12 + "deg",
+            );
+            e.currentTarget.style.setProperty(
+              "--tiltY",
+              ((e.clientX - box.left) / box.width - 0.5) * 16 + "deg",
+            );
+          }}
+          onPointerLeave={(e) => {
+            e.currentTarget.style.removeProperty("--tiltX");
+            e.currentTarget.style.removeProperty("--tiltY");
+          }}
+        >
+          <img
+            src="/glass-code.webp"
+            width="1024"
+            height="1024"
+            alt=""
+            fetchPriority="high"
+          />
+        </figure>
       </div>
       <div className="bound flightDeck">
         <Networks />
@@ -364,18 +382,16 @@ export function Opening({ paused, set }) {
         <div className="location micro">
           <MapPin />
           Peshawar, Pakistan
-          {
-            <button
-              className="pause"
-              aria-label={paused ? "Play motion" : "Pause motion"}
-              onClick={() => {
-                document.body.classList.toggle("paused", !paused);
-                set(!paused);
-              }}
-            >
-              {paused ? <Play /> : <Pause />}
-            </button>
-          }
+          <button
+            className="pause"
+            aria-label={paused ? "Play motion" : "Pause motion"}
+            onClick={() => {
+              document.body.classList.toggle("paused", !paused);
+              set(!paused);
+            }}
+          >
+            {paused ? <Play /> : <Pause />}
+          </button>
         </div>
       </div>
     </section>
