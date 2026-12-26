@@ -785,29 +785,6 @@ p {
 .portraitFrame figcaption {
   margin-top: 15px;
 }
-.architectural {
-  position: absolute;
-  width: 52%;
-  left: -10%;
-  bottom: 7%;
-  background: var(--page);
-  border-radius: 50%;
-}
-.planet {
-  cursor: grab;
-  touch-action: none;
-}
-.planet svg {
-  width: 100%;
-  height: auto;
-}
-.locate {
-  position: absolute;
-  right: -13px;
-  bottom: 0;
-  padding: 8px;
-  background: var(--page);
-}
 .words {
   font-size: clamp(17px, 1.49vw, 25px);
   color: var(--ink);
@@ -1341,9 +1318,7 @@ footer {
     max-height: 230px;
     object-fit: contain;
   }
-  .architectural {
-    left: -5%;
-  }
+
   .commits {
     padding-left: 10%;
   }

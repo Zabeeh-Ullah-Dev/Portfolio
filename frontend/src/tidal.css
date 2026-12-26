@@ -1,0 +1,448 @@
+:root {
+  --lift: 0 22px 52px -27px #064a4333, 0 4px 12px #075d4806;
+  --glass-line: 1px solid #155d5024;
+}
+#home {
+  background:
+    radial-gradient(ellipse at 81% 48%, #cef3e790, transparent 46%), var(--page);
+}
+#home:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #19826c32 0.8px, transparent 1px) 50% /
+    21px 21px;
+  mask-image: radial-gradient(ellipse 39% 54% at 79% 43%, black, transparent);
+}
+.deck {
+  padding: clamp(26px, 3vw, 64px) 0;
+}
+.intro h1 {
+  letter-spacing: -0.077em;
+  margin-bottom: 0.33em;
+}
+.intro h1 > span + span {
+  position: relative;
+  width: fit-content;
+  background: linear-gradient(120deg, #005b59, #009586);
+  background-clip: text;
+  color: transparent;
+}
+.intro h1 b {
+  color: #073837;
+}
+.signature {
+  position: absolute;
+  left: 0.06em;
+  width: 96%;
+  height: auto;
+  bottom: -0.17em;
+  overflow: visible;
+  color: #2dae97;
+}
+.artwork {
+  width: 108%;
+  aspect-ratio: 1;
+  max-width: 710px;
+  position: relative;
+  justify-self: center;
+  isolation: isolate;
+}
+.artwork img,
+.artwork canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.38s;
+}
+.artwork img {
+  filter: brightness(1.05);
+  mask-image: radial-gradient(ellipse 66% 68%, #000 63%, transparent 89%);
+  mix-blend-mode: multiply;
+}
+.artwork.live img {
+  opacity: 0;
+}
+.artwork canvas,
+.pool {
+  opacity: 0;
+}
+.artwork.live canvas,
+.live .pool {
+  opacity: 1;
+}
+.pool {
+  position: absolute;
+  left: 7%;
+  bottom: 3%;
+  width: 86%;
+  height: 15%;
+  border-radius: 50%;
+  transform: rotate(-5deg);
+  background: radial-gradient(ellipse, #00756347, transparent 65%);
+  filter: blur(6px);
+  transition: opacity 0.4s;
+}
+.pool:before,
+.pool:after {
+  content: "";
+  position: absolute;
+  inset: 10% 9%;
+  border-radius: 50%;
+  border: 5px solid #86ebc9cc;
+  box-shadow:
+    inset 0 0 10px #fff,
+    0 0 12px #23b2a1;
+  transform: skewX(54deg);
+}
+.pool:after {
+  inset: 21% 20%;
+  transform: skew(-56deg);
+  border-color: #fff;
+}
+.intro p.role {
+  max-width: 25em;
+}
+.lead {
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+.flightDeck {
+  min-height: 74px;
+}
+header.scrolled {
+  box-shadow: 0 6px 25px #104a3e09;
+}
+header.scrolled .mast {
+  border-color: transparent;
+}
+.actionLine .hot,
+.hireLink {
+  box-shadow: 0 9px 22px -9px #006d62a1;
+}
+.actionLine a,
+.networks a,
+.hireLink,
+.serviceRow button,
+.control {
+  transition:
+    transform 0.32s var(--ease),
+    box-shadow 0.32s,
+    color 0.32s;
+}
+.projectRow .description h3 {
+  font-weight: 650;
+}
+.gallery .projectRow,
+.museum article,
+.activity,
+.kit article,
+.layerText,
+.transcript,
+#contact form {
+  box-shadow: var(--lift);
+  transition:
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.gallery .projectScene img.desktop {
+  border: 4px solid #ffffffbd;
+  height: 88%;
+  object-position: center top;
+  top: 12%;
+}
+.gallery .projectScene .phone {
+  box-shadow: 0 12px 25px #0c464354;
+}
+.gallery .projectScene span {
+  box-shadow: 0 2px 12px #0038361c;
+}
+#about {
+  background:
+    radial-gradient(ellipse at 83% 64%, #cbf0e7, transparent 43%), var(--page);
+}
+.portraitFrame {
+  max-width: 405px;
+  padding: 12px 12px 0;
+  border-radius: 31px;
+  background: #ffffffa8;
+  box-shadow:
+    0 24px 70px -25px #18403c4d,
+    inset 0 1px white;
+  border: var(--glass-line);
+}
+.portraitFrame:before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 31px;
+  transform: rotate(4deg);
+  border: 1px solid #04857545;
+  z-index: -1;
+}
+.portraitFrame .portrait {
+  padding: 0;
+  background: #d0eddf;
+}
+.portraitFrame .portrait img {
+  filter: grayscale(0.42) contrast(1.05);
+  width: 100%;
+  height: auto;
+}
+.portraitFrame figcaption {
+  padding: 16px 6px;
+  margin: 0;
+  color: #164a47;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.portraitFrame figcaption span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.portraitFrame figcaption svg {
+  width: 15px;
+}
+#education {
+  background: linear-gradient(135deg, #e9f6ee, #f7f8f2);
+}
+.track summary {
+  font: 600 clamp(19px, 1.9vw, 32px)/1.25 var(--sans);
+  letter-spacing: -0.035em;
+}
+.track details[open]:after {
+  box-shadow: 0 0 0 6px #0485751a;
+}
+.graph button span {
+  border-radius: 10px 10px 0 0;
+  transition: background 0.25s;
+}
+.graph button[aria-pressed="true"] span {
+  background: linear-gradient(135deg, #00665f, #008a7c);
+  border-color: #004741;
+}
+.layerText,
+.metal,
+.hub {
+  box-shadow: var(--lift);
+}
+.model button .metal {
+  transition:
+    transform 0.45s var(--ease),
+    background 0.35s,
+    color 0.35s;
+  border-color: var(--line);
+}
+.model button[aria-pressed="true"] .metal {
+  background: var(--orange);
+  color: #fff;
+  transform: translateY(-5px);
+}
+.kit article {
+  position: relative;
+  overflow: hidden;
+}
+.kit article:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 40%),
+    #41dcc02b,
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.kit h3 {
+  font-size: 24px;
+}
+.commits article {
+  border: var(--glass-line);
+  background: #ffffffbd;
+  border-radius: 20px;
+  padding: clamp(16px, 2.4vw, 42px);
+  margin-bottom: 16px;
+  box-shadow: var(--lift);
+}
+.commits h3 {
+  font-size: clamp(21px, 2.1vw, 35px);
+}
+.activity {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+.activity :is(p, h3, .calendar) {
+  grid-column: 1/-1;
+}
+.activity a {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.calendar i {
+  transition: transform 0.25s;
+}
+.museum article {
+  background: #fffdf7;
+}
+.proofButton img {
+  transition: scale 0.6s var(--ease);
+}
+.serviceVisual {
+  box-shadow: 0 30px 60px -28px #003c3b80;
+}
+.serviceRow button[aria-expanded="true"] {
+  color: var(--orange);
+}
+#contact form :is(input, select, textarea) {
+  background: #f6faf7;
+  transition:
+    border 0.3s,
+    box-shadow 0.3s;
+}
+#contact form :is(input, select, textarea):focus {
+  box-shadow: 0 0 0 4px #09847717;
+  border-color: var(--orange);
+  outline: none;
+}
+#contact form label:focus-within {
+  color: var(--orange);
+}
+footer:before {
+  background: linear-gradient(175deg, #00796f22, transparent 85%);
+  background-clip: text;
+}
+dialog.study {
+  overflow: auto;
+}
+@media (max-width: 760px) {
+  .deck {
+    padding: 32px 0 0;
+    gap: 2px;
+  }
+  .intro h1 {
+    margin-bottom: 24px;
+  }
+  .artwork {
+    width: min(98%, 395px);
+    margin: auto;
+  }
+  .intro p.role {
+    max-width: 22ch;
+  }
+  .activity {
+    display: block;
+  }
+  .portraitFrame {
+    max-width: 345px;
+  }
+  .commits {
+    padding-left: 6%;
+  }
+  .commits .route {
+    width: 5%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signature path {
+    stroke-dasharray: 1;
+    animation: writeMark 1.15s 0.4s var(--ease) both;
+  }
+  .pool {
+    animation: pool 5.4s ease-in-out infinite alternate;
+  }
+  .availability i {
+    animation: online 2.6s ease-in-out infinite;
+  }
+  .dive svg {
+    animation: nudge 2.2s infinite ease-in-out;
+  }
+  .track details[open] > div,
+  .layerText > div,
+  .study[open] .caseBody,
+  .zoomProof[open] .proofViewer,
+  .gallery .projectScene img {
+    animation: showItem 0.55s var(--ease) both;
+  }
+  .graph button span {
+    transform-origin: bottom;
+  }
+  .serviceVisual img {
+    animation: changeObject 0.7s var(--ease) both;
+  }
+  @keyframes writeMark {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes pool {
+    to {
+      transform: rotate(2deg) scaleX(0.85);
+      filter: blur(9px);
+    }
+  }
+  @keyframes nudge {
+    50% {
+      translate: 0 4px;
+    }
+  }
+  @keyframes online {
+    50% {
+      box-shadow: 0 0 0 8px #14806400;
+    }
+  }
+  @keyframes showItem {
+    from {
+      opacity: 0.3;
+      translate: 0 10px;
+    }
+  }
+  @keyframes changeObject {
+    from {
+      opacity: 0.35;
+      scale: 0.93;
+      rotate: -4deg;
+    }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .actionLine a:hover,
+  .networks a:hover,
+  .hireLink:hover,
+  .control:hover,
+  .calendar i:hover {
+    transform: translateY(-3px);
+  }
+  .kit article:hover:after {
+    opacity: 1;
+  }
+  .museum article:hover,
+  .kit article:hover,
+  .gallery .projectRow:hover {
+    border-color: #00837975;
+    box-shadow: 0 16px 40px -20px #00756850;
+  }
+  .proofButton:hover img {
+    scale: 1.045;
+  }
+  .serviceRow button:hover {
+    transform: translateX(5px);
+  }
+}
+body.paused *,
+body.paused *::before,
+body.paused *::after {
+  animation: none !important;
+}
+
+.activity a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
