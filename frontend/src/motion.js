@@ -72,14 +72,14 @@ for (const btn of all("[data-copy]"))
   };
 if (!still() && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver((entries) => {
-    for (const { target: el, isIntersecting } of entries) {
+    for (const { target: el, isIntersecting, boundingClientRect } of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(el);
       el.classList.remove("wait");
       if (el.hasAttribute("data-count") && !still()) {
         const value = el.textContent,
           start = performance.now();
-        el.style.minWidth = el.offsetWidth + "px";
+        el.style.minWidth = boundingClientRect.width + "px";
         function count(t) {
           const n = Math.max(0, Math.min(1, (t - start) / 880));
           if (n >= 1 || still()) {
@@ -159,8 +159,17 @@ if (ticker) {
     });
     all("time").forEach((t) => (t.textContent = formatted));
   };
-  clock();
-  setInterval(clock, 15000);
+  const clocks = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        clock();
+        setInterval(clock, 15000);
+        clocks.disconnect();
+      }
+    },
+    { rootMargin: "400px" },
+  );
+  all("time").forEach((t) => clocks.observe(t.parentElement));
 }
 const gallery = $(".showcase");
 if (gallery) {
@@ -198,7 +207,7 @@ if (gallery) {
   }
   window.addEventListener("scroll", queue, { passive: true });
   window.addEventListener("resize", queue);
-  queue();
+  if (location.hash) queue();
 }
 for (const button of all("[data-index]"))
   button.onclick = () => {

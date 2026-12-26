@@ -553,7 +553,7 @@ function Education() {
                   stroke="var(--pine)"
                   strokeWidth="3"
                 />
-                <text x={x} y={y - 19}>
+                <text x={x} y={y - 28}>
                   {d.gpas[i][0]}
                 </text>
                 <text x={x} y="198">
