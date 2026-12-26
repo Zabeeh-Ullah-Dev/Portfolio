@@ -14,7 +14,7 @@ Run `python3 scripts/smoke.py` with Python Playwright and Chromium installed whi
 
 ## Screenshots
 
-Desktop and phone images show current public interfaces, including the SlayYourDay study desk below its configuration notice and the GDC Badraga login screen. CodeVerse uses a local guest build of learn-cpp-js-games at 66b2dc62166d685aa2501908e07232d9c2e729e9 with the OOP_SYSTEM_BLUEPRINTS export moved below the declaration of BASE_OOP_SYSTEM_BLUEPRINTS. Restore its demo URL only after the public app renders. Keep the code repository and hosted deployments separate from this portfolio. Credential previews are under frontend/public/credentials. Aspire has no public issuer URL.
+Desktop and phone images show current public interfaces, including the SlayYourDay study desk below its configuration notice and the GDC Badraga login screen. CodeVerse uses the guest frontend of learn-cpp-js-games at 66b2dc62166d685aa2501908e07232d9c2e729e9 with the OOP_SYSTEM_BLUEPRINTS export moved below the declaration of BASE_OOP_SYSTEM_BLUEPRINTS. The Netlify build runs `bash scripts/guest.sh` from the repository root after generating the site. It verifies the archive checksum, scopes routing to /demo/codeverse/ and publishes the static guest version. The upstream repository and Vercel site are unchanged. To update the demo, check the source diff, refresh both the revision and digest, and check whether the initialization fix is still needed. Credential previews are under frontend/public/credentials. Aspire has no public issuer URL.
 
 ## Contact delivery
 

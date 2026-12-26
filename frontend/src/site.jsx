@@ -15,7 +15,6 @@ import {
   Copy,
   GitMerge,
   GraduationCap,
-  Mail,
   ExternalLink,
   Plus,
   X,
@@ -50,36 +49,11 @@ const icons = {
   GitHub: fs.readFileSync("node_modules/simple-icons/icons/github.svg", "utf8"),
 };
 const services = [
-  [
-    "Business websites",
-    "Responsive pages, service listings and a mobile quote form.",
-    "1–2 weeks",
-    "Map content → design pages → publish",
-  ],
-  [
-    "Full-stack MERN applications",
-    "React screens, an Express API and a MongoDB data model.",
-    "4–8 weeks",
-    "Scope workflows → build features → test and deploy",
-  ],
-  [
-    "React dashboards",
-    "Filterable tables, charts and responsive reporting views.",
-    "2–3 weeks",
-    "Define metrics → connect data → check edge cases",
-  ],
-  [
-    "REST APIs and integrations",
-    "Validated endpoints, integration tests and usage examples.",
-    "1–3 weeks",
-    "Agree on contracts → implement → verify responses",
-  ],
-  [
-    "Fixes and deployment",
-    "A reproducible fix, regression checks and a release handoff.",
-    "1–5 days",
-    "Reproduce → patch → verify the release",
-  ],
+  ["Business websites", "1–2 weeks"],
+  ["Full-stack MERN applications", "4–8 weeks"],
+  ["React dashboards", "2–3 weeks"],
+  ["REST APIs and integrations", "1–3 weeks"],
+  ["Fixes and deployment", "1–5 days"],
 ];
 const skills = [
   ["Frontend", "React · JavaScript · HTML · CSS · Tailwind · TypeScript"],
@@ -264,7 +238,12 @@ function Hero() {
 }
 function Proof() {
   return (
-    <div className="strip" id="proof">
+    <div
+      className="strip"
+      aria-label="Portfolio highlights"
+      role="region"
+      id="proof"
+    >
       <div className="wrap">
         {[
           [merged, "Merged PRs", d.search, "Curated " + date(d.asOf)],
@@ -288,17 +267,6 @@ function Proof() {
         ))}
       </div>
     </div>
-  );
-}
-function Title({ label, children }) {
-  return (
-    <>
-      <div className="rule mono">{label}</div>
-      <h2>
-        {children}
-        <em>.</em>
-      </h2>
-    </>
   );
 }
 function Links({ p, study = false }) {
@@ -329,58 +297,81 @@ function Tags({ p }) {
     </div>
   );
 }
+const num = (i) => String(i + 1).padStart(2, "0");
+function Marker({ n, label }) {
+  return (
+    <div className="marker mono">
+      <span>{n}</span>
+      {label}
+    </div>
+  );
+}
+function Feature({ p, index }) {
+  return (
+    <article className="project" id={p.slug}>
+      <a
+        className="shot"
+        href={path(p)}
+        aria-label={"Explore " + p.title}
+        style={{ viewTransitionName: p.slug }}
+      >
+        <div className="screen">
+          <img
+            src={"/workshots/" + p.slug + "-card.webp"}
+            srcSet={
+              "/workshots/" + p.slug + "-card.webp 680w, " + p.image + " 1360w"
+            }
+            sizes="(max-width: 800px) 83vw, 48vw"
+            loading="lazy"
+            decoding="async"
+            width="1360"
+            height="850"
+            alt={p.title + " interface"}
+          />
+        </div>
+        <span>
+          <Out />
+        </span>
+      </a>
+      <div className="caption">
+        <div className="ordinal">
+          <b aria-hidden="true">{num(index)}</b>
+          <span className="mono">{p.category}</span>
+        </div>
+        <h3 className="mask">
+          <span>{p.title}</span>
+        </h3>
+        <p>{p.problem}</p>
+        <Tags p={p} />
+        <Links p={p} />
+      </div>
+    </article>
+  );
+}
 function Work() {
   return (
-    <section id="work" className="block wrap">
-      <Title label="01 / Projects">Selected work</Title>
-      <div className="railTools">
-        <span className="mono" id="position" aria-live="polite">
-          01 / 0{projects.length}
-        </span>
-        <button aria-label="Previous project" id="prev">
-          <ArrowLeft />
-        </button>
-        <button aria-label="Next project" id="next">
-          <ArrowRight />
-        </button>
-      </div>
-      <div
-        className="rail"
-        role="region"
-        aria-label="Projects, use left and right arrows"
-        tabIndex="0"
-      >
-        {projects.map((p, i) => (
-          <article className="project" key={p.slug}>
-            <a
-              className="shot"
-              href={path(p)}
-              style={{ viewTransitionName: p.slug }}
-            >
-              <img
-                src={"/workshots/" + p.slug + "-card.webp"}
-                fetchPriority="low"
-                decoding="async"
-                width="1360"
-                height="850"
-                loading="lazy"
-                alt={p.title + " case study"}
-              />
-            </a>
-            <div className="info">
-              <div className="mono">
-                0{i + 1} / {p.category}
-              </div>
-              <h3>{p.title}</h3>
-              <p>{p.problem}</p>
-              <Tags p={p} />
-              <Links p={p} />
-            </div>
-          </article>
-        ))}
-      </div>
-      <div className="track">
-        <div />
+    <section className="chapter wrap" id="work">
+      <Marker n="01" label="Work" />
+      <div className="chapterBody">
+        <div className="rule mono">
+          Project index / 01–{num(projects.length - 1)}
+        </div>
+        <h2>
+          Selected work<em>.</em>
+        </h2>
+        <div className="showcase">
+          <div className="ruler" aria-hidden="true">
+            <span />
+          </div>
+          {projects.slice(0, 3).map((p, index) => (
+            <Feature key={p.slug} p={p} index={index} />
+          ))}
+          <div className="pair">
+            {projects.slice(3).map((p, i) => (
+              <Feature key={p.slug} p={p} index={i + 3} />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -388,35 +379,58 @@ function Work() {
 function Open() {
   const names = [...new Set([...featured.map(repo), "Base UI", "Recharts"])];
   return (
-    <section className="wash" id="open-source">
-      <div className="wrap block">
-        <Title label="02 / Open source">Merged in public</Title>
-        <div className="split">
-          <div>
-            <Link className="big" href={d.search}>
+    <section id="open-source">
+      <div className="chapter wrap">
+        <Marker n="02" label="Source" />
+        <div className="chapterBody">
+          <div className="rule mono">Open source / {date(d.asOf)}</div>
+          <div className="sourceLead">
+            <Link
+              href={d.search}
+              className="giant"
+              aria-label={merged + " curated merged pull requests on GitHub"}
+            >
               <span data-count="">{merged}</span>
-              <Out />
             </Link>
-            <p>
-              Curated pull requests merged into other people’s repositories as
-              of {date(d.asOf)}.
-            </p>
-            <Link href={d.search}>
-              See merged PRs on GitHub <Out />
-            </Link>
+            <div>
+              <h2>
+                Merged in other people’s codebases<em>.</em>
+              </h2>
+              <p>
+                Curated pull requests merged into other people’s repositories as
+                of {date(d.asOf)}.
+              </p>
+              <Link href={d.search}>
+                See merged PRs on GitHub <Out />
+              </Link>
+            </div>
           </div>
-          <div>
+          <div className="mergesGrid">
             {featured.map((r) => (
-              <Link className="pr" href={r.link} key={r.link}>
-                <span className="mono">
+              <Link key={r.link} href={r.link} className="change">
+                <div className="repo">
                   <GitMerge />
-                  {repo(r)} #{prNum(r)} <Out />
-                </span>
+                  <span>
+                    {repo(r)} <b>#{prNum(r)}</b>
+                  </span>
+                  <Out />
+                </div>
                 <h3>{r.title}</h3>
+                <div className="diff" aria-hidden="true">
+                  <span
+                    style={{
+                      width:
+                        (100 * r.changes[1]) / (r.changes[1] + r.changes[2]) +
+                        "%",
+                    }}
+                  />
+                </div>
                 <small>
-                  {date(r.date)} · {r.changes[0]}{" "}
-                  {r.changes[0] === 1 ? "file" : "files"} · +{r.changes[1]} / −
-                  {r.changes[2]} lines
+                  {date(r.date)}{" "}
+                  <span>
+                    {r.changes[0]} {r.changes[0] === 1 ? "file" : "files"} · +
+                    {r.changes[1]} / −{r.changes[2]} lines
+                  </span>
                 </small>
               </Link>
             ))}
@@ -426,259 +440,458 @@ function Open() {
       <div className="marquee" aria-hidden="true">
         <div>
           {[0, 1, 2, 3].map((i) => (
-            <span key={i}>{names.join("   /   ")} / </span>
+            <span key={i}>
+              {names.map((n) => (
+                <b key={n}>
+                  {n} <GitMerge />
+                </b>
+              ))}
+            </span>
           ))}
         </div>
       </div>
     </section>
   );
 }
-function About() {
+const story = [
+  [
+    "Behind the code",
+    "I’m Zabeeh, a Computer Science student at CUSIT in Peshawar. I like problems I can see up close. How do I get back on track after missing a study session? How much do I owe a friend after a trip?",
+  ],
+  [
+    "What I build",
+    "Those questions became SlayYourDay and ExpenseSplit. I build full-stack web apps with React, Node.js, Express and MongoDB.",
+  ],
+  [
+    "How I work",
+    "I start with the decision someone needs to make. On FixNear, that meant asking for the trade and neighborhood before showing a list of professionals.",
+  ],
+  [
+    "Open source",
+    "I work on the small details that make a developer’s day easier, from clearer warnings about skipped services to commands that work with spaces in file paths.",
+  ],
+];
+function Education() {
+  const points = d.gpas.map(([grade], i) => [
+    42 + 116 * i,
+    44 + (4 - grade) * 165,
+  ]);
   return (
-    <section className="wrap block" id="about">
-      <Title label="03 / About">Behind the code</Title>
-      <div className="split bio">
-        <figure>
-          <img
-            loading="lazy"
-            src="/photo.jpg"
-            width="300"
-            height="400"
-            alt={d.name}
-          />
-          <figcaption className="mono">
-            {d.location} · <time /> PKT
-          </figcaption>
-        </figure>
-        <div>
-          <h3>I’m Zabeeh, a Computer Science student at CUSIT in Peshawar.</h3>
-          <p>
-            I build full-stack web apps with React, Node.js, Express and
-            MongoDB.
-          </p>
-          <p>
-            I like problems I can see up close. How do I get back on track after
-            missing a study session? How much do I owe a friend after a trip?
-            Those questions became SlayYourDay and ExpenseSplit.
-          </p>
-          <p>
-            In open source, I’ve been working on the small details that make a
-            developer’s day easier, from clearer warnings to commands that work
-            with spaces in file paths.
-          </p>
-          <CV />
+    <section className="studyRecord" id="education">
+      <div className="rule mono">Education</div>
+      <div className="record">
+        <div className="lineage">
+          {[
+            [
+              semester + " semester · Sep 2024 – Present",
+              d.degree,
+              d.school + " (CUSIT)",
+              "Expected graduation " + d.graduation,
+            ],
+            [
+              "Jan – Dec 2024",
+              "Diploma in Information Technology",
+              "Charsadda Institute of Technology, Mandani",
+              "753 / 1000",
+            ],
+            [
+              "2021 – 2023",
+              "FSc (Pre-Medical)",
+              "MM College Peshawar",
+              "942 / 1100",
+            ],
+            [
+              "2019 – 2021",
+              "Matriculation (Science)",
+              "Hira Model High School Mandani",
+              "1020 / 1100",
+            ],
+          ].map(([when, what, where, score]) => (
+            <article key={what}>
+              <div className="mono">{when}</div>
+              <h3>{what}</h3>
+              <p>{where}</p>
+              <strong>{score}</strong>
+            </article>
+          ))}
         </div>
-      </div>
-      <div id="education" className="split">
-        <div>
-          <div className="mono">Education / {semester} semester</div>
-          <h3>{d.degree}</h3>
-          <p>{d.school} (CUSIT)</p>
-          <p>
-            Sep 2024 – Present
-            <br />
-            Expected graduation {d.graduation}
-          </p>
-          <details>
-            <summary>
-              Earlier studies <Plus />
-            </summary>
-            <p>
-              Diploma in Information Technology · Charsadda Institute of
-              Technology, Mandani · Jan – Dec 2024 · 753 / 1000
-            </p>
-            <p>
-              FSc (Pre-Medical) · MM College Peshawar · 2021 – 2023 · 942 / 1100
-            </p>
-            <p>
-              Matriculation (Science) · Hira Model High School Mandani · 2019 –
-              2021 · 1020 / 1100
-            </p>
-          </details>
-        </div>
-        <div className="chart">
-          <strong>{cgpa} / 4.00 CGPA</strong>
-          <div className="mono">Semester GPA</div>
-          <div>
-            {d.gpas.map(([v, c], i) => (
-              <div key={i} title={"Cumulative GPA " + (c ?? cgpa)}>
-                <b>{v}</b>
-                <div style={{ height: v * 31 }} />
-                <small>Sem {i + 1}</small>
-              </div>
+        <figure className="gradesPlot">
+          <div className="mono">Cumulative GPA</div>
+          <strong>{cgpa}</strong> / 4.00
+          <svg
+            viewBox="0 0 432 210"
+            role="img"
+            aria-label={
+              "Semester GPA. " +
+              d.gpas
+                .map(([g], i) => "Semester " + (i + 1) + ", " + g)
+                .join(". ")
+            }
+          >
+            {[44, 85, 126, 167].map((y) => (
+              <path
+                key={y}
+                d={"M10 " + y + "H422"}
+                stroke="currentColor"
+                opacity=".16"
+              />
             ))}
-          </div>
-        </div>
-      </div>
-      <div id="skills">
-        <Title label="04 / Skills">Capability matrix</Title>
-        {skills.map(([k, v]) => (
-          <div className="row" key={k}>
-            <strong>{k}</strong>
-            <span>{v}</span>
-          </div>
-        ))}
+            <polyline
+              pathLength="1"
+              points={points.map((p) => p.join(",")).join(" ")}
+              fill="none"
+              stroke="var(--teal)"
+              strokeWidth="4"
+            />
+            {points.map(([x, y], i) => (
+              <g key={x} textAnchor="middle">
+                <circle
+                  cx={x}
+                  cy={y}
+                  r="7"
+                  fill="var(--mint)"
+                  stroke="var(--pine)"
+                  strokeWidth="3"
+                />
+                <text x={x} y={y - 28}>
+                  {d.gpas[i][0]}
+                </text>
+                <text x={x} y="198">
+                  S{num(i)}
+                </text>
+              </g>
+            ))}
+          </svg>
+          <figcaption>Semester GPA · Completed terms</figcaption>
+        </figure>
       </div>
     </section>
   );
 }
-function Services() {
+const evidence = [
+  [
+    0,
+    "I brought study plans, timers and quizzes together in SlayYourDay’s React interface.",
+  ],
+  [
+    1,
+    "CodeVerse separates in-browser practice from its Express account service.",
+  ],
+  [
+    0,
+    "SlayYourDay supports MongoDB persistence when a database is configured.",
+  ],
+  [1, "CodeVerse runs JavaScript exercises and simulates C++ step by step."],
+  [2, "I published FixNear from a GitHub project to a Vercel demo."],
+  [
+    0,
+    "SlayYourDay turns a study goal into a plan, a focus session and a quiz.",
+  ],
+];
+function About() {
   return (
     <>
-      <section id="services" className="wash">
-        <div className="wrap block">
-          <Title label="05 / Services">What I build</Title>
-          <p>Planning estimates depend on scope.</p>
-          <div className="services">
-            {services.map(([name, result, duration, process], i) => (
-              <article key={name}>
+      <section className="chapter wrap" id="about">
+        <Marker n="03" label="About" />
+        <div className="chapterBody">
+          <div className="portraitStory">
+            <figure className="portrait">
+              <img
+                loading="lazy"
+                src="/photo.jpg"
+                width="300"
+                height="400"
+                alt={d.name}
+              />
+              <figcaption>
+                <strong>{d.name}</strong>
+                <span>{d.location}</span>
                 <span className="mono">
-                  0{i + 1} / {duration}
+                  <time /> PKT
                 </span>
-                <h3>{name}</h3>
-                <p>{result}</p>
-                <small>{process}</small>
-                <a href="#contact" data-service={name}>
-                  Discuss project <Out />
-                </a>
-              </article>
+              </figcaption>
+            </figure>
+            <div>
+              {story.map(([title, body], i) => (
+                <article key={title}>
+                  <div className="rule mono">{num(i)} / 04</div>
+                  {i === 0 ? (
+                    <h2>
+                      {title}
+                      <em>.</em>
+                    </h2>
+                  ) : (
+                    <h3>{title}</h3>
+                  )}
+                  <p>{body}</p>
+                  {i === 0 ? (
+                    <CV />
+                  ) : i === 3 ? (
+                    <a href="#open-source">
+                      Explore contributions <ArrowUp />
+                    </a>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+          </div>
+          <Education />
+        </div>
+      </section>
+      <section className="chapter wrap" id="skills">
+        <Marker n="04" label="Skills" />
+        <div className="chapterBody">
+          <div className="rule mono">Technical skills</div>
+          <h2>
+            Capability matrix<em>.</em>
+          </h2>
+          <div className="matrix">
+            {skills.map(([name, tools], i) => (
+              <a
+                href={path(projects[evidence[i][0]])}
+                className="ability"
+                key={name}
+              >
+                <strong>{name}</strong>
+                <div>
+                  <span>{tools}</span>
+                  <div className="evidence">
+                    <p>{evidence[i][1]}</p>
+                  </div>
+                </div>
+                <ArrowRight />
+              </a>
             ))}
           </div>
         </div>
       </section>
-      <section id="credentials" className="wrap block">
-        <Title label="06 / Certifications">Credentials</Title>
-        {credentials.map((c, i) => (
-          <div className="cert" key={c.title}>
-            <button data-index={i} aria-haspopup="dialog">
-              <span>{c.title}</span>
-              <small>{c.date}</small>
-              <Plus />
-            </button>
-            {c.link && (
-              <Link aria-label={"Verify " + c.title} href={c.link}>
-                <ExternalLink />
-              </Link>
-            )}
-            <dialog aria-label={c.title}>
-              <form method="dialog">
-                <button aria-label="Close certificate">
-                  <X />
-                </button>
-              </form>
-              <img data-src={c.image} alt={c.title + " — " + c.issuer} />
-              {c.link && (
-                <Link href={c.link}>
-                  Verify with {c.issuer} <Out />
-                </Link>
-              )}
-            </dialog>
+    </>
+  );
+}
+const offering = [
+  [
+    "Local businesses that need more direct inquiries.",
+    [
+      "Responsive service pages",
+      "Location and contact information",
+      "Mobile quote form",
+    ],
+  ],
+  [
+    "Teams turning a product idea into a working web app.",
+    ["React interface", "Express API", "MongoDB data model"],
+  ],
+  [
+    "Teams that need to compare and act on their data.",
+    ["Filterable tables", "Interactive charts", "Responsive reports"],
+  ],
+  [
+    "Product teams connecting different systems.",
+    ["Validated endpoints", "Integration tests", "Usage examples"],
+  ],
+  [
+    "Developers with a bug or a blocked release.",
+    ["Reproducible fix", "Regression checks", "Deployment handoff"],
+  ],
+];
+function Services() {
+  return (
+    <>
+      <section id="services" className="wash">
+        <div className="chapter wrap">
+          <Marker n="05" label="Services" />
+          <div className="chapterBody">
+            <div className="rule mono">Services</div>
+            <h2>
+              What I build<em>.</em>
+            </h2>
+            <p>Typical timelines depend on scope.</p>
+            <div className="offers">
+              {services.map(([name, duration], i) => (
+                <article key={name}>
+                  <div className="mono">
+                    {num(i)} / {duration}
+                  </div>
+                  <h3>{name}</h3>
+                  <p>{offering[i][0]}</p>
+                  <ul>
+                    {offering[i][1].map((text) => (
+                      <li key={text}>
+                        <Check />
+                        {text}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="steps">
+                    {["Discover", "Build", "Launch"].map((step, n) => (
+                      <span key={step}>
+                        <b>{num(n)}</b>
+                        {step}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    className="btn primary"
+                    href="#contact"
+                    data-service={name}
+                  >
+                    Discuss project <Out />
+                  </a>
+                </article>
+              ))}
+            </div>
           </div>
-        ))}
+        </div>
+      </section>
+      <section className="chapter wrap" id="credentials">
+        <Marker n="06" label="Study" />
+        <div className="chapterBody">
+          <div className="rule mono">Certifications / {credentials.length}</div>
+          <h2>
+            Credentials<em>.</em>
+          </h2>
+          <div className="registry">
+            {credentials.map((c, i) => (
+              <div className="cert" key={c.title}>
+                <button
+                  data-index={i}
+                  data-src={c.image}
+                  data-issuer={c.issuer}
+                  aria-haspopup="dialog"
+                >
+                  <span>{c.title}</span>
+                  <small>{c.date}</small>
+                  <Plus />
+                </button>
+                {c.link && (
+                  <Link aria-label={"Verify " + c.title} href={c.link}>
+                    <ExternalLink />
+                  </Link>
+                )}
+              </div>
+            ))}
+          </div>
+          <dialog id="certificate" aria-label="Credential preview">
+            <form method="dialog">
+              <button aria-label="Close certificate">
+                <X />
+              </button>
+            </form>
+            <img alt="" />
+            <Link href="#">
+              Verify with issuer <Out />
+            </Link>
+          </dialog>
+        </div>
       </section>
     </>
   );
 }
 function Contact() {
   return (
-    <section className="wash" id="contact">
-      <div className="wrap block">
-        <div className="rule mono">07 / Contact</div>
-        <h2>
-          Let’s build
-          <br />
-          <i>something extraordinary.</i>
-        </h2>
-        <div className="split">
-          <div>
-            <Email />
-            <Social />
-          </div>
-          <form id="inquiry" method="POST" action="/api/contact">
-            <fieldset>
-              <legend>What’s on your mind?</legend>
-              {["Freelance project", "Internship"].map((s, i) => (
-                <label key={s}>
+    <section id="contact">
+      <div className="wrap chapter">
+        <Marker n="07" label="Contact" />
+        <div className="chapterBody">
+          <div className="rule mono">Get in touch</div>
+          <div className="contactGrid">
+            <div className="invitation">
+              <h2>
+                Let’s build <i>something extraordinary.</i>
+              </h2>
+              <p>Available for remote internships and freelance projects</p>
+              <Email />
+              <Social />
+              <div className="mono">
+                {d.location} · <time /> PKT
+              </div>
+            </div>
+            <form id="inquiry" method="POST" action="/api/contact">
+              <fieldset>
+                <legend>What’s on your mind?</legend>
+                {["Freelance project", "Internship"].map((s, i) => (
+                  <label key={s}>
+                    <input
+                      type="radio"
+                      name="type"
+                      value={s}
+                      defaultChecked={!i}
+                    />
+                    {s}
+                  </label>
+                ))}
+              </fieldset>
+              <div className="fields">
+                <label>
+                  Your name
                   <input
-                    type="radio"
-                    name="type"
-                    value={s}
-                    defaultChecked={!i}
+                    name="name"
+                    autoComplete="name"
+                    minLength="2"
+                    maxLength="90"
+                    required
                   />
-                  {s}
                 </label>
-              ))}
-            </fieldset>
-            <div className="fields">
+                <label>
+                  Email address
+                  <input
+                    type="email"
+                    autoComplete="email"
+                    name="email"
+                    maxLength="254"
+                    required
+                  />
+                </label>
+              </div>
+              <div className="fields" id="freelance">
+                <label>
+                  Project type
+                  <select name="service">
+                    {["Other", ...services.map((s) => s[0])].map((x) => (
+                      <option key={x}>{x}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Budget (USD)
+                  <select name="budget">
+                    {[
+                      "To discuss",
+                      "Under $500",
+                      "$500 – $1,000",
+                      "$1,000 – $3,000",
+                      "$3,000+",
+                    ].map((x) => (
+                      <option key={x}>{x}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <label hidden>
+                Website
+                <input name="website" tabIndex="-1" autoComplete="off" />
+              </label>
               <label>
-                Your name
-                <input
-                  name="name"
-                  autoComplete="name"
-                  minLength="2"
-                  maxLength="90"
+                Message <small id="length">0 / 3000</small>
+                <textarea
+                  name="message"
+                  minLength="15"
+                  maxLength="3000"
                   required
+                  rows="5"
+                  aria-describedby="privacy"
                 />
               </label>
-              <label>
-                Email address
-                <input
-                  type="email"
-                  autoComplete="email"
-                  name="email"
-                  maxLength="254"
-                  required
-                />
-              </label>
-            </div>
-            <div className="fields" id="freelance">
-              <label>
-                Project type
-                <select name="service">
-                  {["Other", ...services.map((s) => s[0])].map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Budget (USD)
-                <select name="budget">
-                  {[
-                    "To discuss",
-                    "Under $500",
-                    "$500 – $1,000",
-                    "$1,000 – $3,000",
-                    "$3,000+",
-                  ].map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                </select>
-              </label>
-            </div>
-            <label hidden>
-              Website
-              <input name="website" tabIndex="-1" autoComplete="off" />
-            </label>
-            <label>
-              Message <small id="length">0 / 3000</small>
-              <textarea
-                name="message"
-                minLength="15"
-                maxLength="3000"
-                required
-                rows="5"
-                aria-describedby="privacy"
-              />
-            </label>
-            <small id="privacy">
-              At least 15 characters. I store your details privately to reply to
-              this inquiry.
-            </small>
-            <button className="btn primary">
-              Send message <ArrowRight />
-            </button>
-            <p role="status" />
-          </form>
+              <small id="privacy">
+                At least 15 characters. I store your details privately to reply
+                to this inquiry.
+              </small>
+              <button className="btn primary">
+                Send message <ArrowRight />
+              </button>
+              <p role="status" />
+            </form>
+          </div>
         </div>
       </div>
     </section>

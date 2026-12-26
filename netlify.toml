@@ -1,5 +1,5 @@
 [build]
-  command = "npm --prefix frontend ci && npm --prefix frontend run build"
+  command = "npm --prefix frontend ci && npm --prefix frontend run build && bash scripts/guest.sh"
   publish = "frontend/dist"
 
 [build.environment]
@@ -26,3 +26,13 @@
   for = "/workshots/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+[[redirects]]
+  from = "/demo/codeverse/*"
+  to = "/demo/codeverse/index.html"
+  status = 200
+
+[[headers]]
+  for = "/demo/codeverse/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

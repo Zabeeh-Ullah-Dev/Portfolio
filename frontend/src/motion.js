@@ -18,7 +18,9 @@ function motion(paused) {
     : "Pause motion";
   if (still()) {
     all(".wait").forEach((el) => el.classList.remove("wait"));
-    $(".magnet")?.style.removeProperty("transform");
+    all(".magnet,.offers .btn").forEach((el) =>
+      el.style.removeProperty("transform"),
+    );
   }
 }
 try {
@@ -70,14 +72,14 @@ for (const btn of all("[data-copy]"))
   };
 if (!still() && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver((entries) => {
-    for (const { target: el, isIntersecting } of entries) {
+    for (const { target: el, isIntersecting, boundingClientRect } of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(el);
       el.classList.remove("wait");
       if (el.hasAttribute("data-count") && !still()) {
         const value = el.textContent,
           start = performance.now();
-        el.style.minWidth = el.offsetWidth + "px";
+        el.style.minWidth = boundingClientRect.width + "px";
         function count(t) {
           const n = Math.max(0, Math.min(1, (t - start) / 880));
           if (n >= 1 || still()) {
@@ -95,14 +97,13 @@ if (!still() && "IntersectionObserver" in window) {
       }
     }
   });
-  all(".rule,.chart,.shot,[data-count]").forEach((el) => {
+  all(".rule,.gradesPlot,.shot,.mask,.ability,[data-count]").forEach((el) => {
     el.classList.add("wait");
     observer.observe(el);
   });
 }
 if (fine.matches) {
-  const cursor = $(".pointer"),
-    magnet = $(".magnet");
+  const cursor = $(".pointer");
   document.addEventListener("pointermove", (e) => {
     if (
       still() ||
@@ -119,7 +120,7 @@ if (fine.matches) {
   document.addEventListener("pointerleave", () =>
     cursor.classList.remove("active"),
   );
-  if (magnet) {
+  for (const magnet of all(".magnet,.offers .btn")) {
     magnet.onpointermove = (e) => {
       if (!still()) {
         const b = magnet.getBoundingClientRect();
@@ -151,91 +152,75 @@ if (ticker) {
     items[current].hidden = false;
   }, 4500);
   const clock = () => {
-    $("time").textContent = new Date().toLocaleTimeString("en-US", {
+    const formatted = new Date().toLocaleTimeString("en-US", {
       timeZone: "Asia/Karachi",
       hour: "2-digit",
       minute: "2-digit",
     });
+    all("time").forEach((t) => (t.textContent = formatted));
   };
-  clock();
-  setInterval(clock, 15000);
+  const clocks = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        clock();
+        setInterval(clock, 15000);
+        clocks.disconnect();
+      }
+    },
+    { rootMargin: "400px" },
+  );
+  all("time").forEach((t) => clocks.observe(t.parentElement));
 }
-const rail = $(".rail");
-if (rail) {
-  const cards = all(".project"),
-    prev = $("#prev"),
-    next = $("#next");
-  let stops = [],
-    active = 0;
+const gallery = $(".showcase");
+if (gallery) {
+  const ruler = $(".ruler span"),
+    shots = all(".shot");
+  let pending = false;
   function update() {
-    const max = rail.scrollWidth - rail.clientWidth;
-    const x = Math.min(Math.max(0, rail.scrollLeft), max);
-    active = stops.reduce(
-      (best, v, i) => (Math.abs(v - x) < Math.abs(stops[best] - x) ? i : best),
-      0,
+    pending = false;
+    const rect = gallery.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > innerHeight) return;
+    const y = Math.min(
+      1,
+      Math.max(0, (innerHeight * 0.6 - rect.top) / rect.height),
     );
-    const visible = cards.flatMap((card, i) => {
-      const offset = card.offsetLeft - cards[0].offsetLeft - x;
-      return offset + card.offsetWidth > card.offsetWidth * 0.51 &&
-        offset < rail.clientWidth - card.offsetWidth * 0.51
-        ? [String(i + 1).padStart(2, "0")]
-        : [];
-    });
-    const pos =
-      (visible.length > 1
-        ? visible[0] + "–" + visible.at(-1)
-        : visible[0] || String(active + 1).padStart(2, "0")) +
-      " / " +
-      String(cards.length).padStart(2, "0");
-    if ($("#position").textContent !== pos) $("#position").textContent = pos;
-    $(".track div").style.width =
-      (100 * (x + rail.clientWidth)) / rail.scrollWidth + "%";
-    prev.disabled = x < 2;
-    next.disabled = x >= max - 2;
+    ruler.style.transform = "scaleY(" + y + ")";
+    if (!still())
+      for (const shot of shots) {
+        const box = shot.getBoundingClientRect();
+        if (box.bottom >= 0 && box.top <= innerHeight) {
+          shot.style.setProperty(
+            "--shift",
+            ((box.top + box.height / 2 - innerHeight / 2) /
+              (innerHeight + box.height)) *
+              -10 +
+              "%",
+          );
+        }
+      }
   }
-  function resize() {
-    stops = [
-      ...new Set(
-        cards.map((el) =>
-          Math.min(
-            el.offsetLeft - cards[0].offsetLeft,
-            rail.scrollWidth - rail.clientWidth,
-          ),
-        ),
-      ),
-    ];
-    update();
-  }
-  new ResizeObserver(resize).observe(rail);
-  resize();
-  rail.onscroll = update;
-  function go(index) {
-    rail.scrollTo({
-      left: stops[Math.max(0, Math.min(index, stops.length - 1))],
-      behavior: still() ? "instant" : "smooth",
-    });
-  }
-  prev.onclick = () => go(active - 1);
-  next.onclick = () => go(active + 1);
-  rail.onkeydown = (e) => {
-    const index = {
-      ArrowLeft: active - 1,
-      ArrowRight: active + 1,
-      Home: 0,
-      End: stops.length - 1,
-    }[e.key];
-    if (typeof index === "number") {
-      e.preventDefault();
-      rail.focus({ preventScroll: true });
-      go(index);
+  function queue() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(update);
     }
-  };
+  }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  if (location.hash) queue();
 }
 for (const button of all("[data-index]"))
   button.onclick = () => {
-    const dialog = button.parentElement.querySelector("dialog"),
-      img = dialog.querySelector("img");
-    img.src = img.dataset.src;
+    const dialog = $("#certificate"),
+      image = dialog.querySelector("img"),
+      verify = dialog.querySelector("a"),
+      link = button.parentElement.querySelector("a");
+    image.src = button.dataset.src;
+    image.alt =
+      button.querySelector("span").textContent + " — " + button.dataset.issuer;
+    dialog.setAttribute("aria-label", image.alt);
+    verify.hidden = !link;
+    if (link) verify.href = link.href;
     dialog.showModal();
   };
 const form = $("#inquiry");
