@@ -14,7 +14,7 @@ import {
   Play,
   Copy,
   GitMerge,
-  GraduationCap,
+  MapPin,
   ExternalLink,
   Plus,
   X,
@@ -183,56 +183,61 @@ function Hero() {
           <Social mini />
         </div>
       </div>
-      <div className="visual">
-        <div className="arch">
-          <img
-            fetchPriority="high"
-            src="/photo.jpg"
-            alt="Zabeeh Ullah"
-            width="300"
-            height="400"
-          />
-        </div>
-        <div className="seal" aria-hidden="true">
-          <svg viewBox="0 0 120 120">
+      <figure className="print">
+        <div className="printArt">
+          <svg
+            viewBox="0 0 500 480"
+            className="land"
+            aria-hidden="true"
+            preserveAspectRatio="xMidYMax slice"
+          >
             <defs>
               <path
-                id="circle"
-                d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"
+                id="isoline"
+                d="M-60 352C-17 185 16 100 123 109S290 223 393 107S460 -3 578 -10"
               />
             </defs>
-            <text>
-              <textPath href="#circle" textLength="287">
-                PESHAWAR • MERN • OPEN SOURCE •{" "}
-              </textPath>
-            </text>
+            <g fill="none" stroke="currentColor" strokeWidth="1">
+              {Array.from({ length: 27 }, (_, i) => (
+                <use
+                  href="#isoline"
+                  key={i}
+                  transform={`translate(0 ${i * 12 - 78})`}
+                />
+              ))}
+            </g>
           </svg>
-          <Out />
-        </div>
-        <Link className="instrument merges" href={d.search}>
-          <GitMerge />
-          <strong data-count="">{merged}</strong>
-          <span>Merged PRs</span>
-        </Link>
-        <a className="instrument grades" href="#education">
-          <GraduationCap />
-          <strong>
-            {cgpa} <small>CGPA</small>
-          </strong>
-          <span>{semester} semester</span>
-        </a>
-        <div className="instrument ticker">
-          <span className="mono">
-            <i />
-            Latest merged PRs
+          <div className="disc" />
+          <svg
+            viewBox="0 0 300 340"
+            role="img"
+            aria-label={d.name}
+            className="headshot"
+          >
+            <clipPath id="profile">
+              <path d="M0 343Q0 301 17 282L58 265Q70 262 77 251L92 235L94 220Q82 199 81 181Q70 179 68 160Q59 122 75 134L69 100Q65 66 94 43Q151 -9 209 48Q241 75 232 104L226 130Q236 119 234 144Q232 173 218 176Q216 204 206 219L206 239Q211 255 237 260L282 279Q300 285 300 343V350H0Z" />
+            </clipPath>
+            <image
+              href="/photo.jpg"
+              width="300"
+              height="400"
+              clipPath="url(#profile)"
+            />
+          </svg>
+          <span className="corner" aria-hidden="true">
+            &lt;/&gt;
           </span>
-          {featured.map((r, i) => (
-            <Link key={r.link} hidden={i !== 0} href={r.link}>
-              {repo(r)} #{prNum(r)} <Out />
-            </Link>
-          ))}
         </div>
-      </div>
+        <figcaption className="mono">
+          <span>
+            <MapPin />
+            {d.location}
+          </span>
+          <a href="#open-source">
+            <GitMerge /> {merged} merged PRs <ArrowRight />
+          </a>
+        </figcaption>
+      </figure>
     </section>
   );
 }
@@ -1031,6 +1036,32 @@ const person = {
   image: d.domain + "/photo.jpg",
   sameAs: Object.values(social).slice(0, 4),
 };
+// Store each repeating icon geometry once per static page.
+function reuseIcons(html) {
+  const icons = new Map();
+  const result = html.replace(
+    /<svg ([^>]+class="lucide lucide-([a-z0-9-]+)"[^>]*)>(.*?)<\/svg>/g,
+    (_, attributes, name, paths) => {
+      icons.set(name, paths);
+      return (
+        '<svg class="lucide lucide-' +
+        name +
+        '" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-' +
+        name +
+        '"/></svg>'
+      );
+    },
+  );
+  const defs = [...icons]
+    .map(([name, paths]) => '<g id="icon-' + name + '">' + paths + "</g>")
+    .join("");
+  return result.replace(
+    '<body id="home">',
+    '<body id="home"><svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>' +
+      defs +
+      "</defs></svg>",
+  );
+}
 const urls = [];
 for (const p of [null, ...projects]) {
   const route = p ? path(p) : "/",
@@ -1066,6 +1097,21 @@ for (const p of [null, ...projects]) {
           crossOrigin="anonymous"
           href="/space-grotesk.woff2"
         />
+        <link
+          rel="preload"
+          href="/inter.woff2"
+          as="font"
+          crossOrigin="anonymous"
+          type="font/woff2"
+        />
+        {!p && (
+          <link
+            rel="preload"
+            href="/photo.jpg"
+            as="image"
+            fetchPriority="high"
+          />
+        )}
         <link rel="stylesheet" href={css} />
         <script
           type="application/ld+json"
@@ -1096,7 +1142,10 @@ for (const p of [null, ...projects]) {
     </html>,
   );
   fs.mkdirSync(dist + route, { recursive: true });
-  fs.writeFileSync(dist + route + "index.html", "<!doctype html>" + markup);
+  fs.writeFileSync(
+    dist + route + "index.html",
+    "<!doctype html>" + reuseIcons(markup),
+  );
 }
 fs.writeFileSync(
   dist + "sitemap.xml",
