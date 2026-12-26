@@ -83,7 +83,7 @@ function Badges({ project }) {
     </ul>
   );
 }
-function Study({ project, detail, index, close }) {
+function Study({ project, detail, index, close, next }) {
   const [tab, set] = useState(
     index < 2 ? Object.keys(detail.extras)[0] : "Desktop",
   );
@@ -163,17 +163,28 @@ function Study({ project, detail, index, close }) {
             <p>{body}</p>
           </div>
         ))}
+        <button className="control" onClick={next}>
+          Next project <ArrowRight />
+        </button>
       </div>
     </dialog>
   );
 }
-function ProjectRow({ index, project }) {
+function ProjectRow({ index, project, show }) {
   const detail = details[index];
-  const [show, setShow] = useState(false);
+
   function follow(event) {
     if (event.pointerType !== "mouse") return;
     const el = event.currentTarget,
       box = el.getBoundingClientRect();
+    el.style.setProperty(
+      "--rx",
+      (0.5 - (event.clientY - box.top) / box.height) * 7 + "deg",
+    );
+    el.style.setProperty(
+      "--ry",
+      ((event.clientX - box.left) / box.width - 0.5) * 7 + "deg",
+    );
     el.style.setProperty("--x", event.clientX - box.left + "px");
     el.style.setProperty("--y", event.clientY - box.top + "px");
   }
@@ -184,7 +195,7 @@ function ProjectRow({ index, project }) {
         onPointerMove={follow}
         aria-label={"Open " + project.title + " case study"}
         aria-haspopup="dialog"
-        onClick={() => setShow(true)}
+        onClick={() => show(index)}
       >
         <img
           loading="lazy"
@@ -215,25 +226,17 @@ function ProjectRow({ index, project }) {
         <Destinations project={project} />
         <button
           className="underline"
-          onClick={() => setShow(true)}
+          onClick={() => show(index)}
           aria-haspopup="dialog"
         >
           View case study <ArrowRight />
         </button>
       </div>
-
-      {show && (
-        <Study
-          project={project}
-          index={index}
-          detail={detail}
-          close={() => setShow(false)}
-        />
-      )}
     </article>
   );
 }
 export default function Work({ projects }) {
+  const [index, show] = useState(null);
   return (
     <section id="projects" className="slab">
       <div className="bound">
@@ -241,9 +244,24 @@ export default function Work({ projects }) {
           Selected <em>work.</em>
         </h2>
         {projects.map((project, index) => (
-          <ProjectRow key={project.repo} index={index} project={project} />
+          <ProjectRow
+            show={show}
+            key={project.repo}
+            index={index}
+            project={project}
+          />
         ))}
       </div>
+      {index !== null && (
+        <Study
+          key={index}
+          project={projects[index]}
+          index={index}
+          detail={details[index]}
+          close={() => show(null)}
+          next={() => show((index + 1) % projects.length)}
+        />
+      )}
     </section>
   );
 }

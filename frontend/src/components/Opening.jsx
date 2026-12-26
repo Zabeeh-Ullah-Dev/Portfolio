@@ -1,3 +1,4 @@
+import { Orbit } from "./Orbit";
 import { Identity } from "./Console";
 import { useEffect, useRef, useState } from "react";
 
@@ -124,6 +125,9 @@ export function Navigation({ content }) {
   const toggle = useRef(null);
   useEffect(() => {
     const refresh = () => {
+      toggle.current
+        .closest("header")
+        .classList.toggle("compact", scrollY > 60);
       select(
         items
           .filter(
@@ -135,24 +139,50 @@ export function Navigation({ content }) {
           .pop() || "Home",
       );
     };
+    const wide = matchMedia("(min-width:1110px)");
+    const closeMenu = () => setOpen(false);
+    wide.addEventListener("change", closeMenu);
     refresh();
     window.addEventListener("scroll", refresh, { passive: true });
-    return () => window.removeEventListener("scroll", refresh);
+    return () => {
+      window.removeEventListener("scroll", refresh);
+      wide.removeEventListener("change", closeMenu);
+    };
   }, []);
+  const more = ["Education", "Open Source", "Certifications"];
+  function link(x) {
+    return (
+      <a
+        key={x}
+        aria-current={x === current ? "location" : undefined}
+        href={"#" + sectionId(x)}
+      >
+        {x}
+      </a>
+    );
+  }
+  const dropdown = useRef();
+  function collapse() {
+    setOpen(false);
+    dropdown.current.open = false;
+  }
   return (
     <header
       className={open ? "expanded" : ""}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
-          setOpen(false);
-          toggle.current.focus();
+          (open
+            ? toggle.current
+            : dropdown.current.querySelector("summary")
+          ).focus();
+          collapse();
         }
       }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+        if (!e.currentTarget.contains(e.relatedTarget)) collapse();
       }}
       onClick={(e) => {
-        if (e.target.closest("a")) setOpen(false);
+        if (e.target.closest("a")) collapse();
       }}
     >
       <div className="bound mast">
@@ -167,15 +197,18 @@ export function Navigation({ content }) {
           {open ? <X /> : <Menu />}
         </button>
         <nav aria-label="Main">
-          {items.map((x) => (
-            <a
-              key={x}
-              aria-current={x === current ? "location" : undefined}
-              href={"#" + sectionId(x)}
-            >
-              {x}
-            </a>
-          ))}
+          {items.filter((x) => open || !more.includes(x)).map(link)}
+          <details
+            hidden={open}
+            ref={dropdown}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget))
+                e.currentTarget.open = false;
+            }}
+          >
+            <summary>More ⌄</summary>
+            <div>{!open && more.map(link)}</div>
+          </details>
         </nav>
         <div className="mastActions">
           <Identity content={content} />
@@ -188,69 +221,60 @@ export function Navigation({ content }) {
     </header>
   );
 }
-function Seal() {
-  return (
-    <svg className="seal" viewBox="0 0 120 120" aria-hidden="true">
-      <defs>
-        <path
-          id="sealPath"
-          d="M60 60m-43,0a43,43 0 1,1 86,0a43,43 0 1,1 -86,0"
+function Welcome() {
+  const [visible, show] = useState(() => {
+    try {
+      return (
+        !location.hash &&
+        !sessionStorage.getItem("introduced") &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      );
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    if (!visible) return;
+    try {
+      sessionStorage.setItem("introduced", "1");
+    } catch {}
+    const dismiss = () => show(false);
+    const timer = setTimeout(dismiss, 1050);
+    window.addEventListener("keydown", dismiss);
+    window.addEventListener("scroll", dismiss);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", dismiss);
+      window.removeEventListener("scroll", dismiss);
+    };
+  }, [visible]);
+  return visible ? (
+    <button
+      type="button"
+      className="welcome"
+      aria-label="Skip introduction"
+      onClick={() => show(false)}
+    >
+      <span className="shellLogo" />
+      <svg viewBox="0 0 200 130" aria-hidden="true">
+        <ellipse
+          cx="100"
+          cy="65"
+          rx="96"
+          ry="37"
+          transform="rotate(-18 100 65)"
+          pathLength="1"
         />
-      </defs>
-      <circle cx="60" cy="60" r="58" fill="var(--page)" stroke="currentColor" />
-      <circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" />
-      <text fill="currentColor">
-        <textPath href="#sealPath" textLength="269" lengthAdjust="spacing">
-          SOFTWARE ENGINEER • MERN DEVELOPER •{" "}
-        </textPath>
-      </text>
-      <g fill="currentColor">
-        {Array.from({ length: 12 }, (_, i) => (
-          <path
-            key={i}
-            d="M58 60L56 32H64L62 60Z"
-            transform={"rotate(" + i * 30 + " 60 60)"}
-          />
-        ))}
-      </g>
-    </svg>
-  );
+      </svg>
+    </button>
+  ) : null;
 }
 export function Opening() {
   return (
     <section id="home">
+      <Welcome />
       <svg aria-hidden="true" className="mask">
         <defs>
-          {[
-            ["etch-rust", [0.659, 0.263, 0.102]],
-            ["etch-green", [0.184, 0.29, 0.227]],
-          ].map(([id, mid]) => (
-            <filter key={id} id={id} colorInterpolationFilters="sRGB">
-              <feColorMatrix type="saturate" values="0" />
-              <feComponentTransfer>
-                <feFuncR
-                  type="table"
-                  tableValues={".102 " + mid[0] + " .85 .957"}
-                />
-                <feFuncG
-                  type="table"
-                  tableValues={".102 " + mid[1] + " .812 .941"}
-                />
-                <feFuncB
-                  type="table"
-                  tableValues={".09 " + mid[2] + " .741 .91"}
-                />
-              </feComponentTransfer>
-            </filter>
-          ))}
-          <filter id="print" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="saturate" values="0" />
-            <feComponentTransfer>
-              <feFuncR type="linear" slope=".855" intercept=".102" />
-              <feFuncG type="linear" slope=".84" intercept=".102" />
-              <feFuncB type="linear" slope=".82" intercept=".09" />
-            </feComponentTransfer>
-          </filter>
           <clipPath id="outline" clipPathUnits="objectBoundingBox">
             <path
               transform="scale(.003333333 .0025)"
@@ -266,6 +290,7 @@ export function Opening() {
             <i />
             Available for work
           </div>
+          <div className="hello">Hi, I’m</div>
           <h1 aria-label="Zabeeh Ullah">
             <span>
               <b>Zabeeh</b>
@@ -281,16 +306,35 @@ export function Opening() {
             <br />
             Full-Stack MERN Developer
           </p>
-          <div className="actionLine">
+          <p className="mission">
+            I build responsive web apps, intuitive interfaces and reliable
+            backends that turn complex ideas into useful products.
+          </p>
+          <div
+            className="actionLine"
+            onPointerMove={(e) => {
+              const a = e.target.closest("a");
+              if (!a) return;
+              const r = a.getBoundingClientRect();
+              a.style.setProperty(
+                "--mx",
+                (e.clientX - r.left - r.width / 2) * 0.06 + "px",
+              );
+              a.style.setProperty(
+                "--my",
+                (e.clientY - r.top - r.height / 2) * 0.15 + "px",
+              );
+            }}
+          >
             <a className="hot" href="#projects">
-              Explore projects <ArrowUpRight />
+              Explore my work <ArrowUpRight />
             </a>
             <a
               className="cv"
               href={resume + "assets/Zabeeh-Ullah-ATS-Resume.pdf"}
             >
               <FileDown />
-              Résumé
+              Download résumé
             </a>
           </div>
         </div>
@@ -306,7 +350,7 @@ export function Opening() {
               />
             </div>
           </div>
-          <Seal />
+          <Orbit />
         </figure>
       </div>
       <div className="bound flightDeck">

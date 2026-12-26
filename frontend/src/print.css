@@ -1,11 +1,11 @@
 :root {
-  --page: #f4f0e8;
-  --ink: #1a1a17;
-  --rust: #a8431a;
-  --forest: #2f4a3a;
-  --sand: #d9cfbd;
-  --serif: "Fraunces Variable", Georgia, serif;
-  --sans: "Instrument Sans Variable", sans-serif;
+  --page: #05060d;
+  --ink: #f8faff;
+  --rust: #b59aff;
+  --forest: #68dcff;
+  --sand: #25293e;
+  --serif: "Space Grotesk Variable", sans-serif;
+  --sans: "Inter Variable", sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --top: 68px;
   background: var(--page);
@@ -363,11 +363,6 @@ footer a:hover {
   border-radius: 50%;
   background: currentColor;
 }
-.intro h1 {
-  font: 490 clamp(72px, 23vw, 136px)/0.91 var(--serif);
-  letter-spacing: -0.011em;
-  margin: 24px 0 22px -0.048em;
-}
 .intro h1 > span {
   display: block;
   overflow: hidden;
@@ -377,12 +372,6 @@ footer a:hover {
 .intro h1 b {
   display: block;
   font-weight: inherit;
-}
-.intro h1 > span:last-child {
-  font-style: italic;
-  color: var(--rust);
-  font-weight: 440;
-  letter-spacing: -0.025em;
 }
 .role {
   font-size: clamp(19px, 1.9vw, 32px);
@@ -409,56 +398,6 @@ footer a:hover {
   width: 91%;
   margin-inline: auto;
   max-width: 410px;
-}
-.paperPrint {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 0.87;
-  isolation: isolate;
-  background: var(--sand);
-}
-.paperPrint:before {
-  content: "";
-  position: absolute;
-  width: 87%;
-  aspect-ratio: 1;
-  left: 6.5%;
-  top: 9%;
-  background: var(--rust);
-  border-radius: 50%;
-}
-.silhouette {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  aspect-ratio: 3/4;
-  clip-path: url(#outline);
-  transform: translateY(16%);
-}
-.silhouette img {
-  width: 100%;
-  filter: contrast(1.15) url(#print);
-}
-.paperPrint:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("/paper.svg");
-  opacity: 0.23;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-.seal {
-  position: absolute;
-  width: 27%;
-  height: auto;
-  right: -8%;
-  top: -7%;
-  color: var(--forest);
-  font: 600 10px var(--sans);
-  letter-spacing: 1px;
-  rotate: 16deg;
 }
 .flightDeck {
   position: relative;
@@ -560,15 +499,6 @@ body:has(form:focus-within) .chat {
     gap: 0;
     padding: clamp(54px, 5.4vw, 90px) 0;
     min-height: calc(100svh - var(--top) - 96px);
-  }
-  .intro h1 {
-    font-size: min(13vw, 19svh, 222px);
-    margin: 30px 0 32px -0.05em;
-  }
-  .portrait {
-    width: 94%;
-    max-width: min(560px, 56svh);
-    margin: 0 5% 0 auto;
   }
   .actionLine {
     gap: 14px;
@@ -688,12 +618,10 @@ body:has(form:focus-within) .chat {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: url(#etch-rust);
+
   transition: transform 0.85s var(--ease);
 }
-.projectRow:nth-of-type(even) .projectScene img {
-  filter: url(#etch-green);
-}
+
 .projectScene span {
   display: none;
 }
@@ -1118,7 +1046,7 @@ p.condition {
   width: 84%;
   height: 84%;
   object-fit: contain;
-  filter: url(#print);
+
   transition: transform 0.7s var(--ease);
 }
 .proofButton:hover img {
@@ -1167,7 +1095,6 @@ p.condition {
   width: 100%;
   max-height: 46vh;
   object-fit: contain;
-  filter: url(#etch-green);
 }
 .serviceRow h3 button {
   width: 100%;
@@ -1204,18 +1131,18 @@ p.condition {
   }
 }
 #contact {
-  background: var(--forest);
-  color: var(--page);
+  position: relative;
+  overflow: clip;
 }
 #contact :focus-visible {
-  outline-color: var(--page);
+  outline-color: var(--forest);
 }
 #contact h2 {
   font-size: clamp(46px, 8.5vw, 145px);
 }
 #contact h2 span,
 #contact .kicker {
-  color: var(--sand);
+  color: #abb1c8;
   font-style: italic;
 }
 #hire h3 {
@@ -1225,7 +1152,7 @@ p.condition {
   margin: 24px 0;
 }
 .hire .brand {
-  border-color: var(--sand);
+  border-color: #abb1c8;
   padding: 0 14px;
 }
 .hire .Fiverr span {
@@ -1252,14 +1179,14 @@ p.condition {
   font-size: 16px;
 }
 #contact option {
-  background: var(--forest);
+  background: var(--page);
 }
 #contact textarea {
   resize: vertical;
   min-height: 106px;
 }
 #contact textarea::placeholder {
-  color: var(--sand);
+  color: #abb1c8;
 }
 #contact label:last-of-type,
 #contact [role="status"],

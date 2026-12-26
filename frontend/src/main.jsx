@@ -3,11 +3,11 @@ import { Profile, Archive, Business, End } from "./components/Inside";
 import { createRoot } from "react-dom/client";
 import { lazy, Suspense, useState, useEffect } from "react";
 
-import "@fontsource-variable/fraunces/standard.css";
-import "@fontsource-variable/fraunces/standard-italic.css";
-import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/inter";
 import "./print.css";
 import "./terminal.css";
+import "./aurora.css";
 import { Opening, Navigation, Channel } from "./components/Opening";
 import Work from "./components/Work";
 const Feedback = lazy(() => import("./components/Feedback"));

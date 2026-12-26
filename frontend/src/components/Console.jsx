@@ -27,6 +27,12 @@ const aliases = {
 };
 const shortcuts = [
   "whoami",
+  "about",
+  "github",
+  "resume",
+  "socials",
+  "theme",
+  ...folders,
   ...folders.map((dir) => "cd " + dir),
   "help",
   "clear",
@@ -55,8 +61,8 @@ function Result({ entry, content, exit }) {
             also contribute fixes to open-source developer tools.
           </p>
           <div className="shellLinks">
-            <a href={channels.GitHub}>GitHub ↗</a>
-            <a href={channels.LinkedIn}>LinkedIn ↗</a>
+            <a href={channels.GitHub[1]}>GitHub ↗</a>
+            <a href={channels.LinkedIn[1]}>LinkedIn ↗</a>
             <a href={resume}>Résumé ↗</a>
           </div>
         </>
@@ -141,12 +147,19 @@ function Result({ entry, content, exit }) {
           <p>{detail}</p>
         </article>
       ));
+    case "github":
+      return <a href={channels.GitHub[1]}>GitHub ↗</a>;
+    case "resume":
+      return <a href={resume}>Résumé ↗</a>;
+    case "theme":
+      return <p>Accent palette switched.</p>;
+    case "socials":
     case "contact":
       return (
         <>
           <p>Let’s talk about a web project or internship.</p>
           <div className="shellLinks">
-            {Object.entries(channels).map(([name, url]) => (
+            {Object.entries(channels).map(([name, [, url]]) => (
               <a target="_blank" rel="noreferrer" key={name} href={url}>
                 {name} ↗
               </a>
@@ -171,7 +184,7 @@ function Result({ entry, content, exit }) {
           </p>
           <p>
             ↑ / ↓ history · Tab autocomplete · pwd current path · clear screen ·
-            exit to portfolio
+            exit to portfolio · about · github · resume · socials · theme
           </p>
         </>
       );
@@ -215,6 +228,8 @@ function Shell({ content, close }) {
     input.current.value = "";
     if (matchMedia("(pointer:fine)").matches) input.current.focus();
     const normalized = cmd.toLowerCase().replace(/\s+/g, " ");
+    if (normalized === "theme")
+      document.documentElement.toggleAttribute("data-ice");
     if (normalized === "exit") return close();
     if (normalized === "clear") return update([]);
     const key =
@@ -333,6 +348,20 @@ function Shell({ content, close }) {
 }
 export function Identity({ content }) {
   const [open, set] = useState(false);
+  useLayoutEffect(() => {
+    function shortcut(e) {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.key.toLowerCase() === "k" &&
+        !document.querySelector("dialog[open]")
+      ) {
+        e.preventDefault();
+        set(true);
+      }
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
   return (
     <>
       <button className="who" aria-haspopup="dialog" onClick={() => set(true)}>

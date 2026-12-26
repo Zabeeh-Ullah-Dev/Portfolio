@@ -1,3 +1,5 @@
+import Activity from "./Activity";
+import { Orbit } from "./Orbit";
 import { education, results } from "../services/education";
 import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import {
@@ -75,6 +77,12 @@ function About() {
             <span>Drag to rotate</span>
             <Clock />
           </figcaption>
+          <pre className="snippet">{`const developer = {
+  name: "Zabeeh Ullah",
+  role: "Software Engineer",
+  stack: "MERN",
+  location: "Peshawar, Pakistan"
+}`}</pre>
         </figure>
         <div className="story">
           <div className="kicker">About me</div>
@@ -314,7 +322,7 @@ function Skills() {
       <div className="bound">
         <div className="kicker">Technical skills</div>
         <h2>
-          Inside the stack<span>.</span>
+          My tech universe<span>.</span>
         </h2>
         <Strip />
         <div className="flow grid items-center md:grid-cols-2">
@@ -426,56 +434,61 @@ function Experience({ prs }) {
             <SymbolMark icon={github} /> GitHub profile <ArrowUpRight />
           </a>
         </div>
-        <div className="commits">
-          {prs.map(({ title, link, date }) => {
-            const [org, repo, , number] = new URL(link).pathname
-              .slice(1)
-              .split("/");
-            const [headline, text, files, adds, removes] = contributions[
-              [org, repo, number].join("/")
-            ] || [title];
-            return (
-              <article className="ruled" key={link}>
-                <GitMerge />
-                <div className="spread micro flex-wrap">
-                  <span>
-                    {org}/{repo}
-                  </span>
-                  <time>
-                    {new Date(date).toLocaleDateString("en-GB", {
-                      timeZone: "UTC",
-                      day: "2-digit",
-                      month: "short",
-                      year: "numeric",
-                    })}
-                  </time>
-                </div>
-                <h3>{headline}</h3>
-                <p>{text}</p>
-                <div className="spread flex-wrap">
-                  <a
-                    className="underline"
-                    href={link}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Merged #{number} <ArrowUpRight />
-                  </a>
-                  {files && (
-                    <div className="diff">
-                      {files} files <b>+{adds}</b> <em>−{removes}</em>
-                      <i
-                        aria-hidden="true"
-                        style={{
-                          "--percent": (adds / (adds + removes)) * 100 + "%",
-                        }}
-                      />
-                    </div>
-                  )}
-                </div>
-              </article>
-            );
-          })}
+        <div>
+          {prs.some((p) => Number.isFinite(Date.parse(p.date))) && (
+            <Activity prs={prs} />
+          )}
+          <div className="commits">
+            {prs.map(({ title, link, date }) => {
+              const [org, repo, , number] = new URL(link).pathname
+                .slice(1)
+                .split("/");
+              const [headline, text, files, adds, removes] = contributions[
+                [org, repo, number].join("/")
+              ] || [title];
+              return (
+                <article className="ruled" key={link}>
+                  <GitMerge />
+                  <div className="spread micro flex-wrap">
+                    <span>
+                      {org}/{repo}
+                    </span>
+                    <time>
+                      {new Date(date).toLocaleDateString("en-GB", {
+                        timeZone: "UTC",
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </time>
+                  </div>
+                  <h3>{headline}</h3>
+                  <p>{text}</p>
+                  <div className="spread flex-wrap">
+                    <a
+                      className="underline"
+                      href={link}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Merged #{number} <ArrowUpRight />
+                    </a>
+                    {files && (
+                      <div className="diff">
+                        {files} files <b>+{adds}</b> <em>−{removes}</em>
+                        <i
+                          aria-hidden="true"
+                          style={{
+                            "--percent": (adds / (adds + removes)) * 100 + "%",
+                          }}
+                        />
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -756,6 +769,28 @@ export const offers = [
     "Track down a bug, reduce slow page loads or get a stalled release running on your hosting provider.",
   ],
 ];
+function Email() {
+  const address = import.meta.env.VITE_CONTACT_EMAIL;
+  const [feedback, setFeedback] = useState("");
+  if (!address) return null;
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(address);
+      setFeedback("Email copied");
+    } catch {
+      setFeedback("Select the address to copy it manually.");
+    }
+  }
+  return (
+    <div className="email">
+      <a href={"mailto:" + address}>{address}</a>
+      <button type="button" className="underline" onClick={copy}>
+        Copy email
+      </button>
+      <span role="status">{feedback}</span>
+    </div>
+  );
+}
 export function Business({ endpoint }) {
   const [feedback, setFeedback] = useState("");
   const [pending, setPending] = useState(false);
@@ -804,7 +839,7 @@ export function Business({ endpoint }) {
         <div className="bound">
           <div className="kicker">Services</div>
           <h2>
-            What I build<span>.</span>
+            What I can build for you<span>.</span>
           </h2>
           <div className="offerLayout">
             <div className="serviceVisual">
@@ -847,12 +882,15 @@ export function Business({ endpoint }) {
         </div>
       </section>
       <section className="slab" id="contact">
+        <div className="sculpture">
+          <Orbit knot />
+        </div>
         <div className="bound">
           <div className="kicker">Contact</div>
           <h2>
             Let’s build
             <br />
-            something <span>useful.</span>
+            something <span>extraordinary.</span>
           </h2>
           <div className="grid gap-14 lg:grid-cols-[38%_1fr] lg:gap-[8vw]">
             <div id="hire">
@@ -861,6 +899,7 @@ export function Business({ endpoint }) {
                 Have a project or an engineering internship in mind? Tell me
                 what you need, where you’re stuck and when you’d like to start.
               </p>
+              <Email />
               <div className="hire flex gap-3 flex-wrap">
                 {["Upwork", "Fiverr", "WhatsApp"].map((name) => (
                   <Channel key={name} name={name} label />
@@ -961,6 +1000,7 @@ export function End() {
           </a>
         </div>
         <div className="spread flex-wrap">
+          <Clock />
           <div className="micro">© {new Date().getFullYear()} Zabeeh Ullah</div>
           <Networks />
           <a href={resume}>

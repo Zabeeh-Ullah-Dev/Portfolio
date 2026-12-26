@@ -33,6 +33,16 @@ def check(browser, width, height):
         expect(locate(".output").last).to_contain_text(expected)
     page.keyboard.press("Escape")
     expect(locate(".who")).to_be_focused()
+    page.keyboard.press("Control+k")
+    locate("#shellInput").fill("github")
+    page.keyboard.press("Enter")
+    expect(locate(".output").last.locator("a")).to_have_attribute(
+        "href", "https://github.com/Zabeeh-Ullah-Dev"
+    )
+    page.keyboard.press("Escape")
+    locate(".toggle" if width < 1110 else "nav summary").click()
+    locate('nav a[href="#education"]').click()
+    expect(locate("#education")).to_be_in_viewport()
     locate(".actionLine .hot").click()
     data = json.loads(
         (Path(__file__).resolve().parents[1] / "backend/seed.json").read_text(
@@ -55,6 +65,10 @@ def check(browser, width, height):
                 "document.querySelector('.enlarged img')?.naturalWidth > 0"
             )
         page.keyboard.press("Escape")
+    locate(".projectScene").last.click()
+    page.get_by_text("Next project", exact=True).click()
+    expect(locate("#studyName")).to_have_text(data["projects"][0]["title"])
+    page.keyboard.press("Escape")
     for key in (".model button", ".graph button", ".categories button"):
         for button in locate(key).all():
             button.click()
