@@ -70,38 +70,6 @@ for (const btn of all("[data-copy]"))
     clearTimeout(notice);
     notice = setTimeout(() => ($("#notice").textContent = ""), 2400);
   };
-if (!still() && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const { target: el, isIntersecting, boundingClientRect } of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(el);
-      el.classList.remove("wait");
-      if (el.hasAttribute("data-count") && !still()) {
-        const value = el.textContent,
-          start = performance.now();
-        el.style.minWidth = boundingClientRect.width + "px";
-        function count(t) {
-          const n = Math.max(0, Math.min(1, (t - start) / 880));
-          if (n >= 1 || still()) {
-            el.textContent = value;
-            el.style.minWidth = "";
-            return;
-          }
-          const text = (+value * (1 - (1 - n) ** 3)).toFixed(
-            value.includes(".") ? 2 : 0,
-          );
-          if (text !== el.textContent) el.textContent = text;
-          setTimeout(() => requestAnimationFrame(count), 55);
-        }
-        requestAnimationFrame(count);
-      }
-    }
-  });
-  all(".rule,.gradesPlot,.shot,.mask,.ability,[data-count]").forEach((el) => {
-    el.classList.add("wait");
-    observer.observe(el);
-  });
-}
 if (fine.matches) {
   const cursor = $(".pointer");
   document.addEventListener("pointermove", (e) => {
@@ -135,41 +103,96 @@ if (fine.matches) {
     magnet.onpointerleave = () => (magnet.style.transform = "");
   }
 }
-const ticker = $(".ticker");
-if (ticker) {
-  const items = all(".ticker a");
-  let current = 0;
-  setInterval(() => {
-    if (
-      still() ||
-      document.hidden ||
-      ticker.matches(":hover,:focus-within") ||
-      ticker.getBoundingClientRect().bottom < 0
-    )
-      return;
-    items[current].hidden = true;
-    current = (current + 1) % items.length;
-    items[current].hidden = false;
-  }, 4500);
-  const clock = () => {
-    const formatted = new Date().toLocaleTimeString("en-US", {
-      timeZone: "Asia/Karachi",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    all("time").forEach((t) => (t.textContent = formatted));
-  };
-  const clocks = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        clock();
-        setInterval(clock, 15000);
-        clocks.disconnect();
+// Only allocate observers for the long-form sections as readers approach them.
+let started = false;
+function startChapters() {
+  if (started) return;
+  started = true;
+  if (!still() && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const {
+        target: el,
+        isIntersecting,
+        boundingClientRect,
+      } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(el);
+        el.classList.remove("wait");
+        if (el.hasAttribute("data-count") && !still()) {
+          const value = el.textContent,
+            start = performance.now();
+          el.style.minWidth = boundingClientRect.width + "px";
+          function count(t) {
+            const n = Math.max(0, Math.min(1, (t - start) / 880));
+            if (n >= 1 || still()) {
+              el.textContent = value;
+              el.style.minWidth = "";
+              return;
+            }
+            const text = (+value * (1 - (1 - n) ** 3)).toFixed(
+              value.includes(".") ? 2 : 0,
+            );
+            if (text !== el.textContent) el.textContent = text;
+            setTimeout(() => requestAnimationFrame(count), 55);
+          }
+          requestAnimationFrame(count);
+        }
       }
-    },
-    { rootMargin: "400px" },
-  );
-  all("time").forEach((t) => clocks.observe(t.parentElement));
+    });
+    all(".rule,.gradesPlot,.shot,.mask,.ability,[data-count]").forEach((el) => {
+      el.classList.add("wait");
+      observer.observe(el);
+    });
+  }
+  const marquee = $(".marquee");
+  if (marquee && "IntersectionObserver" in window)
+    new IntersectionObserver(([entry]) =>
+      marquee.classList.toggle("inView", entry.isIntersecting),
+    ).observe(marquee);
+  if ($("time")) {
+    const clock = () => {
+      const formatted = new Date().toLocaleTimeString("en-US", {
+        timeZone: "Asia/Karachi",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      all("time").forEach((t) => (t.textContent = formatted));
+    };
+    const clocks = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          clock();
+          setInterval(clock, 15000);
+          clocks.disconnect();
+        }
+      },
+      { rootMargin: "400px" },
+    );
+    all("time").forEach((t) => clocks.observe(t.parentElement));
+  }
+}
+const proof = $(".strip");
+if (proof) {
+  if ("IntersectionObserver" in window && !location.hash) {
+    const upcoming = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          upcoming.disconnect();
+          startChapters();
+        }
+      },
+      { rootMargin: "0px 0px 120px" },
+    );
+    upcoming.observe(proof);
+    window.addEventListener(
+      "scroll",
+      () => {
+        upcoming.disconnect();
+        startChapters();
+      },
+      { once: true, passive: true },
+    );
+  } else startChapters();
 }
 const gallery = $(".showcase");
 if (gallery) {
