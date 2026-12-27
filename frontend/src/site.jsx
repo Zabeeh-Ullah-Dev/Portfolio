@@ -1,4 +1,4 @@
-import { transformSync } from "esbuild";
+import { buildSync, transformSync } from "esbuild";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -124,11 +124,13 @@ function Header() {
             <img src="/zu.svg" width="62" height="38" alt="ZU" />
           </a>
           <nav id="nav">
-            {["Work", "Proof", "About", "Services", "Contact"].map((n) => (
-              <a key={n} href={"/#" + n.toLowerCase()}>
-                {n}
-              </a>
-            ))}
+            {["Work", "Open Source", "About", "Expertise", "Services"].map(
+              (n) => (
+                <a key={n} href={"/#" + n.toLowerCase().replace(" ", "-")}>
+                  {n}
+                </a>
+              ),
+            )}
             <CV />
           </nav>
           <a href="/#contact" className="btn primary">
@@ -149,96 +151,96 @@ function Header() {
   );
 }
 function Hero() {
+  const pins = [
+    ["Selected work", "work", 55, 29.4],
+    ["Open source", "open-source", 28, 43.7],
+    ["Code lab", "lab", 46, 63.8],
+    ["About me", "about", 74, 58.8],
+    ["Credentials", "credentials", 76, 73.7],
+    ["Contact", "contact", 23.3, 62.1],
+  ];
   return (
-    <section className="hero wrap">
-      <div className="lead">
-        <div className="available">
-          <i />
-          Available for remote internships and freelance projects
-        </div>
-        <h1 aria-label={d.name}>
-          {d.name.split(" ").map((n) => (
-            <span key={n}>
-              <b>{n}</b>
-            </span>
-          ))}
-          <svg className="mark" viewBox="0 0 340 28" aria-hidden="true">
-            <path d="M4 23 Q121 -3 334 8 Q208 10 155 25" pathLength="1" />
-          </svg>
-        </h1>
-        <h2>
-          {d.role.split("Full-Stack")[0]}
-          <span style={{ whiteSpace: "nowrap" }}>Full-Stack</span>
-          {d.role.split("Full-Stack")[1]}
-        </h2>
-        <p>{d.intro}</p>
-        <div className="actions">
-          <a className="btn primary magnet" href="#work">
-            View my work <ArrowDown />
-          </a>
-          <CV button />
-        </div>
-        <div className="reach">
-          <Email />
-          <Social mini />
-        </div>
-      </div>
-      <figure className="print">
-        <div className="printArt">
-          <svg
-            viewBox="0 0 500 480"
-            className="land"
-            aria-hidden="true"
-            preserveAspectRatio="xMidYMax slice"
-          >
-            <defs>
-              <path
-                id="isoline"
-                d="M-60 352C-17 185 16 100 123 109S290 223 393 107S460 -3 578 -10"
-              />
-            </defs>
-            <g fill="none" stroke="currentColor" strokeWidth="1">
-              {Array.from({ length: 27 }, (_, i) => (
-                <use
-                  href="#isoline"
-                  key={i}
-                  transform={`translate(0 ${i * 12 - 78})`}
-                />
-              ))}
-            </g>
-          </svg>
-          <div className="disc" />
-          <svg
-            viewBox="0 0 300 340"
-            role="img"
-            aria-label={d.name}
-            className="headshot"
-          >
-            <clipPath id="profile">
-              <path d="M0 343Q0 301 17 282L58 265Q70 262 77 251L92 235L94 220Q82 199 81 181Q70 179 68 160Q59 122 75 134L69 100Q65 66 94 43Q151 -9 209 48Q241 75 232 104L226 130Q236 119 234 144Q232 173 218 176Q216 204 206 219L206 239Q211 255 237 260L282 279Q300 285 300 343V350H0Z" />
-            </clipPath>
-            <image
-              href="/photo.jpg"
-              width="300"
-              height="400"
-              clipPath="url(#profile)"
+    <>
+      <section className="hero">
+        <div className="wrap stage">
+          <div className="lead">
+            <div className="mono intro">
+              <i /> Based in Pakistan · Working worldwide
+            </div>
+            <h1 aria-label={d.name}>
+              ZABEEH
+              <br />
+              ULLAH<em>.</em>
+            </h1>
+            <h2>
+              Software Engineer &amp;
+              <br />
+              Full-Stack MERN Developer
+            </h2>
+            <p>
+              I build digital products that solve real problems, from the first
+              interface to the final API.
+            </p>
+            <div className="actions">
+              <a className="btn primary magnet" href="#work">
+                Explore my work <ArrowDown />
+              </a>
+              <CV button />
+            </div>
+            <div className="reach">
+              <Social mini />
+              <Email />
+            </div>
+          </div>
+          <figure id="scene" aria-label="Interactive 3D studio">
+            <img
+              className="fallback"
+              src="/media/desk.webp"
+              alt="A developer desk with a ZU monitor, laptop, keyboard and desk lamp"
             />
-          </svg>
-          <span className="corner" aria-hidden="true">
-            &lt;/&gt;
-          </span>
+            {pins.map(([label, id, x, y]) => (
+              <a
+                className="pin"
+                key={id}
+                data-id={id}
+                href={"#" + id}
+                aria-label={label}
+                style={{ left: x + "%", top: y + "%" }}
+              >
+                <span>{label}</span>
+              </a>
+            ))}
+          </figure>
+          <div className="base mono">
+            <a href="#work">
+              <ArrowDown /> Scroll to explore
+            </a>
+            <button id="tour" aria-pressed="false">
+              <Plus /> Explore the desk
+            </button>
+          </div>
         </div>
-        <figcaption className="mono">
-          <span>
-            <MapPin />
-            {d.location}
-          </span>
-          <a href="#open-source">
-            <GitMerge /> {merged} merged PRs <ArrowRight />
-          </a>
-        </figcaption>
-      </figure>
-    </section>
+      </section>
+      <dialog id="lab" aria-label="Interactive code lab">
+        <form method="dialog">
+          <button aria-label="Close">
+            <X />
+          </button>
+        </form>
+        <div className="mono">CodeVerse / JavaScript</div>
+        <h3>Watch a loop run</h3>
+        <pre>
+          {"let sum = 0\nfor (const n of [2, 4, 8, 16]) {\n  sum += n\n}"}
+        </pre>
+        <output aria-live="polite">sum = 0</output>
+        <button className="btn primary" id="step">
+          Next step
+        </button>
+        <a href="/work/codeverse/">
+          Explore CodeVerse <Out />
+        </a>
+      </dialog>
+    </>
   );
 }
 function Proof() {
@@ -320,20 +322,26 @@ function Feature({ p, index }) {
         aria-label={"Explore " + p.title}
         style={{ viewTransitionName: p.slug }}
       >
-        <div className="screen">
-          <img
-            src={"/workshots/" + p.slug + "-card.webp"}
-            srcSet={
-              "/workshots/" + p.slug + "-card.webp 680w, " + p.image + " 1360w"
-            }
-            sizes="(max-width: 800px) 83vw, 48vw"
-            loading="lazy"
-            decoding="async"
-            width="1360"
-            height="850"
-            alt={p.title + " interface"}
-          />
-        </div>
+        <img
+          className="art"
+          srcSet={
+            "/media/" + index + "-sm.webp 720w, /media/" + index + ".webp 1536w"
+          }
+          sizes="(max-width: 899px) 90vw, 54vw"
+          src={"/media/" + index + ".webp"}
+          alt=""
+          loading="lazy"
+          width="1536"
+          height="1024"
+        />
+        <img
+          className="app"
+          src={p.image}
+          alt={p.title + " interface"}
+          loading="lazy"
+          width="1360"
+          height="850"
+        />
         <span>
           <Out />
         </span>
@@ -346,7 +354,8 @@ function Feature({ p, index }) {
         <h3 className="mask">
           <span>{p.title}</span>
         </h3>
-        <p>{p.problem}</p>
+        <p>{p.summary}</p>
+        <small>{p.role}</small>
         <Tags p={p} />
         <Links p={p} />
       </div>
@@ -368,14 +377,9 @@ function Work() {
           <div className="ruler" aria-hidden="true">
             <span />
           </div>
-          {projects.slice(0, 3).map((p, index) => (
+          {projects.map((p, index) => (
             <Feature key={p.slug} p={p} index={index} />
           ))}
-          <div className="pair">
-            {projects.slice(3).map((p, i) => (
-              <Feature key={p.slug} p={p} index={i + 3} />
-            ))}
-          </div>
         </div>
       </div>
     </section>
@@ -399,7 +403,7 @@ function Open() {
             </Link>
             <div>
               <h2>
-                Merged in other people’s codebases<em>.</em>
+                Beyond my own code<em>.</em>
               </h2>
               <p>
                 Curated pull requests merged into other people’s repositories as
@@ -460,7 +464,7 @@ function Open() {
 }
 const story = [
   [
-    "Behind the code",
+    "More than code",
     "I’m Zabeeh, a Computer Science student at CUSIT in Peshawar. I like problems I can see up close. How do I get back on track after missing a study session? How much do I owe a friend after a trip?",
   ],
   [
@@ -641,15 +645,56 @@ function About() {
             </div>
           </div>
           <Education />
+          <a href="#credentials">
+            View my credentials <ArrowDown />
+          </a>
         </div>
       </section>
-      <section className="chapter wrap" id="skills">
+      <section className="chapter wrap" id="expertise">
         <Marker n="04" label="Skills" />
         <div className="chapterBody">
           <div className="rule mono">Technical skills</div>
           <h2>
-            Capability matrix<em>.</em>
+            Tools of my trade<em>.</em>
           </h2>
+          <a className="lablink" href="#lab">
+            Try the interactive code lab <ArrowRight />
+          </a>
+          <div className="keyboard">
+            {skills.map(([name, tools], i) => (
+              <div key={name}>
+                <div className="mono">{name}</div>
+                {tools.split(" · ").map((t) => {
+                  const id =
+                      {
+                        Tailwind: "tailwindcss",
+                        "C++": "cplusplus",
+                        HTML: "html5",
+                        "Node.js": "nodedotjs",
+                        "Express.js": "express",
+                        "Socket.io": "socketdotio",
+                      }[t] || t.toLowerCase(),
+                    file = "node_modules/simple-icons/icons/" + id + ".svg";
+                  return (
+                    <button key={t} aria-pressed="false" data-tool={i}>
+                      {fs.existsSync(file) && (
+                        <span
+                          aria-hidden="true"
+                          dangerouslySetInnerHTML={{
+                            __html: fs.readFileSync(file, "utf8"),
+                          }}
+                        />
+                      )}
+                      {t}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+          <div className="tool-info" aria-live="polite">
+            Choose a key to see how I work.
+          </div>
           <div className="matrix">
             {skills.map(([name, tools], i) => (
               <a
@@ -708,12 +753,17 @@ function Services() {
           <div className="chapterBody">
             <div className="rule mono">Services</div>
             <h2>
-              What I build<em>.</em>
+              How I can help<em>.</em>
             </h2>
             <p>Typical timelines depend on scope.</p>
             <div className="offers">
               {services.map(([name, duration], i) => (
                 <article key={name}>
+                  <img
+                    loading="lazy"
+                    src={"/media/" + [2, 0, 3, 1, 4][i] + ".webp"}
+                    alt=""
+                  />
                   <div className="mono">
                     {num(i)} / {duration}
                   </div>
@@ -753,7 +803,7 @@ function Services() {
         <div className="chapterBody">
           <div className="rule mono">Certifications / {credentials.length}</div>
           <h2>
-            Credentials<em>.</em>
+            Learning never stops<em>.</em>
           </h2>
           <div className="registry">
             {credentials.map((c, i) => (
@@ -764,6 +814,7 @@ function Services() {
                   data-issuer={c.issuer}
                   aria-haspopup="dialog"
                 >
+                  <img loading="lazy" src={c.image} alt="" />
                   <span>{c.title}</span>
                   <small>{c.date}</small>
                   <Plus />
@@ -799,10 +850,18 @@ function Contact() {
         <Marker n="07" label="Contact" />
         <div className="chapterBody">
           <div className="rule mono">Get in touch</div>
+          <img
+            className="evening"
+            alt="ZU studio at dusk"
+            loading="lazy"
+            src="/media/evening.webp"
+          />
           <div className="contactGrid">
             <div className="invitation">
               <h2>
-                Let’s build <i>something extraordinary.</i>
+                Have an idea?
+                <br />
+                Let’s make it real<em>.</em>
               </h2>
               <p>Available for remote internships and freelance projects</p>
               <Email />
@@ -913,7 +972,9 @@ function Footer() {
         </a>
       </div>
       <Social />
-      <strong>{d.name}</strong>
+      <strong>
+        <img src="/zu.svg" width="70" alt="ZU" /> {d.name}
+      </strong>
       <button id="pause" aria-pressed="false">
         <Pause />
         <Play />
@@ -935,12 +996,17 @@ function Study({ p }) {
       <h3>{p.problem}</h3>
       <Links p={p} study />
       <img
+        className="caseArt"
+        src={"/media/" + projects.indexOf(p) + ".webp"}
+        alt=""
+        style={{ viewTransitionName: p.slug }}
+      />
+      <img
         className="cover"
         src={p.image}
         alt={p.title + " desktop interface"}
         width="1360"
         height="850"
-        style={{ viewTransitionName: p.slug }}
       />
       <div className="split">
         <div>
@@ -999,6 +1065,7 @@ for (const item of [
   "robots.txt",
   "preview.jpg",
   "workshots",
+  "media",
 ])
   fs.cpSync("public/" + item, dist + item, { recursive: true });
 for (const name of ["space-grotesk", "inter", "jetbrains-mono"])
@@ -1024,6 +1091,13 @@ function asset(name, ext) {
   fs.writeFileSync(dist + filename, source);
   return "/" + filename;
 }
+buildSync({
+  entryPoints: ["src/desk.js"],
+  bundle: true,
+  format: "esm",
+  minify: true,
+  outfile: dist + "desk.js",
+});
 const css = asset("style", "css"),
   js = asset("motion", "js");
 const person = {
@@ -1107,7 +1181,7 @@ for (const p of [null, ...projects]) {
         {!p && (
           <link
             rel="preload"
-            href="/photo.jpg"
+            href="/media/desk.webp"
             as="image"
             fetchPriority="high"
           />
@@ -1127,8 +1201,8 @@ for (const p of [null, ...projects]) {
           ) : (
             <>
               <Hero />
-              <Proof />
               <Work />
+              <Proof />
               <Open />
               <About />
               <Services />
@@ -1137,6 +1211,14 @@ for (const p of [null, ...projects]) {
           )}
         </main>
         <Footer />
+        <dialog id="zoom" aria-label="Screenshot">
+          <form method="dialog">
+            <button aria-label="Close">
+              <X />
+            </button>
+          </form>
+          <img alt="" />
+        </dialog>
         <aside className="pointer" aria-hidden="true" />
       </body>
     </html>,

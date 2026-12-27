@@ -1,6 +1,14 @@
-# Zabeeh Ullah
+# Zabeeh Ullah | ZU Creative Studio
 
-The production site is https://zabeeh-ullah.netlify.app/. React builds static HTML for the homepage and five case studies. Only the small interaction script runs in the browser.
+My portfolio at https://zabeeh-ullah.netlify.app/ features a Three.js workspace and five case studies. The desk renders on demand. A static version with accessible links is available for reduced motion and data saver users.
+
+## Editing the redesign
+
+- frontend/src/site.jsx contains the React templates for the homepage and case studies.
+- frontend/src/desk.js contains the interactive Three.js geometry, camera, lighting, and SVG extrusion. The desk renders on demand. The contact section reuses a warm still. Use /?evening to inspect that lighting.
+- frontend/src/motion.js handles controls, forms and transitions.
+- frontend/src/style.css defines responsive layouts and motion preferences.
+- frontend/public/media contains five illustrated project covers and two desk renders. The applications and credentials use the original screenshots. The campus and city scenes are illustrations.
 
 ## Run locally
 
