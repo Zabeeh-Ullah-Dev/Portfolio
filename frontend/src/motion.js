@@ -71,23 +71,6 @@ for (const btn of all("[data-copy]"))
     notice = setTimeout(() => ($("#notice").textContent = ""), 2400);
   };
 if (fine.matches) {
-  const cursor = $(".pointer");
-  document.addEventListener("pointermove", (e) => {
-    if (
-      still() ||
-      e.pointerType !== "mouse" ||
-      e.target.closest("input,textarea,select")
-    ) {
-      cursor.classList.remove("active");
-      return;
-    }
-    cursor.classList.add("active");
-    cursor.style.transform =
-      "translate(" + e.clientX + "px," + e.clientY + "px)";
-  });
-  document.addEventListener("pointerleave", () =>
-    cursor.classList.remove("active"),
-  );
   for (const magnet of all(".magnet,.offers .btn")) {
     magnet.onpointermove = (e) => {
       if (!still()) {
@@ -144,11 +127,6 @@ function startChapters() {
       observer.observe(el);
     });
   }
-  const marquee = $(".marquee");
-  if (marquee && "IntersectionObserver" in window)
-    new IntersectionObserver(([entry]) =>
-      marquee.classList.toggle("inView", entry.isIntersecting),
-    ).observe(marquee);
   if ($("time")) {
     const clock = () => {
       const formatted = new Date().toLocaleTimeString("en-US", {
@@ -158,6 +136,11 @@ function startChapters() {
       });
       all("time").forEach((t) => (t.textContent = formatted));
     };
+    if (!("IntersectionObserver" in window)) {
+      clock();
+      setInterval(clock, 15000);
+      return;
+    }
     const clocks = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -297,4 +280,204 @@ if (form) {
       btn.disabled = false;
     }
   };
+}
+
+// Every repository filter has a matching static link list.
+const map = $(".map");
+if (map) {
+  map.hidden = false;
+  for (const node of all("[data-repo]"))
+    node.onclick = () => {
+      for (const button of all("[data-repo]"))
+        button.setAttribute("aria-pressed", button === node);
+      for (const item of all("[data-source]"))
+        item.hidden =
+          !!node.dataset.repo && item.dataset.source !== node.dataset.repo;
+    };
+}
+if ("IntersectionObserver" in window) {
+  const sections = all("nav a")
+    .map((a) => $(a.hash))
+    .filter(Boolean);
+  const active = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting)
+          for (const link of all("nav a")) {
+            if (link.hash === "#" + entry.target.id)
+              link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          }
+    },
+    { rootMargin: "-15% 0px -48% 0px" },
+  );
+  sections.forEach((section) => active.observe(section));
+  const reveal = new IntersectionObserver((entries) => {
+    for (const e of entries)
+      if (e.isIntersecting) {
+        e.target.classList.add("arrive");
+        reveal.unobserve(e.target);
+      }
+  });
+  all(".strip,.invitationHeadline").forEach((e) => reveal.observe(e));
+}
+const portrait = $(".portrait img");
+if (portrait && fine.matches) {
+  let queued = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (queued || still()) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const r = portrait.parentElement.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight)
+          portrait.style.setProperty(
+            "--drift",
+            Math.round(Math.sin(scrollY / 380) * 6) + "px",
+          );
+      });
+    },
+    { passive: true },
+  );
+  for (const shot of all(".shot")) {
+    shot.onpointermove = (e) => {
+      if (still()) return;
+      const r = shot.getBoundingClientRect();
+      shot.style.setProperty(
+        "--tilt",
+        ((e.clientX - r.left) / r.width - 0.5) * 9 + "deg",
+      );
+    };
+    shot.onpointerleave = () => shot.style.removeProperty("--tilt");
+  }
+}
+const plate = $(".plate");
+if (plate) setupEngine();
+function setupEngine() {
+  const canvas = $(".plate canvas"),
+    image = $("#still"),
+    button = $("#explode");
+  let exploded = false,
+    visible = false,
+    model,
+    frame = 0,
+    loading = false,
+    x = 0,
+    y = 0,
+    targetX = 0,
+    targetY = 0,
+    spread = 1,
+    last = 0,
+    time = 0;
+  const desktop = matchMedia("(min-width: 960px) and (pointer:fine)");
+  const allowed = () =>
+    desktop.matches &&
+    !still() &&
+    !navigator.connection?.saveData &&
+    (navigator.deviceMemory || 8) >= 4 &&
+    (navigator.hardwareConcurrency || 8) >= 4;
+  button.hidden = false;
+  button.onclick = () => {
+    exploded = !exploded;
+    button.setAttribute("aria-pressed", exploded);
+    button.querySelector("span").textContent = exploded
+      ? "Assemble"
+      : "Exploded view";
+    if (canvas.hidden) fallback();
+  };
+  function fallback() {
+    canvas.hidden = true;
+    image.src = exploded ? "/expanded.webp" : "/assembled.webp";
+    image.style.visibility = "";
+  }
+  function resize() {
+    model?.size(
+      Math.min(
+        1150,
+        Math.round(plate.clientWidth * Math.min(devicePixelRatio, 1.45)),
+      ),
+    );
+  }
+  function animate(now) {
+    frame = requestAnimationFrame(animate);
+    if (now - last < 32) return;
+    const dt = Math.min(64, now - last) / 1000;
+    last = now;
+    time += dt;
+    const a = 1 - Math.exp(-dt * 5);
+    x += (targetX - x) * a;
+    y += (targetY - y) * a;
+    spread += ((exploded ? 1 : 0) - spread) * a;
+    model.draw(time, x, y, spread, Math.min(1, scrollY / innerHeight));
+    if (canvas.hidden) {
+      canvas.hidden = false;
+      image.style.visibility = "hidden";
+    }
+  }
+  async function sync() {
+    if (!allowed() || !visible || document.hidden) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (!allowed()) fallback();
+      return;
+    }
+    if (model) {
+      if (!frame) frame = requestAnimationFrame(animate);
+      return;
+    }
+    if (loading) return;
+    loading = true;
+    try {
+      if (
+        !canvas.getContext("webgl2", {
+          alpha: true,
+          antialias: true,
+          failIfMajorPerformanceCaveat: true,
+        })
+      )
+        return;
+      const module = await import(canvas.dataset.module);
+      if (!allowed() || !visible || document.hidden) {
+        loading = false;
+        return;
+      }
+      model = module.engine(canvas);
+      resize();
+      sync();
+    } catch {
+      fallback();
+    }
+  }
+  canvas.addEventListener("webglcontextlost", () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    model = null;
+    fallback();
+  });
+  plate.onpointermove = (e) => {
+    const r = plate.getBoundingClientRect();
+    targetX = ((e.clientX - r.left) / r.width) * 2 - 1;
+    targetY = ((e.clientY - r.top) / r.height) * 2 - 1;
+  };
+  plate.onpointerleave = () => {
+    targetX = targetY = 0;
+  };
+  if (!("IntersectionObserver" in window)) return;
+  const begin = () =>
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(plate);
+  window.addEventListener(
+    "load",
+    () => (window.requestIdleCallback ? requestIdleCallback(begin) : begin()),
+    { once: true },
+  );
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", sync);
+  desktop.addEventListener("change", sync);
+  reduce.addEventListener("change", sync);
+  pause.addEventListener("click", sync);
 }
