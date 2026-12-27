@@ -240,7 +240,7 @@
   "graduation": "September 2028",
   "degree": "BS Computer Science",
   "school": "City University of Science and Information Technology, Peshawar",
-  "intro": "I build tools that help students plan their day, neighbors find local services and friends split the bill.",
+  "intro": "I build study tools, coding games and ways to split the bill.",
   "featured": [
     {
       "link": "https://github.com/flisk-sh/flisk-cli/pull/1401",

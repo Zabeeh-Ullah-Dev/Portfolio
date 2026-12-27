@@ -71,23 +71,6 @@ for (const btn of all("[data-copy]"))
     notice = setTimeout(() => ($("#notice").textContent = ""), 2400);
   };
 if (fine.matches) {
-  const cursor = $(".pointer");
-  document.addEventListener("pointermove", (e) => {
-    if (
-      still() ||
-      e.pointerType !== "mouse" ||
-      e.target.closest("input,textarea,select")
-    ) {
-      cursor.classList.remove("active");
-      return;
-    }
-    cursor.classList.add("active");
-    cursor.style.transform =
-      "translate(" + e.clientX + "px," + e.clientY + "px)";
-  });
-  document.addEventListener("pointerleave", () =>
-    cursor.classList.remove("active"),
-  );
   for (const magnet of all(".magnet,.offers .btn")) {
     magnet.onpointermove = (e) => {
       if (!still()) {
@@ -110,45 +93,19 @@ function startChapters() {
   started = true;
   if (!still() && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
-      for (const {
-        target: el,
-        isIntersecting,
-        boundingClientRect,
-      } of entries) {
+      for (const { target: el, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(el);
         el.classList.remove("wait");
-        if (el.hasAttribute("data-count") && !still()) {
-          const value = el.textContent,
-            start = performance.now();
-          el.style.minWidth = boundingClientRect.width + "px";
-          function count(t) {
-            const n = Math.max(0, Math.min(1, (t - start) / 880));
-            if (n >= 1 || still()) {
-              el.textContent = value;
-              el.style.minWidth = "";
-              return;
-            }
-            const text = (+value * (1 - (1 - n) ** 3)).toFixed(
-              value.includes(".") ? 2 : 0,
-            );
-            if (text !== el.textContent) el.textContent = text;
-            setTimeout(() => requestAnimationFrame(count), 55);
-          }
-          requestAnimationFrame(count);
-        }
       }
     });
-    all(".rule,.gradesPlot,.shot,.mask,.ability,[data-count]").forEach((el) => {
+    all(
+      ".rule,.gradesPlot,.shot,.mask,.ability,.model,.horizon,.bands",
+    ).forEach((el) => {
       el.classList.add("wait");
       observer.observe(el);
     });
   }
-  const marquee = $(".marquee");
-  if (marquee && "IntersectionObserver" in window)
-    new IntersectionObserver(([entry]) =>
-      marquee.classList.toggle("inView", entry.isIntersecting),
-    ).observe(marquee);
   if ($("time")) {
     const clock = () => {
       const formatted = new Date().toLocaleTimeString("en-US", {
@@ -158,6 +115,11 @@ function startChapters() {
       });
       all("time").forEach((t) => (t.textContent = formatted));
     };
+    if (!("IntersectionObserver" in window)) {
+      clock();
+      setInterval(clock, 15000);
+      return;
+    }
     const clocks = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -212,6 +174,14 @@ if (gallery) {
       for (const shot of shots) {
         const box = shot.getBoundingClientRect();
         if (box.bottom >= 0 && box.top <= innerHeight) {
+          if (shot.querySelector(".handset"))
+            shot.style.setProperty(
+              "--pitch",
+              Math.max(
+                -7,
+                Math.min(7, ((box.top - innerHeight * 0.2) / innerHeight) * 10),
+              ) + "deg",
+            );
           shot.style.setProperty(
             "--shift",
             ((box.top + box.height / 2 - innerHeight / 2) /
@@ -297,4 +267,239 @@ if (form) {
       btn.disabled = false;
     }
   };
+}
+
+// Every repository filter has a matching static link list.
+const map = $(".map");
+if (map) {
+  map.hidden = false;
+  for (const node of all("[data-repo]"))
+    node.onclick = () => {
+      for (const button of all("[data-repo]"))
+        button.setAttribute("aria-pressed", button === node);
+      for (const band of all("[data-band]"))
+        band.classList.toggle(
+          "quiet",
+          !!node.dataset.repo && band.dataset.band !== node.dataset.repo,
+        );
+      for (const item of all("[data-source]"))
+        item.hidden =
+          !!node.dataset.repo && item.dataset.source !== node.dataset.repo;
+    };
+}
+if ("IntersectionObserver" in window) {
+  const sections = all("nav a")
+    .map((a) => $(a.hash))
+    .filter(Boolean);
+  const active = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting)
+          for (const link of all("nav a")) {
+            if (link.hash === "#" + entry.target.id)
+              link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          }
+    },
+    { rootMargin: "-15% 0px -48% 0px" },
+  );
+  sections.forEach((section) => active.observe(section));
+  const reveal = new IntersectionObserver((entries) => {
+    for (const e of entries)
+      if (e.isIntersecting) {
+        e.target.classList.add("arrive");
+        reveal.unobserve(e.target);
+      }
+  });
+  all(".strip,.invitationHeadline").forEach((e) => reveal.observe(e));
+}
+const portrait = $(".portrait img");
+if (portrait && fine.matches) {
+  let queued = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (queued || still()) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const r = portrait.parentElement.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight)
+          portrait.style.setProperty(
+            "--drift",
+            Math.round(Math.sin(scrollY / 380) * 6) + "px",
+          );
+      });
+    },
+    { passive: true },
+  );
+  for (const shot of all(".shot")) {
+    shot.onpointermove = (e) => {
+      if (still()) return;
+      const r = shot.getBoundingClientRect();
+      shot.style.setProperty(
+        "--tilt",
+        ((e.clientX - r.left) / r.width - 0.5) * 9 + "deg",
+      );
+    };
+    shot.onpointerleave = () => shot.style.removeProperty("--tilt");
+  }
+}
+const stage = $(".studio");
+if (stage && "IntersectionObserver" in window) {
+  const desktop = matchMedia("(min-width: 960px) and (pointer:fine)");
+  const canvas = $(".studio canvas"),
+    header = $("header");
+  let visible = false,
+    scene,
+    pending = false,
+    failed = false,
+    raf = 0,
+    last = 0,
+    elapsed = 0,
+    x = 0,
+    y = 0,
+    tx = 0,
+    ty = 0,
+    quality = 1,
+    slow = 0;
+  const eligible = () =>
+    desktop.matches &&
+    !still() &&
+    !navigator.connection?.saveData &&
+    (navigator.deviceMemory || 8) >= 4 &&
+    (navigator.hardwareConcurrency || 8) >= 4;
+  function resize() {
+    if (scene)
+      scene.size(
+        Math.min(
+          1350,
+          Math.round(
+            stage.clientWidth * Math.min(devicePixelRatio, 1.35) * quality,
+          ),
+        ),
+      );
+  }
+  function release() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    scene?.dispose();
+    scene = null;
+    canvas.hidden = true;
+    stage.classList.remove("live");
+  }
+  function step(now) {
+    raf = requestAnimationFrame(step);
+    const gap = now - last;
+    if (gap < 31) return;
+    // Reduce fill rate after sustained slow frames. Very slow GPUs keep the
+    // rendered still instead of competing with scrolling and input.
+    if (last && gap > 60) slow += gap > 105 ? 2 : 1;
+    else slow = Math.max(0, slow - 1);
+    if (slow >= 10) {
+      if (quality < 0.58) {
+        failed = true;
+        release();
+        return;
+      }
+      quality *= 0.74;
+      slow = 0;
+      resize();
+    }
+    const dt = Math.min(60, gap) / 1000;
+    last = now;
+    elapsed += dt;
+    const ease = 1 - Math.exp(-dt * 4);
+    x += (tx - x) * ease;
+    y += (ty - y) * ease;
+    const t = Math.min(1, elapsed / 1.5);
+    scene.draw(
+      elapsed,
+      x,
+      y,
+      Math.min(1, scrollY / innerHeight),
+      t * t * (3 - 2 * t),
+    );
+    if (canvas.hidden) {
+      canvas.hidden = false;
+      stage.classList.add("live");
+    }
+  }
+  async function sync() {
+    if (!eligible()) {
+      release();
+      return;
+    }
+    if (document.hidden || !visible) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      return;
+    }
+    if (scene) {
+      if (!raf) {
+        last = 0;
+        slow = 0;
+        raf = requestAnimationFrame(step);
+      }
+      return;
+    }
+    if (pending || failed) return;
+    pending = true;
+    try {
+      const context = canvas.getContext("webgl2", {
+        antialias: true,
+        alpha: false,
+        failIfMajorPerformanceCaveat: true,
+      });
+      if (!context) {
+        failed = true;
+        return;
+      }
+      const module = await import(canvas.dataset.module);
+      if (!eligible() || !visible || document.hidden) return;
+      scene = await module.atelier(canvas, context);
+      resize();
+      sync();
+    } catch {
+      failed = true;
+      release();
+    } finally {
+      pending = false;
+    }
+  }
+  canvas.addEventListener("webglcontextlost", () => {
+    failed = true;
+    release();
+  });
+  $(".hero").onpointermove = (e) => {
+    tx = (e.clientX / innerWidth) * 2 - 1;
+    ty = 1 - (e.clientY / innerHeight) * 2;
+  };
+  $(".hero").onpointerleave = () => {
+    tx = ty = 0;
+  };
+  const eye = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  });
+  const begin = () => eye.observe(stage);
+  window.addEventListener(
+    "load",
+    () =>
+      window.requestIdleCallback
+        ? requestIdleCallback(begin, { timeout: 850 })
+        : begin(),
+    { once: true },
+  );
+  new IntersectionObserver(
+    ([entry]) => header.classList.toggle("paper", !entry.isIntersecting),
+    { rootMargin: "-68px 0px 0px" },
+  ).observe($(".hero"));
+  window.addEventListener("resize", resize);
+  window.addEventListener("pagehide", release);
+  window.addEventListener("pageshow", sync);
+  document.addEventListener("visibilitychange", sync);
+  desktop.addEventListener("change", sync);
+  reduce.addEventListener("change", sync);
+  pause.addEventListener("click", sync);
 }

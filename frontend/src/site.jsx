@@ -1,4 +1,4 @@
-import { transformSync } from "esbuild";
+import { buildSync, transformSync } from "esbuild";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -122,18 +122,16 @@ function Header() {
         <div className="wrap bar">
           <a href="/#home" aria-label="Zabeeh Ullah home">
             <img src="/zu.svg" width="62" height="38" alt="ZU" />
+            <span>{d.name}</span>
           </a>
           <nav id="nav">
-            {["Work", "Proof", "About", "Services", "Contact"].map((n) => (
-              <a key={n} href={"/#" + n.toLowerCase()}>
+            {["Work", "Open Source", "About", "Contact"].map((n) => (
+              <a key={n} href={"/#" + n.toLowerCase().replace(" ", "-")}>
                 {n}
               </a>
             ))}
-            <CV />
           </nav>
-          <a href="/#contact" className="btn primary">
-            Let’s talk <Out />
-          </a>
+          <CV button />
           <button
             id="menu"
             aria-controls="nav"
@@ -150,94 +148,47 @@ function Header() {
 }
 function Hero() {
   return (
-    <section className="hero wrap">
-      <div className="lead">
-        <div className="available">
-          <i />
-          Available for remote internships and freelance projects
-        </div>
-        <h1 aria-label={d.name}>
-          {d.name.split(" ").map((n) => (
-            <span key={n}>
-              <b>{n}</b>
-            </span>
-          ))}
-          <svg className="mark" viewBox="0 0 340 28" aria-hidden="true">
-            <path d="M4 23 Q121 -3 334 8 Q208 10 155 25" pathLength="1" />
-          </svg>
-        </h1>
-        <h2>
-          {d.role.split("Full-Stack")[0]}
-          <span style={{ whiteSpace: "nowrap" }}>Full-Stack</span>
-          {d.role.split("Full-Stack")[1]}
-        </h2>
-        <p>{d.intro}</p>
-        <div className="actions">
-          <a className="btn primary magnet" href="#work">
-            View my work <ArrowDown />
-          </a>
-          <CV button />
-        </div>
-        <div className="reach">
-          <Email />
-          <Social mini />
+    <section className="hero">
+      <figure className="studio">
+        <img
+          id="still"
+          fetchPriority="high"
+          src="/atelier.webp"
+          srcSet="/atelier-small.webp 750w, /atelier.webp 1250w"
+          sizes="(max-width: 720px) 108vw, 72vw"
+          width="1250"
+          height="1000"
+          alt="Zabeeh Ullah with the SlayYourDay study desk and CodeVerse programming playground"
+        />
+        <canvas data-module={moduleURL} aria-hidden="true" hidden />
+      </figure>
+      <div className="wrap">
+        <div className="lead">
+          <div className="available">
+            <i />
+            Available for remote internships and freelance projects
+          </div>
+          <h1>
+            Building software
+            <br /> for the
+            <br /> <em>real world.</em>
+          </h1>
+          <h2>
+            {d.role.split(" & ")[0]} &amp; <span>{d.role.split(" & ")[1]}</span>
+          </h2>
+          <p>{d.intro}</p>
+          <div className="actions">
+            <a className="btn primary magnet" href="#work">
+              Explore my work <ArrowDown />
+            </a>
+            <CV button />
+          </div>
+          <div className="reach">
+            <Email />
+            <Social mini />
+          </div>
         </div>
       </div>
-      <figure className="print">
-        <div className="printArt">
-          <svg
-            viewBox="0 0 500 480"
-            className="land"
-            aria-hidden="true"
-            preserveAspectRatio="xMidYMax slice"
-          >
-            <defs>
-              <path
-                id="isoline"
-                d="M-60 352C-17 185 16 100 123 109S290 223 393 107S460 -3 578 -10"
-              />
-            </defs>
-            <g fill="none" stroke="currentColor" strokeWidth="1">
-              {Array.from({ length: 27 }, (_, i) => (
-                <use
-                  href="#isoline"
-                  key={i}
-                  transform={`translate(0 ${i * 12 - 78})`}
-                />
-              ))}
-            </g>
-          </svg>
-          <div className="disc" />
-          <svg
-            viewBox="0 0 300 340"
-            role="img"
-            aria-label={d.name}
-            className="headshot"
-          >
-            <clipPath id="profile">
-              <path d="M0 343Q0 301 17 282L58 265Q70 262 77 251L92 235L94 220Q82 199 81 181Q70 179 68 160Q59 122 75 134L69 100Q65 66 94 43Q151 -9 209 48Q241 75 232 104L226 130Q236 119 234 144Q232 173 218 176Q216 204 206 219L206 239Q211 255 237 260L282 279Q300 285 300 343V350H0Z" />
-            </clipPath>
-            <image
-              href="/photo.jpg"
-              width="300"
-              height="400"
-              clipPath="url(#profile)"
-            />
-          </svg>
-          <span className="corner" aria-hidden="true">
-            &lt;/&gt;
-          </span>
-        </div>
-        <figcaption className="mono">
-          <span>
-            <MapPin />
-            {d.location}
-          </span>
-          <a href="#open-source">
-            <GitMerge /> {merged} merged PRs <ArrowRight />
-          </a>
-        </figcaption>
-      </figure>
     </section>
   );
 }
@@ -253,7 +204,7 @@ function Proof() {
         {[
           [merged, "Merged PRs", d.search, "Curated " + date(d.asOf)],
           [cgpa, "CGPA", "#education", "Out of 4.00"],
-          [projects.length, "Shipped projects", "#work", "View selected work"],
+          [projects.length, "Featured projects", "#work", "View selected work"],
           [
             credentials.length,
             "Credentials",
@@ -262,7 +213,7 @@ function Proof() {
           ],
         ].map(([v, k, url, sub]) => (
           <a key={k} href={url}>
-            <strong data-count="">{v}</strong>
+            <strong>{v}</strong>
             <span>
               {k}
               <small>{sub}</small>
@@ -321,6 +272,9 @@ function Feature({ p, index }) {
         style={{ viewTransitionName: p.slug }}
       >
         <div className="screen">
+          <div className="bezel" aria-hidden="true">
+            <i /> {p.title.split(" (")[0]}
+          </div>
           <img
             src={"/workshots/" + p.slug + "-card.webp"}
             srcSet={
@@ -334,6 +288,16 @@ function Feature({ p, index }) {
             alt={p.title + " interface"}
           />
         </div>
+        {index === 0 && (
+          <img
+            className="handset"
+            loading="lazy"
+            width="412"
+            height="870"
+            src={p.phone}
+            alt="SlayYourDay mobile view"
+          />
+        )}
         <span>
           <Out />
         </span>
@@ -346,7 +310,12 @@ function Feature({ p, index }) {
         <h3 className="mask">
           <span>{p.title}</span>
         </h3>
-        <p>{p.problem}</p>
+        <p>
+          <strong>{p.problem}</strong> {p.summary}
+        </p>
+        <small className="status">
+          {p.role} · {p.status}
+        </small>
         <Tags p={p} />
         <Links p={p} />
       </div>
@@ -368,21 +337,16 @@ function Work() {
           <div className="ruler" aria-hidden="true">
             <span />
           </div>
-          {projects.slice(0, 3).map((p, index) => (
+          {projects.map((p, index) => (
             <Feature key={p.slug} p={p} index={index} />
           ))}
-          <div className="pair">
-            {projects.slice(3).map((p, i) => (
-              <Feature key={p.slug} p={p} index={i + 3} />
-            ))}
-          </div>
         </div>
       </div>
     </section>
   );
 }
 function Open() {
-  const names = [...new Set([...featured.map(repo), "Base UI", "Recharts"])];
+  const names = [...new Set(featured.map(repo))];
   return (
     <section id="open-source">
       <div className="chapter wrap">
@@ -395,7 +359,7 @@ function Open() {
               className="giant"
               aria-label={merged + " curated merged pull requests on GitHub"}
             >
-              <span data-count="">{merged}</span>
+              <span>{merged}</span>
             </Link>
             <div>
               <h2>
@@ -410,49 +374,70 @@ function Open() {
               </Link>
             </div>
           </div>
-          <div className="mergesGrid">
-            {featured.map((r) => (
-              <Link key={r.link} href={r.link} className="change">
-                <div className="repo">
-                  <GitMerge />
-                  <span>
-                    {repo(r)} <b>#{prNum(r)}</b>
-                  </span>
-                  <Out />
-                </div>
-                <h3>{r.title}</h3>
-                <div className="diff" aria-hidden="true">
-                  <span
-                    style={{
-                      width:
-                        (100 * r.changes[1]) / (r.changes[1] + r.changes[2]) +
-                        "%",
-                    }}
-                  />
-                </div>
-                <small>
-                  {date(r.date)}{" "}
-                  <span>
-                    {r.changes[0]} {r.changes[0] === 1 ? "file" : "files"} · +
-                    {r.changes[1]} / −{r.changes[2]} lines
-                  </span>
-                </small>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="marquee" aria-hidden="true">
-        <div>
-          {[0, 1, 2, 3].map((i) => (
-            <span key={i}>
-              {names.map((n) => (
-                <b key={n}>
-                  {n} <GitMerge />
-                </b>
+          <div className="timeline">
+            <div
+              className="map"
+              role="group"
+              aria-label="Filter featured pull requests by repository"
+              hidden
+            >
+              <button aria-pressed="true" data-repo="">
+                All {featured.length} featured PRs
+              </button>
+              {names.map((name) => (
+                <button key={name} aria-pressed="false" data-repo={name}>
+                  {name.split("/")[1]}
+                </button>
               ))}
-            </span>
-          ))}
+            </div>
+            <div className="bands" aria-label="Featured merges by day">
+              {[...new Set(featured.map((r) => r.date.slice(0, 10)))]
+                .sort()
+                .map((day) => (
+                  <div key={day}>
+                    <span className="mono">{date(day)}</span>
+                    {featured
+                      .filter((r) => r.date.startsWith(day))
+                      .map((r) => (
+                        <Link
+                          href={r.link}
+                          key={r.link}
+                          data-band={repo(r)}
+                          aria-label={r.title}
+                        >
+                          {repo(r).split("/")[1]} · #{prNum(r)}
+                        </Link>
+                      ))}
+                  </div>
+                ))}
+            </div>
+            <div className="mergesGrid" aria-live="polite">
+              {featured.map((r) => (
+                <Link
+                  key={r.link}
+                  href={r.link}
+                  className="change"
+                  data-source={repo(r)}
+                >
+                  <div className="repo">
+                    <GitMerge />
+                    <span>
+                      {repo(r)} <b>#{prNum(r)}</b>
+                    </span>
+                    <Out />
+                  </div>
+                  <h3>{r.title}</h3>
+                  <small>
+                    {date(r.date)}{" "}
+                    <span>
+                      {r.changes[0]} {r.changes[0] === 1 ? "file" : "files"} · +
+                      {r.changes[1]} / −{r.changes[2]} lines
+                    </span>
+                  </small>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -648,7 +633,7 @@ function About() {
         <div className="chapterBody">
           <div className="rule mono">Technical skills</div>
           <h2>
-            Capability matrix<em>.</em>
+            Engineering toolkit<em>.</em>
           </h2>
           <div className="matrix">
             {skills.map(([name, tools], i) => (
@@ -657,11 +642,30 @@ function About() {
                 className="ability"
                 key={name}
               >
-                <strong>{name}</strong>
+                <strong>
+                  <svg viewBox="0 0 32 32" className="glyph" aria-hidden="true">
+                    <path
+                      d={
+                        [
+                          "M3 5H29V26H3ZM3 11H29M10 11V26",
+                          "M4 4H28V14H4ZM4 18H28V28H4ZM8 9H12M8 23H12",
+                          "M5 8C5 2 27 2 27 8V24C27 30 5 30 5 24ZM5 8C5 14 27 14 27 8M5 16C5 22 27 22 27 16",
+                          "M10 8L2 16L10 24M22 8L30 16L22 24M19 3L13 29",
+                          "M7 4V28M7 19Q25 19 25 7M19 10L25 4L30 10",
+                          "M2 12L16 4L30 12L16 20ZM3 20L16 28L29 20",
+                        ][i]
+                      }
+                    />
+                  </svg>{" "}
+                  {name}
+                </strong>
                 <div>
                   <span>{tools}</span>
                   <div className="evidence">
                     <p>{evidence[i][1]}</p>
+                    <span className="route">
+                      {projects[evidence[i][0]].title.split(" (")[0]}
+                    </span>
                   </div>
                 </div>
                 <ArrowRight />
@@ -714,6 +718,11 @@ function Services() {
             <div className="offers">
               {services.map(([name, duration], i) => (
                 <article key={name}>
+                  <div className={"model m" + i} aria-hidden="true">
+                    {[0, 1, 2, 3, 4].map((n) => (
+                      <i style={{ "--i": n }} key={n} />
+                    ))}
+                  </div>
                   <div className="mono">
                     {num(i)} / {duration}
                   </div>
@@ -756,25 +765,40 @@ function Services() {
             Credentials<em>.</em>
           </h2>
           <div className="registry">
-            {credentials.map((c, i) => (
-              <div className="cert" key={c.title}>
-                <button
-                  data-index={i}
-                  data-src={c.image}
-                  data-issuer={c.issuer}
-                  aria-haspopup="dialog"
-                >
-                  <span>{c.title}</span>
-                  <small>{c.date}</small>
-                  <Plus />
-                </button>
-                {c.link && (
-                  <Link aria-label={"Verify " + c.title} href={c.link}>
-                    <ExternalLink />
-                  </Link>
-                )}
-              </div>
-            ))}
+            {credentials
+              .slice()
+              .sort((a, b) => credentialRank(a) - credentialRank(b))
+              .map((c, i) => (
+                <div className="cert" key={c.title}>
+                  <button
+                    data-index={i}
+                    data-src={c.image}
+                    data-issuer={c.issuer}
+                    aria-haspopup="dialog"
+                  >
+                    <img
+                      loading="lazy"
+                      src={c.image}
+                      alt=""
+                      width="85"
+                      height="62"
+                    />
+                    <span>
+                      {c.title}
+                      <small>
+                        {c.issuer} · {c.date}
+                      </small>
+                    </span>
+
+                    <Plus />
+                  </button>
+                  {c.link && (
+                    <Link aria-label={"Verify " + c.title} href={c.link}>
+                      <ExternalLink />
+                    </Link>
+                  )}
+                </div>
+              ))}
           </div>
           <dialog id="certificate" aria-label="Credential preview">
             <form method="dialog">
@@ -792,6 +816,10 @@ function Services() {
     </>
   );
 }
+function credentialRank(c) {
+  const i = credentials.indexOf(c);
+  return i < 5 ? i : c.issuer.startsWith("Cisco") ? 5 : 6;
+}
 function Contact() {
   return (
     <section id="contact">
@@ -799,11 +827,19 @@ function Contact() {
         <Marker n="07" label="Contact" />
         <div className="chapterBody">
           <div className="rule mono">Get in touch</div>
+          <div className="invitationHeadline">
+            <h2>
+              Let’s build something <i>extraordinary.</i>
+            </h2>
+            <div aria-hidden="true" className="horizon">
+              {[0, 1, 2, 3, 4].map((n) => (
+                <i style={{ "--i": n }} key={n} />
+              ))}
+            </div>
+          </div>
           <div className="contactGrid">
             <div className="invitation">
-              <h2>
-                Let’s build <i>something extraordinary.</i>
-              </h2>
+              <CV />
               <p>Available for remote internships and freelance projects</p>
               <Email />
               <Social />
@@ -913,7 +949,7 @@ function Footer() {
         </a>
       </div>
       <Social />
-      <strong>{d.name}</strong>
+
       <button id="pause" aria-pressed="false">
         <Pause />
         <Play />
@@ -930,18 +966,25 @@ function Study({ p }) {
       <a href="/#work">
         <ArrowLeft /> Selected work
       </a>
-      <div className="rule mono">{p.category}</div>
-      <h1>{p.title}</h1>
-      <h3>{p.problem}</h3>
-      <Links p={p} study />
-      <img
-        className="cover"
-        src={p.image}
-        alt={p.title + " desktop interface"}
-        width="1360"
-        height="850"
-        style={{ viewTransitionName: p.slug }}
-      />
+      <div className="rule mono">
+        Case {num(projects.indexOf(p))} / {p.category}
+      </div>
+      <div className={"studyLead variant" + projects.indexOf(p)}>
+        <div>
+          <h1>{p.title}</h1>
+          <h3>{p.problem}</h3>
+          <p>{p.status}</p>
+          <Links p={p} study />
+        </div>
+        <img
+          className="cover"
+          src={p.image}
+          alt={p.title + " desktop interface"}
+          width="1360"
+          height="850"
+          style={{ viewTransitionName: p.slug }}
+        />
+      </div>
       <div className="split">
         <div>
           <div className="mono">My role</div>
@@ -994,6 +1037,8 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist);
 for (const item of [
   "zu.svg",
+  "atelier.webp",
+  "atelier-small.webp",
   "photo.jpg",
   "credentials",
   "robots.txt",
@@ -1010,6 +1055,13 @@ for (const name of ["space-grotesk", "inter", "jetbrains-mono"])
       "-latin-wght-normal.woff2",
     dist + name + ".woff2",
   );
+for (const style of ["normal", "italic"])
+  fs.copyFileSync(
+    "node_modules/@fontsource/newsreader/files/newsreader-latin-400-" +
+      style +
+      ".woff2",
+    dist + "news-" + style + ".woff2",
+  );
 function asset(name, ext) {
   const source = transformSync(fs.readFileSync("src/" + name + "." + ext), {
     loader: ext,
@@ -1024,6 +1076,17 @@ function asset(name, ext) {
   fs.writeFileSync(dist + filename, source);
   return "/" + filename;
 }
+const bundle = buildSync({
+  entryPoints: ["src/atelier.js"],
+  bundle: true,
+  minify: true,
+  format: "esm",
+  outdir: dist,
+  entryNames: "[name]-[hash]",
+  metafile: true,
+});
+const moduleURL =
+  "/" + Object.keys(bundle.metafile.outputs)[0].slice(dist.length);
 const css = asset("style", "css"),
   js = asset("motion", "js");
 const person = {
@@ -1056,8 +1119,8 @@ function reuseIcons(html) {
     .map(([name, paths]) => '<g id="icon-' + name + '">' + paths + "</g>")
     .join("");
   return result.replace(
-    '<body id="home">',
-    '<body id="home"><svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>' +
+    /<body[^>]*>/,
+    '$&<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>' +
       defs +
       "</defs></svg>",
   );
@@ -1095,7 +1158,7 @@ for (const p of [null, ...projects]) {
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
-          href="/space-grotesk.woff2"
+          href="/news-normal.woff2"
         />
         <link
           rel="preload"
@@ -1107,7 +1170,9 @@ for (const p of [null, ...projects]) {
         {!p && (
           <link
             rel="preload"
-            href="/photo.jpg"
+            href="/atelier.webp"
+            imageSrcSet="/atelier-small.webp 750w, /atelier.webp 1250w"
+            imageSizes="(max-width: 720px) 108vw, 72vw"
             as="image"
             fetchPriority="high"
           />
@@ -1119,7 +1184,7 @@ for (const p of [null, ...projects]) {
         />
         <script defer src={js} />
       </head>
-      <body id="home">
+      <body id="home" className={p ? "detail" : "landing"}>
         <Header />
         <main id="main">
           {p ? (
@@ -1137,7 +1202,6 @@ for (const p of [null, ...projects]) {
           )}
         </main>
         <Footer />
-        <aside className="pointer" aria-hidden="true" />
       </body>
     </html>,
   );
