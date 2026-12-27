@@ -1,4 +1,4 @@
-import { transformSync } from "esbuild";
+import { buildSync, transformSync } from "esbuild";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -124,16 +124,13 @@ function Header() {
             <img src="/zu.svg" width="62" height="38" alt="ZU" />
           </a>
           <nav id="nav">
-            {["Work", "Proof", "About", "Services", "Contact"].map((n) => (
-              <a key={n} href={"/#" + n.toLowerCase()}>
+            {["Work", "Open Source", "About", "Contact"].map((n) => (
+              <a key={n} href={"/#" + n.toLowerCase().replace(" ", "-")}>
                 {n}
               </a>
             ))}
-            <CV />
           </nav>
-          <a href="/#contact" className="btn primary">
-            Let’s talk <Out />
-          </a>
+          <CV button />
           <button
             id="menu"
             aria-controls="nav"
@@ -162,8 +159,10 @@ function Hero() {
               <b>{n}</b>
             </span>
           ))}
-          <svg className="mark" viewBox="0 0 340 28" aria-hidden="true">
-            <path d="M4 23 Q121 -3 334 8 Q208 10 155 25" pathLength="1" />
+          <svg className="wire" viewBox="0 0 300 50" aria-hidden="true">
+            <path d="M5 43H92L130 5H294" pathLength="1" />
+            <circle cx="5" cy="43" r="4" />
+            <circle cx="294" cy="5" r="4" />
           </svg>
         </h1>
         <h2>
@@ -174,7 +173,7 @@ function Hero() {
         <p>{d.intro}</p>
         <div className="actions">
           <a className="btn primary magnet" href="#work">
-            View my work <ArrowDown />
+            View My Work <ArrowDown />
           </a>
           <CV button />
         </div>
@@ -183,59 +182,35 @@ function Hero() {
           <Social mini />
         </div>
       </div>
-      <figure className="print">
-        <div className="printArt">
-          <svg
-            viewBox="0 0 500 480"
-            className="land"
-            aria-hidden="true"
-            preserveAspectRatio="xMidYMax slice"
-          >
-            <defs>
-              <path
-                id="isoline"
-                d="M-60 352C-17 185 16 100 123 109S290 223 393 107S460 -3 578 -10"
-              />
-            </defs>
-            <g fill="none" stroke="currentColor" strokeWidth="1">
-              {Array.from({ length: 27 }, (_, i) => (
-                <use
-                  href="#isoline"
-                  key={i}
-                  transform={`translate(0 ${i * 12 - 78})`}
-                />
-              ))}
-            </g>
-          </svg>
-          <div className="disc" />
-          <svg
-            viewBox="0 0 300 340"
-            role="img"
-            aria-label={d.name}
-            className="headshot"
-          >
-            <clipPath id="profile">
-              <path d="M0 343Q0 301 17 282L58 265Q70 262 77 251L92 235L94 220Q82 199 81 181Q70 179 68 160Q59 122 75 134L69 100Q65 66 94 43Q151 -9 209 48Q241 75 232 104L226 130Q236 119 234 144Q232 173 218 176Q216 204 206 219L206 239Q211 255 237 260L282 279Q300 285 300 343V350H0Z" />
-            </clipPath>
-            <image
-              href="/photo.jpg"
-              width="300"
-              height="400"
-              clipPath="url(#profile)"
-            />
-          </svg>
-          <span className="corner" aria-hidden="true">
-            &lt;/&gt;
-          </span>
+      <figure className="engine">
+        <div className="plate">
+          <div className="dial" aria-hidden="true" />
+          <img
+            id="still"
+            src="/assembled.webp"
+            fetchPriority="high"
+            width="1200"
+            height="960"
+            alt="ZU monogram in layered teal enamel, metal and cream ceramic"
+          />
+          <canvas data-module={moduleURL} aria-hidden="true" hidden />
         </div>
-        <figcaption className="mono">
-          <span>
-            <MapPin />
-            {d.location}
+        <figcaption>
+          <span className="mono">
+            Fig. 01 <b>/</b> ZU Engine
           </span>
-          <a href="#open-source">
-            <GitMerge /> {merged} merged PRs <ArrowRight />
-          </a>
+          <button id="explode" aria-pressed="false" hidden>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              aria-hidden="true"
+            >
+              <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+            </svg>
+            <span>Exploded view</span>
+          </button>
         </figcaption>
       </figure>
     </section>
@@ -253,7 +228,7 @@ function Proof() {
         {[
           [merged, "Merged PRs", d.search, "Curated " + date(d.asOf)],
           [cgpa, "CGPA", "#education", "Out of 4.00"],
-          [projects.length, "Shipped projects", "#work", "View selected work"],
+          [projects.length, "Featured projects", "#work", "View selected work"],
           [
             credentials.length,
             "Credentials",
@@ -321,6 +296,9 @@ function Feature({ p, index }) {
         style={{ viewTransitionName: p.slug }}
       >
         <div className="screen">
+          <div className="bezel" aria-hidden="true">
+            <i /> {p.title.split(" (")[0]}
+          </div>
           <img
             src={"/workshots/" + p.slug + "-card.webp"}
             srcSet={
@@ -346,7 +324,10 @@ function Feature({ p, index }) {
         <h3 className="mask">
           <span>{p.title}</span>
         </h3>
-        <p>{p.problem}</p>
+        <p>
+          <strong>{p.problem}</strong> {p.summary}
+        </p>
+        <small className="status">{p.status}</small>
         <Tags p={p} />
         <Links p={p} />
       </div>
@@ -368,21 +349,16 @@ function Work() {
           <div className="ruler" aria-hidden="true">
             <span />
           </div>
-          {projects.slice(0, 3).map((p, index) => (
+          {projects.map((p, index) => (
             <Feature key={p.slug} p={p} index={index} />
           ))}
-          <div className="pair">
-            {projects.slice(3).map((p, i) => (
-              <Feature key={p.slug} p={p} index={i + 3} />
-            ))}
-          </div>
         </div>
       </div>
     </section>
   );
 }
 function Open() {
-  const names = [...new Set([...featured.map(repo), "Base UI", "Recharts"])];
+  const names = [...new Set(featured.map(repo))];
   return (
     <section id="open-source">
       <div className="chapter wrap">
@@ -410,49 +386,65 @@ function Open() {
               </Link>
             </div>
           </div>
-          <div className="mergesGrid">
-            {featured.map((r) => (
-              <Link key={r.link} href={r.link} className="change">
-                <div className="repo">
-                  <GitMerge />
-                  <span>
-                    {repo(r)} <b>#{prNum(r)}</b>
-                  </span>
-                  <Out />
-                </div>
-                <h3>{r.title}</h3>
-                <div className="diff" aria-hidden="true">
-                  <span
-                    style={{
-                      width:
-                        (100 * r.changes[1]) / (r.changes[1] + r.changes[2]) +
-                        "%",
-                    }}
-                  />
-                </div>
-                <small>
-                  {date(r.date)}{" "}
-                  <span>
-                    {r.changes[0]} {r.changes[0] === 1 ? "file" : "files"} · +
-                    {r.changes[1]} / −{r.changes[2]} lines
-                  </span>
-                </small>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="marquee" aria-hidden="true">
-        <div>
-          {[0, 1, 2, 3].map((i) => (
-            <span key={i}>
-              {names.map((n) => (
-                <b key={n}>
-                  {n} <GitMerge />
-                </b>
+          <div className="constellation">
+            <div
+              className="map"
+              role="group"
+              aria-label="Filter featured pull requests by repository"
+              hidden
+            >
+              <svg
+                viewBox="0 0 400 320"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M200 160L104 56L284 88L304 238L108 265L104 56M284 88L200 160L304 238M108 265L200 160" />
+                <circle cx="200" cy="160" r="129" strokeDasharray="2 6" />
+              </svg>
+              {names.map((name, i) => (
+                <button
+                  key={name}
+                  aria-pressed="false"
+                  data-repo={name}
+                  style={{
+                    left: [26, 71, 76, 27][i] + "%",
+                    top: [17.5, 27.5, 74.375, 82.8125][i] + "%",
+                  }}
+                >
+                  {name.split("/")[1]}
+                </button>
               ))}
-            </span>
-          ))}
+              <button aria-pressed="true" data-repo="">
+                All {featured.length}
+              </button>
+            </div>
+            <div className="mergesGrid" aria-live="polite">
+              {featured.map((r) => (
+                <Link
+                  key={r.link}
+                  href={r.link}
+                  className="change"
+                  data-source={repo(r)}
+                >
+                  <div className="repo">
+                    <GitMerge />
+                    <span>
+                      {repo(r)} <b>#{prNum(r)}</b>
+                    </span>
+                    <Out />
+                  </div>
+                  <h3>{r.title}</h3>
+                  <small>
+                    {date(r.date)}{" "}
+                    <span>
+                      {r.changes[0]} {r.changes[0] === 1 ? "file" : "files"} · +
+                      {r.changes[1]} / −{r.changes[2]} lines
+                    </span>
+                  </small>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -648,7 +640,7 @@ function About() {
         <div className="chapterBody">
           <div className="rule mono">Technical skills</div>
           <h2>
-            Capability matrix<em>.</em>
+            Engineering toolkit<em>.</em>
           </h2>
           <div className="matrix">
             {skills.map(([name, tools], i) => (
@@ -657,7 +649,9 @@ function About() {
                 className="ability"
                 key={name}
               >
-                <strong>{name}</strong>
+                <strong>
+                  <small className="mono">{num(i)}</small> {name}
+                </strong>
                 <div>
                   <span>{tools}</span>
                   <div className="evidence">
@@ -756,25 +750,40 @@ function Services() {
             Credentials<em>.</em>
           </h2>
           <div className="registry">
-            {credentials.map((c, i) => (
-              <div className="cert" key={c.title}>
-                <button
-                  data-index={i}
-                  data-src={c.image}
-                  data-issuer={c.issuer}
-                  aria-haspopup="dialog"
-                >
-                  <span>{c.title}</span>
-                  <small>{c.date}</small>
-                  <Plus />
-                </button>
-                {c.link && (
-                  <Link aria-label={"Verify " + c.title} href={c.link}>
-                    <ExternalLink />
-                  </Link>
-                )}
-              </div>
-            ))}
+            {credentials
+              .slice()
+              .sort((a, b) => credentialRank(a) - credentialRank(b))
+              .map((c, i) => (
+                <div className="cert" key={c.title}>
+                  <button
+                    data-index={i}
+                    data-src={c.image}
+                    data-issuer={c.issuer}
+                    aria-haspopup="dialog"
+                  >
+                    <img
+                      loading="lazy"
+                      src={c.image}
+                      alt=""
+                      width="85"
+                      height="62"
+                    />
+                    <span>
+                      {c.title}
+                      <small>
+                        {c.issuer} · {c.date}
+                      </small>
+                    </span>
+
+                    <Plus />
+                  </button>
+                  {c.link && (
+                    <Link aria-label={"Verify " + c.title} href={c.link}>
+                      <ExternalLink />
+                    </Link>
+                  )}
+                </div>
+              ))}
           </div>
           <dialog id="certificate" aria-label="Credential preview">
             <form method="dialog">
@@ -792,6 +801,10 @@ function Services() {
     </>
   );
 }
+function credentialRank(c) {
+  const i = credentials.indexOf(c);
+  return i < 5 ? i : c.issuer.startsWith("Cisco") ? 5 : 6;
+}
 function Contact() {
   return (
     <section id="contact">
@@ -799,11 +812,24 @@ function Contact() {
         <Marker n="07" label="Contact" />
         <div className="chapterBody">
           <div className="rule mono">Get in touch</div>
+          <div className="invitationHeadline">
+            <h2>
+              Let’s build something <i>extraordinary.</i>
+            </h2>
+            <svg viewBox="0 0 420 80" aria-hidden="true">
+              {[0, 1, 2, 3].map((i) => (
+                <path
+                  key={i}
+                  transform={"translate(0 " + i * 9 + ")"}
+                  pathLength="1"
+                  d="M0 48H120L164 4H394L410 20"
+                />
+              ))}
+            </svg>
+          </div>
           <div className="contactGrid">
             <div className="invitation">
-              <h2>
-                Let’s build <i>something extraordinary.</i>
-              </h2>
+              <CV />
               <p>Available for remote internships and freelance projects</p>
               <Email />
               <Social />
@@ -913,7 +939,10 @@ function Footer() {
         </a>
       </div>
       <Social />
-      <strong>{d.name}</strong>
+      <strong>
+        <img loading="lazy" src="/zu.svg" alt="" width="150" height="92" />
+        {d.name}
+      </strong>
       <button id="pause" aria-pressed="false">
         <Pause />
         <Play />
@@ -930,9 +959,12 @@ function Study({ p }) {
       <a href="/#work">
         <ArrowLeft /> Selected work
       </a>
-      <div className="rule mono">{p.category}</div>
+      <div className="rule mono">
+        Case {num(projects.indexOf(p))} / {p.category}
+      </div>
       <h1>{p.title}</h1>
       <h3>{p.problem}</h3>
+      <p>{p.status}</p>
       <Links p={p} study />
       <img
         className="cover"
@@ -994,6 +1026,8 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist);
 for (const item of [
   "zu.svg",
+  "assembled.webp",
+  "expanded.webp",
   "photo.jpg",
   "credentials",
   "robots.txt",
@@ -1024,6 +1058,17 @@ function asset(name, ext) {
   fs.writeFileSync(dist + filename, source);
   return "/" + filename;
 }
+const bundle = buildSync({
+  entryPoints: ["src/engine.js"],
+  bundle: true,
+  minify: true,
+  format: "esm",
+  outdir: dist,
+  entryNames: "[name]-[hash]",
+  metafile: true,
+});
+const moduleURL =
+  "/" + Object.keys(bundle.metafile.outputs)[0].slice(dist.length);
 const css = asset("style", "css"),
   js = asset("motion", "js");
 const person = {
@@ -1107,7 +1152,7 @@ for (const p of [null, ...projects]) {
         {!p && (
           <link
             rel="preload"
-            href="/photo.jpg"
+            href="/assembled.webp"
             as="image"
             fetchPriority="high"
           />
@@ -1137,7 +1182,6 @@ for (const p of [null, ...projects]) {
           )}
         </main>
         <Footer />
-        <aside className="pointer" aria-hidden="true" />
       </body>
     </html>,
   );

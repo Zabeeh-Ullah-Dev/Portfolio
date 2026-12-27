@@ -9,7 +9,7 @@ base = "http://127.0.0.1:3100"
 
 def check(browser, width, motion):
     page = browser.new_page(viewport={"width":width,"height":800}, reduced_motion=motion)
-    page.set_default_timeout(8000)
+    page.set_default_timeout(30000)
     errors = []
     page.on("pageerror",lambda error: errors.append(str(error)))
     page.route("**/api/contact",lambda route: route.fulfill(status=201,json={"saved":True}))
@@ -25,6 +25,19 @@ def check(browser, width, motion):
         expect(loc("nav a").first).to_be_focused()
         page.keyboard.press("Escape")
         expect(loc("#menu")).to_be_focused()
+    for a in loc("nav a").all():
+        assert loc(a.get_attribute("href")[1:]).count()==1
+    loc("#explode").click()
+    expect(loc("#explode")).to_have_attribute("aria-pressed","true")
+    expect(loc("#still")).to_have_attribute("src","/expanded.webp")
+    loc("#still").evaluate("i=>i.decode()")
+    loc("#explode").click()
+    for button in loc("[data-repo]").all():
+        button.focus()
+        page.keyboard.press("Enter")
+        repo=button.get_attribute("data-repo")
+        expected=[r["link"] for r in data["featured"] if repo in r["link"]]
+        assert [a.get_attribute("href") for a in loc("[data-source]:not([hidden])").all()]==expected
     expect(loc(".hero .actions a").last).to_have_attribute("href",data["cv"])
     expect(loc(".hero [data-copy]")).to_be_visible()
     loc(".hero .actions a").first.click()
@@ -54,6 +67,9 @@ def check(browser, width, motion):
     loc("[name=name]").fill("Test contact")
     loc("[name=email]").fill("test@example.com")
     loc("textarea").fill("Simulated contact form test.")
+    page.route("**/api/contact",lambda route: route.fulfill(status=201,json={"saved":False}), times=1)
+    loc("#inquiry button").click()
+    expect(loc("#inquiry p")).to_contain_text("could not be confirmed")
     loc("#inquiry button").click()
     expect(loc("#inquiry p")).to_contain_text("received")
     for p in data["projects"]:
@@ -69,6 +85,6 @@ def check(browser, width, motion):
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=which("chromium"))
-    for width,motion in [(360,"reduce"),(1440,"no-preference")]:
+    for width,motion in [(360,"reduce"),(768,"reduce"),(1440,"no-preference")]:
         check(browser,width,motion)
     browser.close()
