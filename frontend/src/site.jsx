@@ -403,7 +403,7 @@ function Open() {
                           href={r.link}
                           key={r.link}
                           data-band={repo(r)}
-                          aria-label={r.title}
+                          title={r.title}
                         >
                           {repo(r).split("/")[1]} · #{prNum(r)}
                         </Link>

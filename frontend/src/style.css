@@ -2823,7 +2823,7 @@ header:not(.paper) :focus-visible {
     animation-delay: 0.12s;
   }
   .hero .available i {
-    animation: signal 4s infinite ease-in-out;
+    animation: signal 4s ease-in-out 2;
   }
   @keyframes signal {
     50% {
@@ -2961,7 +2961,7 @@ header:not(.paper) :focus-visible {
   padding-top: 5vw;
 }
 .showcase > .project:nth-of-type(4) {
-  margin-top: -4vw;
+  margin-top: 0;
 }
 .showcase > .project:nth-of-type(5) .shot {
   background: linear-gradient(150deg, #d3eee5, #486465);
@@ -3521,7 +3521,7 @@ header:not(.paper) :focus-visible {
     clip-path: inset(0);
   }
   .timeline .change:not([hidden]) {
-    animation: settle 0.45s var(--ease);
+    animation: shift-in 0.45s var(--ease);
   }
   #contact .horizon:before {
     content: "";
@@ -3562,7 +3562,6 @@ header:not(.paper) :focus-visible {
     from {
       transform: translateY(9%);
       opacity: 0.65;
-      letter-spacing: -0.044em;
     }
   }
 }
@@ -3601,5 +3600,33 @@ header:not(.paper) :focus-visible {
 @media (min-width: 901px) and (max-width: 1100px) {
   .hero .lead p {
     max-width: 35ch;
+  }
+}
+@keyframes shift-in {
+  from {
+    transform: translateY(6px);
+  }
+}
+.registry .cert,
+.registry .cert button,
+.registry .cert span,
+.registry .cert small {
+  background: var(--cream);
+}
+.showcase .caption .links a {
+  min-height: 46px;
+}
+.showcase .project {
+  contain-intrinsic-block-size: auto 800px;
+}
+@media (max-width: 800px) {
+  .showcase > .project {
+    content-visibility: visible;
+  }
+  .showcase .caption .links {
+    gap: 10px;
+  }
+  .showcase .caption .links a {
+    font-size: 13px;
   }
 }
