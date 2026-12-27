@@ -1,6 +1,6 @@
 # Zabeeh Ullah
 
-The production site is https://zabeeh-ullah.netlify.app/. React builds static HTML for the homepage and five case studies. Only the small interaction script runs in the browser.
+The production site is https://zabeeh-ullah.netlify.app/. React builds static HTML for the homepage and five case studies. The interaction script progressively adds motion. Eligible desktop browsers also load an isolated Three.js module after the page loads, while mobile and reduced-motion users can inspect both WebP views.
 
 ## Run locally
 
@@ -19,3 +19,9 @@ Desktop and phone images show current public interfaces, including the SlayYourD
 ## Contact delivery
 
 Netlify runs netlify/functions/contact.mjs at /api/contact. A valid message is stored in the private Netlify Blobs store named portfolio-inquiries under a date and random ID. The handler reads the record back before confirming delivery. Review inquiries through the authenticated Netlify project’s Blobs storage. This does not forward mail. Remove test records and old inquiries when no longer needed. No read endpoint is exposed. The POST route is unavailable on a plain static server.
+
+## ZU Engine
+
+The letter profiles, materials, assembly and rendering are in `frontend/src/engine.js`. After changing geometry, build and serve the static site at port 3100, then run `python3 scripts/render_engine.py` with Playwright and Chromium to refresh the WebP views. Rebuild to copy them into the output. The caps on device pixel ratio, render size and frame rate live in `frontend/src/motion.js`.
+
+[Compare the old and new homepages](design/zu-review/README.md)
