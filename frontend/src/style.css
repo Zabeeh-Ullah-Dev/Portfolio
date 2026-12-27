@@ -1976,10 +1976,323 @@ html.paused,
     min-height: 46px;
   }
 }
-@media(max-width:899px){
-.stage:before{background-image:linear-gradient(#070709 0%,#070709cc 16%,transparent 39%,transparent 63%,#070709),url('/media/skyline.webp')}
+@media (max-width: 899px) {
+  .stage:before {
+    background-image:
+      linear-gradient(
+        #070709 0%,
+        #070709cc 16%,
+        transparent 39%,
+        transparent 63%,
+        #070709
+      ),
+      url("/media/skyline.webp");
+  }
 }
-@media (max-width:1150px){
-.reach .email a{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.reach .email a:focus{width:auto;height:auto;clip-path:none;background:var(--dark);padding:5px;z-index:5}
+@media (max-width: 1150px) {
+  .reach .email a {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .reach .email a:focus {
+    width: auto;
+    height: auto;
+    clip-path: none;
+    background: var(--dark);
+    padding: 5px;
+    z-index: 5;
+  }
+}
+:root {
+  --blue: #183cff;
+  --paper: #f6f5f1;
+}
+header:has(+ main .hero).pale {
+  background: #f6f5f1f5;
+}
+header.pale .bar .btn {
+  background: #121212;
+  color: white;
+}
+header.pale .bar .btn:hover {
+  background: var(--blue);
+}
+.hero {
+  background: var(--paper);
+  color: #101016;
+}
+.editorial {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  min-height: calc(100svh - 147px);
+  position: relative;
+}
+.storyhead {
+  padding: 5vh 0;
+  z-index: 1;
+}
+.available,
+.footline .wrap,
+.footline span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.available {
+  font: 500 13px Inter;
+  letter-spacing: -0.015em;
+}
+.available i {
+  border-radius: 100%;
+  background: #098152;
+  width: 9px;
+  height: 9px;
+  box-shadow: 0 0 0 4px #0c8c5720;
+}
+.storyhead h1 {
+  font: 600 clamp(90px, min(11.8vw, 18svh), 196px)/0.83 Space;
+  letter-spacing: -0.075em;
+  margin: 4vh 0;
+}
+.storyhead h1 span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.08em;
+}
+.storyhead h1 em {
+  color: #1616f3;
+}
+.storyhead h2 {
+  font: 600 clamp(21px, 2.05vw, 35px)/1.12 Space;
+  letter-spacing: -0.045em;
+}
+.storyhead p {
+  font-size: clamp(16px, 1.23vw, 21px);
+  max-width: 37ch;
+  color: #494951;
+  margin: 14px 0 28px;
+}
+.storyhead .reach {
+  color: #3d3d42;
+}
+.storyhead .actions .primary {
+  background: #1717ed;
+  box-shadow: none;
+}
+.storyhead .btn:not(.primary) {
+  border-color: #19192460;
+}
+.storyhead .btn:not(.primary):hover {
+  background: #141416;
+  color: white;
+}
+.storyhead .reach a:hover,
+.storyhead .reach button:hover {
+  color: var(--blue);
+}
+.coverphoto {
+  width: min(100%, 83svh);
+  align-self: end;
+  justify-self: end;
+  position: relative;
+  mix-blend-mode: multiply;
+  animation: revealPhoto 1s var(--ease);
+}
+.coverphoto img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: brightness(1.055);
+}
+.star {
+  width: 11%;
+  fill: #1717ed;
+  position: absolute;
+  top: 8%;
+  left: 5%;
+  animation: spinStar 30s linear infinite;
+}
+@keyframes spinStar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes revealPhoto {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.storyhead > * {
+  animation: enter 0.7s var(--ease) both;
+}
+.storyhead h1 {
+  animation-delay: 0.06s;
+}
+.storyhead h2,
+.storyhead p {
+  animation-delay: 0.12s;
+}
+.storyhead .actions,
+.storyhead .reach {
+  animation-delay: 0.18s;
+}
+.footline {
+  border-top: 1px solid #16161c2e;
+}
+.footline .wrap {
+  height: 68px;
+  justify-content: space-between;
+  font: 500 13px Inter;
+}
+.footline button {
+  color: #1717ed;
+  font-weight: 600;
+}
+.footline button:hover {
+  color: #101016;
+}
+.footline time {
+  margin-right: -8px;
+}
+#studio {
+  background: radial-gradient(ellipse at center, #182562, #090914 67%);
+  width: min(860px, 94vw, 98vh);
+  padding: 16px;
+  overflow: hidden;
+}
+#studio.warm {
+  background: radial-gradient(ellipse at center, #723022, #0e0809 70%);
+}
+#studio form {
+  margin: 0;
+  position: relative;
+  z-index: 3;
+}
+#studio form button {
+  padding: 9px;
+}
+#studio #scene {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  transform: none;
+  margin: -6% 0;
+  aspect-ratio: 1.23;
+}
+#studio .controls {
+  position: relative;
+  z-index: 3;
+  justify-content: center;
+  padding: 12px;
+  font-size: 14px;
+}
+#studio .pin:before {
+  opacity: 0.72;
+}
+.strip {
+  background: #101014;
+  border-bottom: var(--line);
+}
+.strip strong {
+  font-size: clamp(40px, 4vw, 70px);
+}
+.strip a {
+  gap: 8px;
+}
+.strip svg {
+  color: #829eff;
+}
+@media (min-width: 900px) and (max-height: 730px) {
+  .storyhead {
+    padding: 24px 0;
+  }
+  .storyhead h1 {
+    font-size: min(10vw, 16svh);
+    margin: 20px 0;
+  }
+  .storyhead p {
+    margin: 10px 0 18px;
+    font-size: 15px;
+  }
+  .storyhead .reach {
+    margin-top: 18px;
+  }
+  .coverphoto {
+    width: min(100%, 78svh);
+  }
+}
+@media (max-width: 899px) {
+  .editorial {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    text-align: center;
+  }
+  .storyhead {
+    padding: 32px 0 0;
+  }
+  .storyhead h1 {
+    font-size: clamp(54px, 14.2vw, 111px);
+    margin: 22px 0;
+  }
+  .storyhead h1 br {
+    display: none;
+  }
+  .storyhead h1 span {
+    margin-left: 0.16em;
+  }
+  .available {
+    justify-content: center;
+    font-size: 12px;
+  }
+  .storyhead p {
+    margin: 11px auto 18px;
+    font-size: 15px;
+  }
+  .coverphoto {
+    width: min(93%, 460px);
+    align-self: center;
+    margin-top: 6px;
+  }
+  .footline .wrap {
+    height: 60px;
+    font-size: 12px;
+  }
+  .footline span {
+    font-size: 0;
+    gap: 0;
+  }
+  .footline span svg {
+    display: none;
+  }
+  .footline time {
+    font-size: 12px;
+    margin: 0;
+  }
+  .footline span:after {
+    content: " PKT";
+    white-space: pre;
+    font-size: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .storyhead h2 {
+    font-size: 19px;
+  }
+  .storyhead p {
+    font-size: 14px;
+  }
+  .storyhead .reach {
+    gap: 10px;
+  }
 }

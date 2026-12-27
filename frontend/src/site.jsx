@@ -162,32 +162,29 @@ function Hero() {
   return (
     <>
       <section className="hero">
-        <div className="wrap stage">
-          <div className="lead">
-            <div className="intro">
-              <a href="#about" aria-label="About Zabeeh">
-                <img src="/photo.jpg" alt="" width="46" height="46" />
-              </a>
-              <span>
-                <i />
-                Available for freelance work
-              </span>
+        <div className="wrap editorial">
+          <div className="storyhead">
+            <div className="available">
+              <i />
+              Available for freelance projects
             </div>
             <h1 aria-label={d.name}>
-              Zabeeh <br />
-              Ullah<em>.</em>
+              Zabeeh
+              <br />
+              <span>Ullah</span>
+              <em>.</em>
             </h1>
             <h2>Full-stack software engineer</h2>
             <p>
-              I build websites, booking systems and dashboards for businesses,
-              from the first sketch to launch.
+              I help businesses turn ideas into websites, booking tools and
+              dashboards that are easy to use.
             </p>
             <div className="actions">
               <a className="btn primary magnet" href="#contact">
                 Start a project <Out />
               </a>
               <a className="btn" href="#work">
-                Explore my work <ArrowDown />
+                View my work <ArrowDown />
               </a>
             </div>
             <div className="reach">
@@ -196,47 +193,89 @@ function Hero() {
               <Email />
             </div>
           </div>
-          <figure id="scene" aria-label="Interactive 3D studio">
+          <div className="coverphoto">
             <img
-              className="fallback"
-              src="/media/desk.webp"
-              alt="A developer desk with a ZU monitor, laptop, keyboard and desk lamp"
+              width="1254"
+              height="1254"
+              fetchPriority="high"
+              src="/media/orbit.webp"
+              alt="Zabeeh Ullah"
             />
-            {pins.map(([label, id, x, y]) => (
-              <a
-                className="pin"
-                key={id}
-                data-id={id}
-                href={"#" + id}
-                aria-label={label}
-                style={{ left: x + "%", top: y + "%" }}
-              >
-                <span>{label}</span>
-              </a>
-            ))}
-          </figure>
-          <div className="base mono">
-            <a href="#work">
-              <ArrowDown /> Selected work
-            </a>
-            <span className="locale">
-              <MapPin /> Peshawar, PK · <time /> PKT
+            <svg className="star" viewBox="-50 -50 100 100" aria-hidden="true">
+              {Array.from({ length: 6 }, (_, i) => (
+                <rect
+                  key={i}
+                  x="-5"
+                  y="-49"
+                  width="10"
+                  height="98"
+                  transform={"rotate(" + i * 30 + ")"}
+                />
+              ))}
+            </svg>
+          </div>
+        </div>
+        <div className="footline">
+          <div className="wrap">
+            <span>
+              <MapPin />
+              Peshawar, Pakistan <time /> PKT
             </span>
-            <div className="controls">
-              <button
-                id="light"
-                aria-pressed="false"
-                aria-label="Warm studio lighting"
+            <button id="studioOpen" aria-haspopup="dialog">
+              <svg
+                viewBox="0 0 24 24"
+                width="21"
+                height="21"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
               >
-                <span aria-hidden="true">☼</span> Lighting
-              </button>
-              <button id="tour" aria-pressed="false">
-                <Plus /> Explore the desk
-              </button>
-            </div>
+                <path d="M12 2 22 7v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10" />
+              </svg>
+              Explore my 3D studio <Out />
+            </button>
           </div>
         </div>
       </section>
+      <dialog id="studio" aria-label="Zabeeh’s 3D studio">
+        <form method="dialog">
+          <button aria-label="Close studio">
+            <X />
+          </button>
+        </form>
+        <figure id="scene" aria-label="Interactive 3D studio">
+          <img
+            className="fallback"
+            loading="lazy"
+            src="/media/desk.webp"
+            alt="A developer desk with a ZU monitor, laptop, keyboard and desk lamp"
+          />
+          {pins.map(([label, id, x, y]) => (
+            <a
+              className="pin"
+              key={id}
+              data-id={id}
+              href={"#" + id}
+              aria-label={label}
+              style={{ left: x + "%", top: y + "%" }}
+            >
+              <span>{label}</span>
+            </a>
+          ))}
+        </figure>
+        <div className="controls">
+          <button
+            id="light"
+            aria-pressed="false"
+            aria-label="Warm studio lighting"
+          >
+            <span aria-hidden="true">☼</span> Lighting
+          </button>
+          <button id="tour" aria-pressed="false">
+            <Plus /> Explore the desk
+          </button>
+        </div>
+      </dialog>
       <dialog id="lab" aria-label="Interactive code lab">
         <form method="dialog">
           <button aria-label="Close">
@@ -1237,7 +1276,10 @@ for (const p of [null, ...projects]) {
         <meta property="og:description" content={desc} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
-        <meta property="og:image" content={d.domain + "/preview.jpg"} />
+        <meta
+          property="og:image"
+          content={d.domain + (p ? p.image : "/media/orbit.webp")}
+        />
         <link
           rel="preload"
           as="font"
@@ -1255,7 +1297,7 @@ for (const p of [null, ...projects]) {
         {!p && (
           <link
             rel="preload"
-            href="/media/skyline.webp"
+            href="/media/orbit.webp"
             as="image"
             fetchPriority="high"
           />

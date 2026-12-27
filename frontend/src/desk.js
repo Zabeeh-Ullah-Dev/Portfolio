@@ -367,6 +367,7 @@ function request() {
 function resize() {
   const w = stage.clientWidth,
     h = stage.clientHeight;
+  if (!w || !h) return;
   cam.aspect = w / h;
   cam.fov = (2 * Math.atan(4.96 / cam.aspect / 12) * 180) / pi;
   cam.updateProjectionMatrix();
@@ -405,7 +406,7 @@ window.addEventListener(
   "scroll",
   () => {
     if (still()) return;
-    target = innerWidth > 899 ? Math.min(1, scrollY / (innerHeight * 0.41)) : 0;
+    target = 0;
     request();
   },
   { passive: true },
@@ -420,6 +421,16 @@ function changeLighting(on) {
 }
 stage.addEventListener("lighting", (e) => changeLighting(e.detail));
 if (stage.closest(".warm")) changeLighting(true);
+stage.addEventListener("pointerover", (e) => {
+  if (e.target.closest('[data-id="work"]') && !still()) {
+    target = 0.24;
+    request();
+  }
+});
+stage.addEventListener("pointerout", () => {
+  target = 0;
+  request();
+});
 const ray = new T.Raycaster();
 function hit(e) {
   const b = stage.getBoundingClientRect();

@@ -301,7 +301,7 @@ if (stage) {
     step.textContent = i === 4 ? "Reset" : "Next step";
   };
   $("#light").onclick = () => {
-    const on = $(".hero").classList.toggle("warm");
+    const on = $("#studio").classList.toggle("warm");
     $("#light").setAttribute("aria-pressed", String(on));
     $(".fallback").src = on ? "/media/evening.webp" : "/media/desk.webp";
     stage.dispatchEvent(new CustomEvent("lighting", { detail: on }));
@@ -403,20 +403,6 @@ if (stage) {
         output.append(a);
       }
     };
-  if (!still() && !location.hash) {
-    try {
-      if (!sessionStorage.intro) {
-        sessionStorage.intro = "1";
-        $("header img").classList.add("arrive");
-        for (const ev of ["keydown", "pointerdown", "wheel"])
-          window.addEventListener(
-            ev,
-            () => $("header img").classList.remove("arrive"),
-            { once: true },
-          );
-      }
-    } catch {}
-  }
   const sections = all("main section[id]").filter((el) =>
     $('#nav a[href="/#' + el.id + '"]'),
   );
@@ -434,7 +420,7 @@ if (stage) {
     );
     $("header").classList.toggle(
       "pale",
-      ["#about", "#expertise", "#credentials"].some((sel) => {
+      [".hero", "#about", "#expertise", "#credentials"].some((sel) => {
         const b = $(sel).getBoundingClientRect();
         return b.top < 85 && b.bottom > 85;
       }),
@@ -442,12 +428,18 @@ if (stage) {
   };
   window.addEventListener("scroll", scroll, { passive: true });
   scroll();
-  if (
-    !still() &&
-    !navigator.connection?.saveData &&
-    "WebGL2RenderingContext" in window
-  )
-    import("/desk.js").catch(() => stage.classList.add("static"));
+  const studio = $("#studio");
+  $("#studioOpen").onclick = () => {
+    studio.showModal();
+    if (
+      !still() &&
+      !navigator.connection?.saveData &&
+      "WebGL2RenderingContext" in window
+    )
+      import("/desk.js").catch(() => stage.classList.add("static"));
+  };
+  for (const pin of all(".pin"))
+    pin.addEventListener("click", () => studio.close(), true);
 }
 for (const img of all(".case .cover,.built img")) {
   const show = () => {
