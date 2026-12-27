@@ -172,28 +172,7 @@ function startChapters() {
   }
 }
 const proof = $(".strip");
-if (proof) {
-  if ("IntersectionObserver" in window && !location.hash) {
-    const upcoming = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          upcoming.disconnect();
-          startChapters();
-        }
-      },
-      { rootMargin: "0px 0px 120px" },
-    );
-    upcoming.observe(proof);
-    window.addEventListener(
-      "scroll",
-      () => {
-        upcoming.disconnect();
-        startChapters();
-      },
-      { once: true, passive: true },
-    );
-  } else startChapters();
-}
+if (proof) startChapters();
 const gallery = $(".showcase");
 if (gallery) {
   const ruler = $(".ruler span"),
@@ -320,6 +299,12 @@ if (stage) {
       $("output").textContent = total + " + " + n + " → sum = " + (total += n);
     }
     step.textContent = i === 4 ? "Reset" : "Next step";
+  };
+  $("#light").onclick = () => {
+    const on = $(".hero").classList.toggle("warm");
+    $("#light").setAttribute("aria-pressed", String(on));
+    $(".fallback").src = on ? "/media/evening.webp" : "/media/desk.webp";
+    stage.dispatchEvent(new CustomEvent("lighting", { detail: on }));
   };
   $("#tour").onclick = (e) => {
     const mode = stage.classList.toggle("reveal");

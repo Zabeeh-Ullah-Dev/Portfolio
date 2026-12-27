@@ -25,9 +25,9 @@ def check(browser, width, motion):
         expect(loc("nav a").first).to_be_focused()
         page.keyboard.press("Escape")
         expect(loc("#menu")).to_be_focused()
-    expect(loc(".hero .actions a").last).to_have_attribute("href",data["cv"])
+    expect(loc(".hero .reach .cv")).to_have_attribute("href",data["cv"])
     expect(loc(".hero [data-copy]")).to_be_visible()
-    loc(".hero .actions a").first.click()
+    loc(".hero .actions a").last.click()
     expect(loc("#work h2")).to_be_in_viewport()
     loc(".shot").first.focus()
     page.keyboard.press("Tab")
@@ -43,6 +43,7 @@ def check(browser, width, motion):
             expect(card.get_by_text("Live Demo")).to_have_attribute("href",p["link"])
         else:
             expect(card.get_by_text("Live Demo")).to_have_count(0)
+    loc(".catalog summary").click()
     for btn in loc("[data-index]").all():
         btn.click()
         loc("dialog[open] img").evaluate("img=>img.decode()")

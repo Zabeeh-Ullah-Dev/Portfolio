@@ -124,7 +124,7 @@ function Header() {
             <img src="/zu.svg" width="62" height="38" alt="ZU" />
           </a>
           <nav id="nav">
-            {["Work", "Open Source", "About", "Expertise", "Services"].map(
+            {["Work", "Services", "Open Source", "About", "Expertise"].map(
               (n) => (
                 <a key={n} href={"/#" + n.toLowerCase().replace(" ", "-")}>
                   {n}
@@ -164,31 +164,35 @@ function Hero() {
       <section className="hero">
         <div className="wrap stage">
           <div className="lead">
-            <div className="mono intro">
-              <i /> Based in Pakistan · Working worldwide
+            <div className="intro">
+              <a href="#about" aria-label="About Zabeeh">
+                <img src="/photo.jpg" alt="" width="46" height="46" />
+              </a>
+              <span>
+                <i />
+                Available for freelance work
+              </span>
             </div>
             <h1 aria-label={d.name}>
-              ZABEEH
-              <br />
-              ULLAH<em>.</em>
+              Zabeeh <br />
+              Ullah<em>.</em>
             </h1>
-            <h2>
-              Software Engineer &amp;
-              <br />
-              Full-Stack MERN Developer
-            </h2>
+            <h2>Full-stack software engineer</h2>
             <p>
-              I build digital products that solve real problems, from the first
-              interface to the final API.
+              I build websites, booking systems and dashboards for businesses,
+              from the first sketch to launch.
             </p>
             <div className="actions">
-              <a className="btn primary magnet" href="#work">
+              <a className="btn primary magnet" href="#contact">
+                Start a project <Out />
+              </a>
+              <a className="btn" href="#work">
                 Explore my work <ArrowDown />
               </a>
-              <CV button />
             </div>
             <div className="reach">
               <Social mini />
+              <CV />
               <Email />
             </div>
           </div>
@@ -213,11 +217,23 @@ function Hero() {
           </figure>
           <div className="base mono">
             <a href="#work">
-              <ArrowDown /> Scroll to explore
+              <ArrowDown /> Selected work
             </a>
-            <button id="tour" aria-pressed="false">
-              <Plus /> Explore the desk
-            </button>
+            <span className="locale">
+              <MapPin /> Peshawar, PK · <time /> PKT
+            </span>
+            <div className="controls">
+              <button
+                id="light"
+                aria-pressed="false"
+                aria-label="Warm studio lighting"
+              >
+                <span aria-hidden="true">☼</span> Lighting
+              </button>
+              <button id="tour" aria-pressed="false">
+                <Plus /> Explore the desk
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -255,7 +271,7 @@ function Proof() {
         {[
           [merged, "Merged PRs", d.search, "Curated " + date(d.asOf)],
           [cgpa, "CGPA", "#education", "Out of 4.00"],
-          [projects.length, "Shipped projects", "#work", "View selected work"],
+          [projects.length, "Featured projects", "#work", "View selected work"],
           [
             credentials.length,
             "Credentials",
@@ -356,6 +372,7 @@ function Feature({ p, index }) {
         </h3>
         <p>{p.summary}</p>
         <small>{p.role}</small>
+        <p className="state">{p.status}</p>
         <Tags p={p} />
         <Links p={p} />
       </div>
@@ -390,7 +407,7 @@ function Open() {
   return (
     <section id="open-source">
       <div className="chapter wrap">
-        <Marker n="02" label="Source" />
+        <Marker n="03" label="Source" />
         <div className="chapterBody">
           <div className="rule mono">Open source / {date(d.asOf)}</div>
           <div className="sourceLead">
@@ -403,17 +420,22 @@ function Open() {
             </Link>
             <div>
               <h2>
-                Beyond my own code<em>.</em>
+                Open source<em>.</em>
               </h2>
               <p>
-                Curated pull requests merged into other people’s repositories as
-                of {date(d.asOf)}.
+                Pull requests merged into other developers’ repositories as of{" "}
+                {date(d.asOf)}.
               </p>
               <Link href={d.search}>
                 See merged PRs on GitHub <Out />
               </Link>
             </div>
           </div>
+          <p className="context">
+            Recent fixes include clearer warnings when services get skipped and
+            safer handling of invalid commands. Select a change to read the
+            discussion and code.
+          </p>
           <div className="mergesGrid">
             {featured.map((r) => (
               <Link key={r.link} href={r.link} className="change">
@@ -601,7 +623,7 @@ function About() {
   return (
     <>
       <section className="chapter wrap" id="about">
-        <Marker n="03" label="About" />
+        <Marker n="04" label="About" />
         <div className="chapterBody">
           <div className="portraitStory">
             <figure className="portrait">
@@ -651,7 +673,7 @@ function About() {
         </div>
       </section>
       <section className="chapter wrap" id="expertise">
-        <Marker n="04" label="Skills" />
+        <Marker n="05" label="Skills" />
         <div className="chapterBody">
           <div className="rule mono">Technical skills</div>
           <h2>
@@ -749,13 +771,16 @@ function Services() {
     <>
       <section id="services" className="wash">
         <div className="chapter wrap">
-          <Marker n="05" label="Services" />
+          <Marker n="01" label="Services" />
           <div className="chapterBody">
             <div className="rule mono">Services</div>
             <h2>
               How I can help<em>.</em>
             </h2>
-            <p>Typical timelines depend on scope.</p>
+            <p>
+              These are estimates. We’ll agree on scope and timing before work
+              begins.
+            </p>
             <div className="offers">
               {services.map(([name, duration], i) => (
                 <article key={name}>
@@ -798,35 +823,78 @@ function Services() {
           </div>
         </div>
       </section>
+      <section className="wrap process">
+        <h2>
+          How we’ll work together<em>.</em>
+        </h2>
+        <div>
+          {[
+            [
+              "Scope",
+              "We agree on the audience, key features, budget and launch date.",
+            ],
+            [
+              "Design",
+              "You review a first screen and the main user journey before development.",
+            ],
+            [
+              "Build",
+              "I share a working preview so you can try the features and give feedback.",
+            ],
+            [
+              "Launch",
+              "We test the main flows on mobile and desktop, then review deployment and handover.",
+            ],
+          ].map(([title, desc], i) => (
+            <article key={title}>
+              <span className="mono">0{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{desc}</p>
+            </article>
+          ))}
+        </div>
+        <a className="btn primary" href="#contact">
+          Tell me about your project <Out />
+        </a>
+      </section>
+    </>
+  );
+}
+function Credentials() {
+  return (
+    <>
       <section className="chapter wrap" id="credentials">
         <Marker n="06" label="Study" />
         <div className="chapterBody">
           <div className="rule mono">Certifications / {credentials.length}</div>
           <h2>
-            Learning never stops<em>.</em>
+            Credentials<em>.</em>
           </h2>
-          <div className="registry">
-            {credentials.map((c, i) => (
-              <div className="cert" key={c.title}>
-                <button
-                  data-index={i}
-                  data-src={c.image}
-                  data-issuer={c.issuer}
-                  aria-haspopup="dialog"
-                >
-                  <img loading="lazy" src={c.image} alt="" />
-                  <span>{c.title}</span>
-                  <small>{c.date}</small>
-                  <Plus />
-                </button>
-                {c.link && (
-                  <Link aria-label={"Verify " + c.title} href={c.link}>
-                    <ExternalLink />
-                  </Link>
-                )}
-              </div>
-            ))}
-          </div>
+          <details className="catalog">
+            <summary>Browse all {credentials.length} certificates</summary>
+            <div className="registry">
+              {credentials.map((c, i) => (
+                <div className="cert" key={c.title}>
+                  <button
+                    data-index={i}
+                    data-src={c.image}
+                    data-issuer={c.issuer}
+                    aria-haspopup="dialog"
+                  >
+                    <img loading="lazy" src={c.image} alt="" />
+                    <span>{c.title}</span>
+                    <small>{c.date}</small>
+                    <Plus />
+                  </button>
+                  {c.link && (
+                    <Link aria-label={"Verify " + c.title} href={c.link}>
+                      <ExternalLink />
+                    </Link>
+                  )}
+                </div>
+              ))}
+            </div>
+          </details>
           <dialog id="certificate" aria-label="Credential preview">
             <form method="dialog">
               <button aria-label="Close certificate">
@@ -859,11 +927,14 @@ function Contact() {
           <div className="contactGrid">
             <div className="invitation">
               <h2>
-                Have an idea?
+                Let’s talk about
                 <br />
-                Let’s make it real<em>.</em>
+                your project<em>.</em>
               </h2>
-              <p>Available for remote internships and freelance projects</p>
+              <p>
+                Tell me what you need, who it’s for and when you’d like to
+                launch. I’m also open to remote internships.
+              </p>
               <Email />
               <Social />
               <div className="mono">
@@ -1046,6 +1117,9 @@ function Study({ p }) {
           <Links p={p} study />
         </div>
       </div>
+      <a className="btn primary similar" href="/#contact">
+        Discuss a similar project <Out />
+      </a>
       <a className="next" href={path(next)}>
         Next project{" "}
         <strong>
@@ -1181,7 +1255,7 @@ for (const p of [null, ...projects]) {
         {!p && (
           <link
             rel="preload"
-            href="/media/desk.webp"
+            href="/media/skyline.webp"
             as="image"
             fetchPriority="high"
           />
@@ -1201,11 +1275,12 @@ for (const p of [null, ...projects]) {
           ) : (
             <>
               <Hero />
-              <Work />
               <Proof />
+              <Work />
+              <Services />
               <Open />
               <About />
-              <Services />
+              <Credentials />
               <Contact />
             </>
           )}

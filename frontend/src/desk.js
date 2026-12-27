@@ -74,9 +74,9 @@ const key = add(
 key.castShadow = true;
 key.shadow.mapSize.set(1024, 1024);
 key.shadow.normalBias = 0.009;
-lamp(warm ? 0xff640a : 0x144bff, 48, -2, 2, -2.1);
-lamp(warm ? 0xfc7744 : 0x185aff, 34, 3, 1, -1.6);
-lamp(warm ? 0xffb355 : 0x628aff, 6, 0, 1.25, -0.28);
+const backlight = lamp(warm ? 0xff640a : 0x144bff, 48, -2, 2, -2.1);
+const side = lamp(warm ? 0xfc7744 : 0x185aff, 34, 3, 1, -1.6);
+const glow = lamp(warm ? 0xffb355 : 0x628aff, 6, 0, 1.25, -0.28);
 lamp(0xffdb94, 7, 2.85, 2.15, 0);
 const svgText = await (await fetch("/zu.svg")).text();
 const logo = new Image();
@@ -149,7 +149,10 @@ const screen = group(desk, 0.1, 1.86, -1.08);
 box(screen, edge, 0, 0, -0.05, 4.45, 2.42, 0.17, 0.08);
 box(screen, black, 0, 0, 0.036, 4.44, 2.4, 0.037);
 monitor(screen, face, 4.33, 2.28, 0.058);
-const first = new T.TextureLoader().load("/media/0.webp", requestRender);
+const first = new T.TextureLoader().load(
+  "/workshots/slayyourday.webp",
+  requestRender,
+);
 function requestRender() {
   request();
 }
@@ -407,6 +410,16 @@ window.addEventListener(
   },
   { passive: true },
 );
+function changeLighting(on) {
+  backlight.color.setHex(on ? 0xff640a : 0x144bff);
+  side.color.setHex(on ? 0xfc7744 : 0x185aff);
+  glow.color.setHex(on ? 0xffb355 : 0x628aff);
+  key.color.setHex(on ? 0xffbe82 : 0xd2e2ff);
+  neon.color.setHex(on ? 0xff8833 : 0x337aff);
+  request();
+}
+stage.addEventListener("lighting", (e) => changeLighting(e.detail));
+if (stage.closest(".warm")) changeLighting(true);
 const ray = new T.Raycaster();
 function hit(e) {
   const b = stage.getBoundingClientRect();

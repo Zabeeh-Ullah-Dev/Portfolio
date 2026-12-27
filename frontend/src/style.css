@@ -1659,3 +1659,327 @@ html.paused,
     min-height: 44px;
   }
 }
+.hero {
+  background: #070709;
+}
+.stage:before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  pointer-events: none;
+  background:
+    linear-gradient(to top, #080909 0%, transparent 24%),
+    linear-gradient(
+      90deg,
+      #080909 0%,
+      #080909ed 29%,
+      #080909a8 43%,
+      transparent 66%
+    ),
+    url("/media/skyline.webp") center / 100% 100% no-repeat;
+  transition: filter 0.65s;
+}
+.warm .stage:before {
+  filter: sepia(0.76) saturate(1.65);
+}
+.stage:after {
+  position: absolute;
+  content: "";
+  right: -2%;
+  bottom: 11%;
+  width: 51%;
+  height: 12%;
+  background: radial-gradient(ellipse, #000, transparent 69%);
+  pointer-events: none;
+}
+#scene {
+  z-index: 1;
+  top: 54%;
+  right: -5%;
+  width: min(65%, 109vh);
+}
+.lead {
+  z-index: 2;
+}
+.lead h1 {
+  font-size: clamp(84px, min(10.7vw, 16vh), 168px);
+  line-height: 0.87;
+  margin: 24px 0;
+  letter-spacing: -0.059em;
+  font-weight: 600;
+}
+.lead h1 em {
+  color: #5487ff;
+}
+.lead h2 {
+  letter-spacing: -0.025em;
+  font-weight: 550;
+  font-size: clamp(22px, 2vw, 34px);
+}
+.lead p {
+  font-size: clamp(16px, 1.2vw, 20px);
+  color: #c4c6d0;
+  max-width: 38ch;
+  margin: 14px 0 24px;
+}
+.intro {
+  font: 500 13px Inter;
+  letter-spacing: 0;
+  color: #eee;
+  gap: 14px;
+}
+.intro span,
+.controls,
+.locale {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.intro img {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #c4c6d080;
+  filter: grayscale(1);
+}
+.reach {
+  gap: 15px;
+}
+.reach .email {
+  padding-left: 14px;
+}
+.actions .primary {
+  background: linear-gradient(125deg, #366cff, #1746e5);
+  box-shadow:
+    0 8px 35px #1d4fff40,
+    inset 0 1px 0 #ffffff40;
+  color: white;
+}
+.actions .primary:hover {
+  filter: brightness(1.18);
+}
+.base {
+  color: #dadde6;
+  font-size: 12px;
+}
+.controls {
+  gap: 22px;
+}
+#light span {
+  font: 24px/1 Inter;
+}
+#light[aria-pressed="true"] {
+  color: #ffc080;
+}
+.pin:before {
+  opacity: 0.08;
+  transition: opacity 0.25s;
+}
+#scene:hover .pin:before,
+.pin:focus-visible:before,
+#scene.reveal .pin:before {
+  opacity: 1;
+}
+@media (pointer: coarse) {
+  .pin:before {
+    opacity: 0.8;
+  }
+}
+.app {
+  width: 58%;
+  border-radius: 10px;
+}
+.state {
+  color: #c3c9d9;
+  font-size: 14px;
+  margin: 5px 0;
+}
+.context {
+  margin: 32px 0 15px auto;
+}
+.process {
+  padding: 0 0 90px;
+}
+.process h2 {
+  font-size: clamp(40px, 5vw, 80px);
+}
+.process > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 44px 0;
+}
+.process article {
+  border-top: var(--line);
+  padding-top: 20px;
+}
+.process .mono {
+  color: #97b5ff;
+  font-size: 14px;
+}
+.process h3 {
+  margin: 15px 0;
+}
+.catalog summary {
+  font-size: 20px;
+  border-block: var(--line);
+  padding: 20px 0;
+  margin-bottom: 28px;
+  display: list-item;
+}
+.similar {
+  margin-bottom: 36px;
+}
+#contact .evening {
+  display: none;
+}
+#contact {
+  background:
+    radial-gradient(ellipse at 8% 70%, #14245d, transparent 54%), #070709;
+}
+#inquiry {
+  margin-top: 0;
+}
+#contact .social {
+  gap: 18px;
+}
+#contact .social a:last-child {
+  color: #aceda7;
+}
+.pointer.active {
+  display: none;
+}
+@media (min-width: 900px) and (max-height: 779px) {
+  .stage {
+    min-height: max(535px, calc(100svh - 78px));
+    padding: 20px 0 60px;
+  }
+  .lead h1 {
+    font-size: min(9vw, 14vh);
+    margin: 14px 0;
+  }
+  .lead p {
+    font-size: 15px;
+    margin: 10px 0 18px;
+  }
+  .intro img {
+    width: 34px;
+    height: 34px;
+  }
+  .reach {
+    margin-top: 18px;
+  }
+  .base {
+    height: 46px;
+  }
+  #scene {
+    top: 49%;
+    width: min(64%, 111vh);
+  }
+}
+@media (max-width: 1150px) {
+  .reach .email a {
+    display: none;
+  }
+  .reach .email {
+    padding-left: 0;
+    border: 0;
+  }
+  .reach .email button {
+    padding: 6px;
+  }
+  .reach .email button:before {
+    content: "Copy email";
+  }
+}
+@media (max-width: 899px) {
+  .stage:before {
+    inset: auto calc(50% - 50vw) 45px;
+    height: min(100vw, 610px);
+    background:
+      linear-gradient(#070709, transparent 32%, transparent 63%, #070709),
+      url("/media/skyline.webp") right 12% top / 190% 100% no-repeat;
+  }
+  .stage {
+    padding-top: 30px;
+  }
+  .lead {
+    width: 100%;
+  }
+  .lead h1 {
+    font-size: clamp(54px, 14vw, 114px);
+    margin: 18px 0;
+  }
+  .lead h1 br {
+    display: none;
+  }
+  .lead h1 br + em {
+    margin: 0;
+  }
+  .lead h2 {
+    font-size: clamp(19px, 4.8vw, 26px);
+  }
+  .lead p {
+    font-size: 15px;
+    margin: 11px auto 18px;
+  }
+  #scene {
+    width: min(110%, 690px);
+    top: auto;
+    right: auto;
+    margin: 2% 0 -3%;
+  }
+  .intro img {
+    width: 38px;
+    height: 38px;
+  }
+  .locale {
+    display: none;
+  }
+  .base,
+  .base button {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .controls {
+    gap: 12px;
+  }
+  .base > a {
+    font-size: 0;
+  }
+  .base > a svg {
+    font-size: 18px;
+  }
+  .process > div {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stage:after {
+    display: none;
+  }
+}
+@media (max-width: 550px) {
+  .process > div {
+    grid-template-columns: 1fr;
+  }
+  .lead h1 {
+    font-size: 15vw;
+  }
+  .reach {
+    font-size: 12px;
+  }
+  .app {
+    width: 64%;
+  }
+  .intro {
+    font-size: 12px;
+  }
+  .lead .actions .btn {
+    min-height: 46px;
+  }
+}
+@media(max-width:899px){
+.stage:before{background-image:linear-gradient(#070709 0%,#070709cc 16%,transparent 39%,transparent 63%,#070709),url('/media/skyline.webp')}
+}
+@media (max-width:1150px){
+.reach .email a{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.reach .email a:focus{width:auto;height:auto;clip-path:none;background:var(--dark);padding:5px;z-index:5}
+}
