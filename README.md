@@ -1,6 +1,6 @@
 # Zabeeh Ullah
 
-The production site is https://zabeeh-ullah.netlify.app/. React builds static HTML for the homepage and five case studies. Only the small interaction script runs in the browser.
+The production site is https://zabeeh-ullah.netlify.app/. React builds static HTML for the homepage and five case studies. Eligible desktops lazily load one Three.js studio after the page loads. Mobile, reduced-motion and no-WebGL browsers use matching WebP stills.
 
 ## Run locally
 
@@ -19,3 +19,7 @@ Desktop and phone images show current public interfaces, including the SlayYourD
 ## Contact delivery
 
 Netlify runs netlify/functions/contact.mjs at /api/contact. A valid message is stored in the private Netlify Blobs store named portfolio-inquiries under a date and random ID. The handler reads the record back before confirming delivery. Review inquiries through the authenticated Netlify project’s Blobs storage. This does not forward mail. Remove test records and old inquiries when no longer needed. No read endpoint is exposed. The POST route is unavailable on a plain static server.
+
+## Digital Atelier
+
+The live logo and portrait are the original files in `frontend/public/zu.svg` and `frontend/public/photo.jpg`. To update the layered arch, lighting or screen placements, edit `frontend/src/atelier.js`. Build and serve the static site as above. With Playwright and Chromium installed, run `python3 scripts/render_atelier.py` from the repository root and rebuild. The two fallback images come from the same camera and geometry.
