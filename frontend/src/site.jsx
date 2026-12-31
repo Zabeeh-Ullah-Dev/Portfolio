@@ -21,6 +21,7 @@ import {
   Check,
 } from "lucide-react";
 import { linkedin } from "./identity.js";
+import archive from "./merges.json";
 import d from "../../backend/seed.json";
 
 const {
@@ -188,12 +189,69 @@ function Hero() {
               </text>
             </svg>
           </h1>
-          <img
-            className="model"
-            src="/media/editorial.webp"
-            fetchPriority="high"
-            alt="Zabeeh Ullah"
-          />
+          <div className="model" data-look="1">
+            <img
+              src="/media/editorial.webp"
+              alt="Zabeeh Ullah"
+              fetchPriority="high"
+            />
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 500 750.73"
+              preserveAspectRatio="xMidYMax meet"
+              className="glasses"
+            >
+              <g className="pixel">
+                <path
+                  d="M181 81h134v10h-8v12h-7v9h-39v-8h-6V93h-15v10h-6v9h-37v-8h-7V91h-9Z"
+                  fill="#080808"
+                />
+                <path
+                  d="M198 87l15 15m-3-15 15 15m40-15 15 15m-3-15 15 15"
+                  stroke="white"
+                  strokeWidth="5"
+                />
+              </g>
+            </svg>
+          </div>
+          <button
+            id="styleMe"
+            aria-label="Black sunglasses"
+            aria-pressed="true"
+          >
+            <svg aria-hidden="true" viewBox="0 0 100 100">
+              <circle
+                cx="50"
+                cy="50"
+                r="46"
+                fill="var(--pop)"
+                stroke="currentColor"
+                strokeWidth="3"
+              />
+              <g fill="currentColor" className="eyes">
+                <ellipse cx="36" cy="39" rx="5" ry="11" />
+                <ellipse cx="64" cy="39" rx="5" ry="11" />
+              </g>
+              <path
+                d="M22 56C33 84 67 84 78 56M16 59l11-6m46 0 11 6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+            </svg>
+            <span>Shades off</span>
+          </button>
+          <span className="lookStatus" role="status"></span>
+          <svg className="spark" viewBox="0 0 110 105" aria-hidden="true">
+            <path
+              d="M40 4Q44 53 77 55Q44 60 40 101Q36 60 4 55Q36 53 40 4ZM85 1Q88 25 108 28Q88 30 85 53Q82 30 64 28Q82 25 85 1Z"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinejoin="round"
+              fill="var(--flash)"
+            />
+          </svg>
           <div className="byline">
             <h2>
               Full-stack
@@ -353,6 +411,9 @@ function Work() {
         <h2>
           Selected work<em>.</em>
         </h2>
+        <button className="shuffle" type="button">
+          <span aria-hidden="true">⚄</span> Surprise me
+        </button>
         <div className="picker" role="group" aria-label="Choose project">
           <button aria-label="Previous project" data-step="-1">
             ←
@@ -384,7 +445,7 @@ function Work() {
   );
 }
 function Open() {
-  const names = [...new Set([...featured.map(repo), "Base UI", "Recharts"])];
+  const names = [...new Set(archive.map(repo))];
   return (
     <section id="open-source">
       <div className="chapter wrap">
@@ -395,7 +456,7 @@ function Open() {
             <Link
               href={d.search}
               className="giant"
-              aria-label={merged + " curated merged pull requests on GitHub"}
+              aria-label={merged + " merged pull requests on GitHub"}
             >
               <span data-count="">{merged}</span>
             </Link>
@@ -404,8 +465,8 @@ function Open() {
                 Open source<em>.</em>
               </h2>
               <p>
-                Pull requests merged into other developers’ repositories as of{" "}
-                {date(d.asOf)}.
+                Pull requests merged across {names.length} external repositories
+                as of {date(d.asOf)}.
               </p>
               <Link href={d.search}>
                 See merged PRs on GitHub <Out />
@@ -413,9 +474,8 @@ function Open() {
             </div>
           </div>
           <p className="context">
-            Recent fixes include clearer warnings when services get skipped and
-            safer handling of invalid commands. Select a change to read the
-            discussion and code.
+            My latest fixes help developers spot an unknown stack name earlier
+            and find the right installation command.
           </p>
           <div className="mergesGrid">
             {featured.map((r) => (
@@ -447,6 +507,40 @@ function Open() {
               </Link>
             ))}
           </div>
+          <details className="archive">
+            <summary>
+              Browse all {archive.length} merged PRs <Plus />
+            </summary>
+            <div className="filters">
+              <input
+                type="search"
+                id="searchPR"
+                aria-label="Search merged pull requests"
+                placeholder="Search by title or PR number"
+              />
+              <select id="repoFilter" aria-label="Filter by repository">
+                <option value="">All repositories</option>
+                {names.sort().map((n) => (
+                  <option key={n}>{n}</option>
+                ))}
+              </select>
+              <span id="resultCount" role="status">
+                {archive.length} matches
+              </span>
+            </div>
+            <div className="history">
+              {archive.map((r) => (
+                <Link key={r.link} data-repository={repo(r)} href={r.link}>
+                  <small>
+                    {repo(r)} #{prNum(r)}
+                  </small>
+                  <span>{r.title}</span>
+                  <small>{date(r.date)}</small>
+                  <Out />
+                </Link>
+              ))}
+            </div>
+          </details>
         </div>
       </div>
       <div className="marquee" aria-hidden="true">
@@ -679,7 +773,13 @@ function About() {
                       }[t] || t.toLowerCase(),
                     file = "node_modules/simple-icons/icons/" + id + ".svg";
                   return (
-                    <button key={t} aria-pressed="false" data-tool={i}>
+                    <button
+                      key={t}
+                      aria-pressed="false"
+                      data-tool={i}
+                      data-example={evidence[i][1]}
+                      data-url={path(projects[evidence[i][0]])}
+                    >
                       {fs.existsSync(file) && (
                         <span
                           aria-hidden="true"
@@ -1296,7 +1396,7 @@ for (const p of [null, ...projects]) {
       : d.intro +
         " " +
         merged +
-        " curated merged pull requests as of " +
+        " merged pull requests as of " +
         date(d.asOf) +
         ".";
   urls.push(canonical);

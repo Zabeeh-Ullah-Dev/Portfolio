@@ -1,0 +1,512 @@
+[
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1585",
+    "title": "fix(cli): validate unknown stacks before Docker host checks",
+    "date": "2026-12-31T17:57:29Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1584",
+    "title": "Match local install hints to the generated service command (#1576)",
+    "date": "2026-12-31T16:24:42Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1583",
+    "title": "fix(export): clarify compose no-service suggestions",
+    "date": "2026-12-31T16:24:31Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1519",
+    "title": "fix(cli): report demo and starter usage errors (#1498)",
+    "date": "2026-12-31T01:35:37Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1522",
+    "title": "feat(completion): suggest known positional values",
+    "date": "2026-12-30T11:52:01Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1516",
+    "title": "fix(cli): validate generated Java worker poll interval",
+    "date": "2026-12-30T00:09:47Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1518",
+    "title": "fix(resource): list all framework-capable types in refusal (#1497)",
+    "date": "2026-12-30T00:02:33Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1520",
+    "title": "fix(cli): reject conflicting or missing demo template values",
+    "date": "2026-12-30T00:02:29Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1517",
+    "title": "fix(completion): complete partially typed Bash words",
+    "date": "2026-12-30T00:02:25Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1521",
+    "title": "fix(cli): preserve the Docker install retry directory",
+    "date": "2026-12-30T00:02:21Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/code/pull/759",
+    "title": "docs: add the Flisk Code contributor guide",
+    "date": "2026-12-29T22:13:45Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/code/pull/760",
+    "title": "chore(github): add issue forms and pull request template",
+    "date": "2026-12-29T22:13:18Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/browser/pull/318",
+    "title": "fix(reader): preserve ordered list numbering in Markdown",
+    "date": "2026-12-28T14:04:27Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/browser/pull/315",
+    "title": "fix(reader): preserve descriptive image Markdown",
+    "date": "2026-12-28T13:44:44Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/chat/pull/1250",
+    "title": "fix(classic): preserve completed answer chip contrast",
+    "date": "2026-12-28T13:29:28Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/browser/pull/317",
+    "title": "fix(reader): separate definition and disclosure blocks",
+    "date": "2026-12-28T13:27:50Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/chat/pull/1249",
+    "title": "test(voice): make Ava hedge coverage deterministic",
+    "date": "2026-12-28T13:25:57Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/browser/pull/319",
+    "title": "i18n(es): complete Spanish interface catalog",
+    "date": "2026-12-28T13:22:27Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/browser/pull/316",
+    "title": "fix(reader): decode HTML entities once in Markdown",
+    "date": "2026-12-28T13:11:57Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-erp-system/pull/70",
+    "title": "chore: add repository EditorConfig",
+    "date": "2026-12-28T13:04:23Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/founder/pull/224",
+    "title": "fix(nightly): skip businesses without a north star",
+    "date": "2026-12-28T13:04:19Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/chat/pull/1234",
+    "title": "fix: put quick answers before collapsed model details",
+    "date": "2026-12-27T20:36:21Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/code/pull/692",
+    "title": "fix(cli): reject extra help arguments",
+    "date": "2026-12-27T13:53:11Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/code/pull/691",
+    "title": "fix(cli): suggest nearby command names",
+    "date": "2026-12-27T13:52:56Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1401",
+    "title": "fix(mcp): reject non-string command parts",
+    "date": "2026-12-26T09:41:51Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1400",
+    "title": "fix(mcp): ignore request messages without an id",
+    "date": "2026-12-26T09:11:14Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1336",
+    "title": "fix(discovery): refuse skipped stack names and report stranded manifests (#1009)",
+    "date": "2026-12-25T14:27:20Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-export/pull/103",
+    "title": "fix(render): include required secret names",
+    "date": "2026-12-25T14:10:32Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1288",
+    "title": "fix(upgrade): quote manual recovery paths (#1108)",
+    "date": "2026-12-24T21:48:35Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1284",
+    "title": "fix(status): keep a ready queue ready when postgres stops (#980)",
+    "date": "2026-12-24T21:37:39Z"
+  },
+  {
+    "link": "https://github.com/geolens-io/geolens/pull/4711",
+    "title": "fix(backup): override inherited postgres stop signal",
+    "date": "2026-12-24T21:36:06Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1285",
+    "title": "perf(cli): skip the connect probe on win32 and shorten readiness probing (#873)",
+    "date": "2026-12-24T21:31:26Z"
+  },
+  {
+    "link": "https://github.com/geolens-io/geolens/pull/4713",
+    "title": "chore(deps): upgrade redis with compatible fakeredis",
+    "date": "2026-12-24T16:25:47Z"
+  },
+  {
+    "link": "https://github.com/geolens-io/geolens/pull/4712",
+    "title": "chore(deps): unlock pytest 9.2 with xdist 3.9",
+    "date": "2026-12-24T16:16:15Z"
+  },
+  {
+    "link": "https://github.com/tabler/tabler-icons/pull/1937",
+    "title": "Add list-numbers-increment icon",
+    "date": "2026-12-24T13:43:57Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1071",
+    "title": "perf(upgrade): skip legacy uninstall spawn when absent and fetch version (#883)",
+    "date": "2026-12-24T00:34:59Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1067",
+    "title": "fix(import): report untranslated network_mode in coverage summary (#595)",
+    "date": "2026-12-24T00:33:02Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1066",
+    "title": "fix(resource): default to local scaffold in local-process projects (#995)",
+    "date": "2026-12-24T00:31:53Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1188",
+    "title": "fix(create): stop before claiming the folder when a required local program is missing (#1114)",
+    "date": "2026-12-24T00:25:31Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1057",
+    "title": "fix(status): report services running unsupervised after supervisor dies (#1000)",
+    "date": "2026-12-24T00:23:40Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1101",
+    "title": "perf(native): keep one log stream open per local service instead of appending and chmodding per line (#867)",
+    "date": "2026-12-23T23:38:41Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1100",
+    "title": "perf(down): remove project networks with one batched docker network rm (#872)",
+    "date": "2026-12-23T19:24:24Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1186",
+    "title": "fix(upgrade): detect ephemeral npx runs instead of a global npm install (#1115)",
+    "date": "2026-12-23T18:45:39Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1161",
+    "title": "fix(upgrade): surface version lookup errors with --all --dry-run --json (#1109)",
+    "date": "2026-12-23T18:41:08Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1159",
+    "title": "fix(doctor): show pinned install command in Fix first for pin mismatch (#1110)",
+    "date": "2026-12-23T18:40:53Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1038",
+    "title": "fix(run): read multiline quoted .env values whole (#998)",
+    "date": "2026-12-23T18:40:37Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1215",
+    "title": "Validate tool_add resource names before running CLI (#1211)",
+    "date": "2026-12-23T18:37:38Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1216",
+    "title": "Align MCP agent session ID validation with CLI (#1207)",
+    "date": "2026-12-23T18:37:13Z"
+  },
+  {
+    "link": "https://github.com/geolens-io/geolens/pull/4693",
+    "title": "refactor(quota): reuse the bulk aggregate for a single user",
+    "date": "2026-12-23T16:50:11Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1068",
+    "title": "fix(down,networks): fail on a corrupt project.json instead of ignoring it (#978)",
+    "date": "2026-12-23T15:58:40Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1187",
+    "title": "fix(upgrade): count a single npm or bun install once in upgrade --all (#1107)",
+    "date": "2026-12-23T15:55:06Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1160",
+    "title": "fix(upgrade): resolve default branch ref in git preflight (#1112)",
+    "date": "2026-12-21T13:15:12Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1065",
+    "title": "fix(ui): stop config detail navigation switching hidden services (#1059)",
+    "date": "2026-12-19T20:16:39Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1037",
+    "title": "fix(resource): load Bun types in the scaffold test tsconfig (#1004)",
+    "date": "2026-12-17T14:54:10Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/1040",
+    "title": "fix(cli): make new mcp and agent resources pass their own lint (#1005)",
+    "date": "2026-12-17T14:35:54Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/954",
+    "title": "fix(import): report unresolved placeholders outside environment (#589)",
+    "date": "2026-12-16T22:05:08Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/953",
+    "title": "fix(cli): accept fastapi as the Python backend in create and resource (#548)",
+    "date": "2026-12-16T20:33:37Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/988",
+    "title": "fix(cli): keep the premium license key out of cache paths (#979)",
+    "date": "2026-12-16T20:12:07Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/987",
+    "title": "fix(wait): honour --timeout when a snapshot never resolves (#983)",
+    "date": "2026-12-16T19:33:14Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/989",
+    "title": "fix(up): honour readiness timeouts in local-process projects (#809)",
+    "date": "2026-12-16T12:56:25Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/962",
+    "title": "fix(cli): style extra-argument usage errors in text mode (#468)",
+    "date": "2026-12-16T00:08:52Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/1700",
+    "title": "fix(detect): read app:textAllCaps in tracked-caps-label (#1635)",
+    "date": "2026-12-14T19:36:52Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/1699",
+    "title": "fix(detect): read float Compose letter spacing like 2f.sp in tracked-caps-label",
+    "date": "2026-12-14T19:35:51Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/938",
+    "title": "perf(cli): stream upgrade downloads to disk and hash as they arrive (#881)",
+    "date": "2026-12-14T14:21:54Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/786",
+    "title": "fix(status): fail --strict when a service is stopped while another is ready (#601)",
+    "date": "2026-12-11T18:10:20Z"
+  },
+  {
+    "link": "https://github.com/mui/base-ui/pull/6526",
+    "title": "[tabs] Fix mount scroll of scrollable Tabs.List with a static list",
+    "date": "2026-12-11T09:57:02Z"
+  },
+  {
+    "link": "https://github.com/recharts/recharts/pull/8563",
+    "title": "fix(Brush): render the panorama with context instead of cloneElement",
+    "date": "2026-12-10T14:53:11Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/503",
+    "title": "fix(export): report a never-generated compose file as not generated, not out of date (#122)",
+    "date": "2026-12-10T13:58:05Z"
+  },
+  {
+    "link": "https://github.com/mui/base-ui/pull/6491",
+    "title": "[select] Send focus to the trigger when shift-tabbing out of a closing popup (#6480)",
+    "date": "2026-12-10T10:34:19Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/1181",
+    "title": "fix(detect): flag fontSize divided by the font scale in fixed-text-size (#1154)",
+    "date": "2026-12-09T15:34:23Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/1180",
+    "title": "fix(detect): read a nested &:hover with its parent selector in hover-no-focus (#1150)",
+    "date": "2026-12-09T15:34:12Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/501",
+    "title": "fix(import): tighten .env written by the importer to 0600 (#120)",
+    "date": "2026-12-09T12:20:51Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/506",
+    "title": "fix(project): write a trimmed project.json for local-runtime projects (#119)",
+    "date": "2026-12-08T23:50:31Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/504",
+    "title": "fix(premium): drop the misleading file count from the unlocked line and stay silent when nothing changes (part of #148)",
+    "date": "2026-12-08T22:31:13Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/572",
+    "title": "fix(create): generated backends pass their own lint (#153)",
+    "date": "2026-12-08T17:25:24Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/382",
+    "title": "fix(config): refuse dependsOn naming no service in verify and up --dry-run (#339)",
+    "date": "2026-12-06T16:59:15Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/383",
+    "title": "fix(up): say --only names are space- or comma-separated (#298)",
+    "date": "2026-12-06T16:45:48Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/431",
+    "title": "docs(cli): add Examples section to flisk os --help",
+    "date": "2026-12-06T16:43:49Z"
+  },
+  {
+    "link": "https://github.com/atomityhq/atomity-cms/pull/48",
+    "title": "feat: make properties sidebar independently scrollable",
+    "date": "2026-12-06T14:33:30Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/701",
+    "title": "fix(detect): read Kotlin fontScale = 1f, .dp.toSp() and setTextSize in dp or px in fixed-text-size (#554)",
+    "date": "2026-12-05T13:03:14Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/702",
+    "title": "fix(detect): report SwiftUI caps and .uppercased() labels with tracking (#551)",
+    "date": "2026-12-05T13:01:57Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/703",
+    "title": "docs(tells): drop Star from default-lucide examples; add docs test",
+    "date": "2026-12-05T12:47:45Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/263",
+    "title": "docs(ci): re-enable PR area labels and list the active workflows (#235)",
+    "date": "2026-12-04T14:22:57Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/243",
+    "title": "fix(resource): refuse conflicting --framework on existing resource (#178)",
+    "date": "2026-12-04T14:14:22Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/260",
+    "title": "docs(contributing): rewrite dead issue links in finding-bugs as plain text (#210)",
+    "date": "2026-12-04T14:03:38Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/533",
+    "title": "fix(detect): unverified-claim flags social proof without a number (#402)",
+    "date": "2026-12-03T17:09:42Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/545",
+    "title": "docs: document skipped folders coverage, DerivedData, Carthage, __generated__ (#454)",
+    "date": "2026-12-03T17:07:46Z"
+  },
+  {
+    "link": "https://github.com/jannskiee/floe/pull/1064",
+    "title": "fix(download): keep focus progress when a zip entry starts",
+    "date": "2026-12-03T11:05:46Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/490",
+    "title": "fix(detect): skip all-in-one inside URLs, classes, i18n keys and selectors (#475)",
+    "date": "2026-12-01T21:45:16Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/491",
+    "title": "fix(detect): welcome-back ignores non-names, self-introductions and log calls (#474)",
+    "date": "2026-12-01T21:43:50Z"
+  },
+  {
+    "link": "https://github.com/flisk-sh/flisk-cli/pull/175",
+    "title": "fix(import): surface dropped Compose port ranges instead of silently rewriting them",
+    "date": "2026-12-01T14:59:56Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/445",
+    "title": "fix(detect): strip focus-removal classes before the focus replacement test",
+    "date": "2026-12-01T14:21:49Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/447",
+    "title": "fix(detect): flag repeated vague link labels in vague-button",
+    "date": "2026-12-01T14:18:01Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/443",
+    "title": "fix(detect): flag hard-coded star ratings in unverified-claim",
+    "date": "2026-12-01T14:17:33Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/444",
+    "title": "fix(detect): flag time-of-day and hello welcome-back greetings",
+    "date": "2026-12-01T14:06:05Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/unslop-anything/pull/446",
+    "title": "fix(detect): flag common filler phrases in buzzword-copy",
+    "date": "2026-12-01T14:01:08Z"
+  },
+  {
+    "link": "https://github.com/recharts/recharts/pull/8356",
+    "title": "feat: add aria-keyshortcuts for keyboard zoom gesture",
+    "date": "2026-12-01T10:57:56Z"
+  },
+  {
+    "link": "https://github.com/geolens-io/geolens/pull/4258",
+    "title": "perf(frontend): stop preloading map-vendor on the catalog home page",
+    "date": "2026-12-01T05:01:04Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/rea-games/pull/239",
+    "title": "fix(blocks, bricks): stop swallowing browser shortcuts with modifier keys",
+    "date": "2026-11-30T21:44:16Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/rea-games/pull/238",
+    "title": "fix(2048): persist best score across sessions",
+    "date": "2026-11-30T21:42:36Z"
+  },
+  {
+    "link": "https://github.com/erkamyaman/rea-games/pull/237",
+    "title": "feat(mines): add keyboard play to Mines",
+    "date": "2026-11-30T21:39:52Z"
+  },
+  {
+    "link": "https://github.com/tabler/tabler-icons/pull/1788",
+    "title": "Add sort-off icon",
+    "date": "2026-11-29T16:20:38Z"
+  }
+]

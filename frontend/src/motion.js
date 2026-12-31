@@ -188,6 +188,10 @@ if (gallery) {
     const target = cards.findIndex((el) => "#" + el.id === location.hash);
     if (target >= 0) select(target);
   }
+  $(".shuffle").onclick = () => {
+    select(current + 1 + Math.floor(Math.random() * (cards.length - 1)));
+    gallery.scrollIntoView({ block: "nearest" });
+  };
   select(0);
   fromHash();
   window.addEventListener("hashchange", fromHash);
@@ -483,3 +487,111 @@ reel.onclose = () => {
   active.parentElement.hidden = true;
   active = null;
 };
+const dress = $("#styleMe");
+if (dress) {
+  const model = $(".model"),
+    glasses = $(".glasses"),
+    mobile = matchMedia("(max-width:899px)");
+  function align() {
+    glasses.setAttribute(
+      "preserveAspectRatio",
+      mobile.matches ? "xMidYMin meet" : "xMidYMax meet",
+    );
+  }
+  align();
+  mobile.addEventListener("change", align);
+  dress.onclick = () => {
+    const n = 1 - Number(model.dataset.look);
+    dress.setAttribute("aria-pressed", String(Boolean(n)));
+    dress.querySelector("span").textContent = n ? "Shades off" : "Shades on";
+    model.dataset.look = n;
+    $(".lookStatus").textContent = ["Original portrait", "Black sunglasses on"][
+      n
+    ];
+    if (still()) return;
+    for (let i = 0; i < 16; i++) {
+      const bit = document.createElement("i");
+      bit.style.cssText =
+        "position:absolute;top:40%;left:50%;width:7px;height:11px;pointer-events:none;background:var(" +
+        (i % 2 ? "--flash" : "--pop") +
+        ")";
+      dress.append(bit);
+      const a = (i * Math.PI) / 8;
+      bit.animate(
+        [
+          { transform: "scale(0)" },
+          { opacity: 1, offset: 0.4 },
+          {
+            transform:
+              "translate(" +
+              Math.cos(a) * 110 +
+              "px," +
+              Math.sin(a) * 110 +
+              "px) rotate(200deg)",
+            opacity: 0,
+          },
+        ],
+        { duration: 640, easing: "ease-out" },
+      ).onfinish = () => bit.remove();
+    }
+  };
+}
+if ($("#searchPR")) {
+  const historyRows = all(".history a");
+  function filterPR() {
+    const term = $("#searchPR").value.trim().toLowerCase(),
+      repo = $("#repoFilter").value;
+    let matches = 0;
+    for (const row of historyRows) {
+      row.hidden = Boolean(
+        (repo && row.dataset.repository !== repo) ||
+        !row.textContent.toLowerCase().includes(term),
+      );
+      if (!row.hidden) matches++;
+    }
+    $("#resultCount").textContent =
+      matches === 0
+        ? "No matches"
+        : matches === 1
+          ? "1 match"
+          : matches + " matches";
+    $(".history").scrollTop = 0;
+  }
+  $("#repoFilter").onchange = filterPR;
+  $("#searchPR").oninput = filterPR;
+  const keys = all("[data-tool]");
+  keys.forEach(
+    (key) =>
+      (key.onclick = () => {
+        keys.forEach((other) =>
+          other.setAttribute("aria-pressed", String(key === other)),
+        );
+        const link = document.createElement("a");
+        link.href = key.dataset.url;
+        link.textContent = "View case study ↗";
+        $(".tool-info").replaceChildren(
+          key.textContent.trim() + " · " + key.dataset.example + " ",
+          link,
+        );
+      }),
+  );
+}
+if ("IntersectionObserver" in window) {
+  const reveals = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries)
+      if (isIntersecting) {
+        if (!still())
+          target.animate(
+            [
+              { opacity: 0.15, transform: "translateY(28px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            { duration: 680, easing: "cubic-bezier(.2,.8,.24,1)" },
+          );
+        reveals.unobserve(target);
+      }
+  });
+  all(
+    ".chapterBody>h2,.offers article,.caseNotes section,.change,.invitation,.portrait",
+  ).forEach((el) => reveals.observe(el));
+}

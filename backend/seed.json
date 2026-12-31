@@ -214,8 +214,8 @@
     "Fiverr": "https://www.fiverr.com/zabeehullah_dev",
     "WhatsApp": "https://wa.me/923070509981"
   },
-  "asOf": "2026-12-26",
-  "merged": 76,
+  "asOf": "2026-12-31",
+  "merged": 102,
   "search": "https://github.com/search?q=is%3Apr+is%3Amerged+author%3AZabeeh-Ullah-Dev+-user%3AZabeeh-Ullah-Dev&type=pullrequests",
   "cgpa": "3.72",
   "semester": "5th",
@@ -243,33 +243,33 @@
   "intro": "I build tools that help students plan their day, neighbors find local services and friends split the bill.",
   "featured": [
     {
-      "link": "https://github.com/flisk-sh/flisk-cli/pull/1401",
-      "title": "fix(mcp): reject non-string command parts",
-      "date": "2026-12-26T09:41:51Z",
+      "link": "https://github.com/flisk-sh/flisk-cli/pull/1585",
+      "title": "fix(cli): validate unknown stacks before Docker host checks",
+      "date": "2026-12-31T17:57:29Z",
       "changes": [
         6,
-        41,
-        16
-      ]
-    },
-    {
-      "link": "https://github.com/flisk-sh/flisk-cli/pull/1400",
-      "title": "fix(mcp): ignore request messages without an id",
-      "date": "2026-12-26T09:11:14Z",
-      "changes": [
-        4,
-        38,
+        132,
         0
       ]
     },
     {
-      "link": "https://github.com/flisk-sh/flisk-cli/pull/1336",
-      "title": "fix(discovery): refuse skipped stack names and report stranded manifests (#1009)",
-      "date": "2026-12-25T14:27:20Z",
+      "link": "https://github.com/flisk-sh/flisk-cli/pull/1584",
+      "title": "Match local install hints to the generated service command (#1576)",
+      "date": "2026-12-31T16:24:42Z",
       "changes": [
-        7,
-        145,
-        30
+        5,
+        54,
+        5
+      ]
+    },
+    {
+      "link": "https://github.com/flisk-sh/flisk-cli/pull/1583",
+      "title": "fix(export): clarify compose no-service suggestions",
+      "date": "2026-12-31T16:24:31Z",
+      "changes": [
+        5,
+        80,
+        3
       ]
     },
     {
