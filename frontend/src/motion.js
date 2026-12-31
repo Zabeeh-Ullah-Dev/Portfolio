@@ -175,6 +175,44 @@ const proof = $(".strip");
 if (proof) startChapters();
 const gallery = $(".showcase");
 if (gallery) {
+  const cards = all(".project"),
+    selectors = all("[data-slide]");
+  let current = 0;
+  function select(index) {
+    current = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      card.hidden = i !== current;
+      selectors[i].setAttribute("aria-pressed", String(i === current));
+    });
+  }
+  function fromHash() {
+    const target = cards.findIndex((el) => "#" + el.id === location.hash);
+    if (target >= 0) select(target);
+  }
+  select(0);
+  fromHash();
+  window.addEventListener("hashchange", fromHash);
+  selectors.forEach((button, i) => (button.onclick = () => select(i)));
+  all("[data-step]").forEach(
+    (button) =>
+      (button.onclick = () => select(current + Number(button.dataset.step))),
+  );
+  let start;
+  gallery.addEventListener(
+    "touchstart",
+    (e) => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    },
+    { passive: true },
+  );
+  gallery.addEventListener("touchend", (e) => {
+    if (!start) return;
+    const end = e.changedTouches[0],
+      dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > Math.max(55, Math.abs(end.clientY - start.clientY) * 2))
+      select(current - Math.sign(dx));
+    start = null;
+  });
   const ruler = $(".ruler span"),
     shots = all(".shot");
   let pending = false;
@@ -420,7 +458,7 @@ if (stage) {
     );
     $("header").classList.toggle(
       "pale",
-      [".hero", "#about", "#expertise", "#credentials"].some((sel) => {
+      ["#about", "#expertise", "#credentials"].some((sel) => {
         const b = $(sel).getBoundingClientRect();
         return b.top < 85 && b.bottom > 85;
       }),

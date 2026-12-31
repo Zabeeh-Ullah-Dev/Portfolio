@@ -36,7 +36,10 @@ def check(browser, width, motion):
         skill.focus()
         expect(skill.locator("p")).to_be_visible()
     for index,p in enumerate(data["projects"]):
+        loc("[data-slide]").nth(index).click()
         card=loc(".project").nth(index)
+        expect(card).to_be_visible()
+        expect(loc(".project:visible")).to_have_count(1)
         expect(card.locator(".shot")).to_have_attribute("href","/work/"+p["slug"]+"/")
         expect(card.get_by_text("GitHub")).to_have_attribute("href",p["repo"])
         if p["link"]:

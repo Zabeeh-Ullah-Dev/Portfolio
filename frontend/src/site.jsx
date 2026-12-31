@@ -165,6 +165,7 @@ function Hero() {
         <div className="wrap editorial">
           <div className="storyhead">
             <div className="available">
+              <img src="/photo.jpg" alt="" width="38" height="38" />
               <i />
               Available for freelance projects
             </div>
@@ -193,27 +194,21 @@ function Hero() {
               <Email />
             </div>
           </div>
-          <div className="coverphoto">
-            <img
-              width="1254"
-              height="1254"
-              fetchPriority="high"
-              src="/media/orbit.webp"
-              alt="Zabeeh Ullah"
+        </div>
+        <div className="sky" aria-hidden="true">
+          {Array.from({ length: 42 }, (_, i) => (
+            <i
+              key={i}
+              style={{
+                left: ((i * 37) % 100) + "%",
+                top: ((i * 71) % 97) + "%",
+                animationDelay: -i * 0.53 + "s",
+                animationDuration: 5 + (i % 6) + "s",
+              }}
             />
-            <svg className="star" viewBox="-50 -50 100 100" aria-hidden="true">
-              {Array.from({ length: 6 }, (_, i) => (
-                <rect
-                  key={i}
-                  x="-5"
-                  y="-49"
-                  width="10"
-                  height="98"
-                  transform={"rotate(" + i * 30 + ")"}
-                />
-              ))}
-            </svg>
-          </div>
+          ))}
+          <b />
+          <b />
         </div>
         <div className="footline">
           <div className="wrap">
@@ -429,7 +424,25 @@ function Work() {
         <h2>
           Selected work<em>.</em>
         </h2>
-        <div className="showcase">
+        <div className="picker" role="group" aria-label="Choose project">
+          <button aria-label="Previous project" data-step="-1">
+            ←
+          </button>
+          {projects.map((p, index) => (
+            <button
+              key={p.slug}
+              aria-controls={p.slug}
+              aria-label={p.title}
+              data-slide={index}
+            >
+              {num(index)} <span>{p.title}</span>
+            </button>
+          ))}
+          <button aria-label="Next project" data-step="1">
+            →
+          </button>
+        </div>
+        <div className="showcase" aria-live="polite">
           <div className="ruler" aria-hidden="true">
             <span />
           </div>
@@ -810,7 +823,7 @@ function Services() {
     <>
       <section id="services" className="wash">
         <div className="chapter wrap">
-          <Marker n="01" label="Services" />
+          <Marker n="02" label="Services" />
           <div className="chapterBody">
             <div className="rule mono">Services</div>
             <h2>
@@ -1278,7 +1291,7 @@ for (const p of [null, ...projects]) {
         <meta property="og:url" content={canonical} />
         <meta
           property="og:image"
-          content={d.domain + (p ? p.image : "/media/orbit.webp")}
+          content={d.domain + (p ? p.image : "/media/eclipse-hero.webp")}
         />
         <link
           rel="preload"
@@ -1297,7 +1310,7 @@ for (const p of [null, ...projects]) {
         {!p && (
           <link
             rel="preload"
-            href="/media/orbit.webp"
+            href="/media/eclipse-hero.webp"
             as="image"
             fetchPriority="high"
           />
