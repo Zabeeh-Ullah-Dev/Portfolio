@@ -761,7 +761,7 @@ function mergeGame() {
     moves = 0;
     finished = false;
     feedback.textContent =
-      "Tap an adjacent tile or use the arrow buttons. Each coin reveals a real PR.";
+      "Use arrows, WASD or tap a nearby tile. Each coin reveals a real PR.";
     render();
   }
   function move(delta) {
@@ -813,10 +813,13 @@ function mergeGame() {
     if (tile) move(cells.indexOf(tile) - pos);
   };
   $(".quest").addEventListener("keydown", (e) => {
-    if (!e.key.startsWith("Arrow") || e.altKey || e.ctrlKey || e.metaKey)
-      return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const direction = e.key.startsWith("Arrow")
+      ? e.key.slice(5)
+      : { w: "Up", a: "Left", s: "Down", d: "Right" }[e.key.toLowerCase()];
+    if (!Object.hasOwn(dirs, direction)) return;
     e.preventDefault();
-    move(dirs[e.key.slice(5)]);
+    move(dirs[direction]);
   });
   all("[data-dir]").forEach(
     (btn) => (btn.onclick = () => move(dirs[btn.dataset.dir])),
