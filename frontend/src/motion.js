@@ -335,12 +335,17 @@ if ($(".hero")) {
     }
     step.textContent = i === 4 ? "Reset" : "Next step";
   };
-  if (
-    !navigator.connection?.saveData &&
-    window.WebGL2RenderingContext &&
-    !reduce.matches
-  )
-    import("/sculpture.js").catch(() => {});
+  const cover = $(".cover");
+  cover.addEventListener("pointermove", (e) => {
+    if (still() || !fine.matches) return;
+    cover.style.setProperty(
+      "--offset",
+      (e.clientX / innerWidth - 0.5) * 16 + "px",
+    );
+  });
+  cover.addEventListener("pointerleave", () =>
+    cover.style.removeProperty("--offset"),
+  );
   const sections = all("main section[id]").filter((el) =>
     $('#nav a[href="/#' + el.id + '"]'),
   );
@@ -358,7 +363,7 @@ if ($(".hero")) {
     );
     $("header").classList.toggle(
       "pale",
-      ["#about", "#expertise", "#credentials"].some((sel) => {
+      [".hero", "#about", "#expertise", "#credentials"].some((sel) => {
         const b = $(sel).getBoundingClientRect();
         return b.top < 85 && b.bottom > 85;
       }),
@@ -440,7 +445,10 @@ function playback(on) {
   if (on) frameId = requestAnimationFrame(advance);
 }
 function advance(now) {
-  elapsed = Math.min(+scrub.max, elapsed + Math.max(0, Math.min(100, now - stamp)) / 1000);
+  elapsed = Math.min(
+    +scrub.max,
+    elapsed + Math.max(0, Math.min(100, now - stamp)) / 1000,
+  );
   stamp = now;
   showFrame();
   if (elapsed >= +scrub.max) playback(false);

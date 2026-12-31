@@ -1,4 +1,4 @@
-import { buildSync, transformSync } from "esbuild";
+import { transformSync } from "esbuild";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -112,13 +112,13 @@ function CV({ button = false }) {
     </Link>
   );
 }
-function Header() {
+function Header({ home }) {
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <header>
+      <header className={home ? "pale" : undefined}>
         <div className="wrap bar">
           <a className="brand" href="/#home" aria-label="Zabeeh Ullah home">
             <img src="/zu.svg" width="62" height="38" alt="ZU" />
@@ -154,30 +154,61 @@ function Hero() {
   return (
     <>
       <section className="hero">
-        <div className="wrap editorial">
-          <div className="storyhead">
-            <div className="available">
-              <img src="/photo.jpg" width="42" height="42" alt="" />
+        <div className="cover wrap">
+          <div className="issue mono">
+            <span>
               <i />
-              Available for remote projects
-            </div>
-            <h1>
-              Zabeeh
-              <br />
-              <span>Ullah</span>
-              <em>.</em>
-            </h1>
-            <h2>Full-stack software engineer</h2>
+              Available worldwide
+            </span>
+            <span>
+              <MapPin /> Peshawar, PK <time /> PKT
+            </span>
+          </div>
+          <h1 aria-label="Zabeeh Ullah">
+            <svg
+              aria-hidden="true"
+              preserveAspectRatio="none"
+              viewBox="0 0 1000 212"
+            >
+              <text
+                y="190"
+                x="0"
+                textLength="480"
+                lengthAdjust="spacingAndGlyphs"
+              >
+                ZABEEH
+              </text>
+              <text
+                y="190"
+                x="603"
+                textLength="397"
+                lengthAdjust="spacingAndGlyphs"
+              >
+                ULLAH
+              </text>
+            </svg>
+          </h1>
+          <img
+            className="model"
+            src="/media/editorial.webp"
+            fetchPriority="high"
+            alt="Zabeeh Ullah"
+          />
+          <div className="byline">
+            <h2>
+              Full-stack
+              <br /> software engineer<em>.</em>
+            </h2>
             <p>
-              I build booking platforms, dashboards and custom web apps.
-              Available worldwide.
+              I build booking platforms, dashboards and custom web apps with
+              React and Node.js.
             </p>
             <div className="actions">
               <a className="btn primary magnet" href="#contact">
                 Start a project <Out />
               </a>
-              <a className="btn" href="#work">
-                View my work <ArrowDown />
+              <a className="viewWork" href="#work">
+                View work <ArrowDown />
               </a>
             </div>
             <div className="reach">
@@ -186,25 +217,17 @@ function Hero() {
               <Email />
             </div>
           </div>
-          <div className="sculpture">
-            <div className="halo" aria-hidden="true" />
-            <button className="launch" data-film="all">
-              <Play /> Play project reel <small>01:00</small>
-            </button>
-          </div>
-        </div>
-        <div className="wrap details">
-          <span>
-            <MapPin /> Peshawar, Pakistan <time /> PKT
-          </span>
-          <div>
-            {["React", "Next.js", "Node.js", "MongoDB"].map((t) => (
-              <b key={t}>{t}</b>
-            ))}
-          </div>
-          <a href="#work">
-            Scroll to work <ArrowDown />
-          </a>
+          <button className="launch" data-film="all">
+            <span className="teaser">
+              {[1, 2, 3].map((i) => (
+                <img key={i} src={"/media/" + i + "-sm.webp"} alt="" />
+              ))}
+              <Play />
+            </span>
+            <span className="mono">
+              Project reel <small>01:00</small>
+            </span>
+          </button>
         </div>
       </section>
       <dialog id="lab" aria-label="Interactive code lab">
@@ -1197,6 +1220,7 @@ for (const item of [
   "credentials",
   "robots.txt",
   "preview.jpg",
+  "type",
   "workshots",
   "media",
 ])
@@ -1224,13 +1248,6 @@ function asset(name, ext) {
   fs.writeFileSync(dist + filename, source);
   return "/" + filename;
 }
-buildSync({
-  entryPoints: ["src/sculpture.js"],
-  bundle: true,
-  format: "esm",
-  minify: true,
-  outfile: dist + "sculpture.js",
-});
 const css = asset("style", "css"),
   js = asset("motion", "js");
 const person = {
@@ -1314,7 +1331,14 @@ for (const p of [null, ...projects]) {
           crossOrigin="anonymous"
           type="font/woff2"
         />
-        {!p && <link rel="preload" as="image" href="/media/knot.webp" />}
+        {!p && <link rel="preload" as="image" href="/media/editorial.webp" />}
+        <link
+          rel="preload"
+          href="/type/antonio.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <link rel="stylesheet" href={css} />
         <script
           type="application/ld+json"
@@ -1323,7 +1347,7 @@ for (const p of [null, ...projects]) {
         <script defer src={js} />
       </head>
       <body id="home">
-        <Header />
+        <Header home={!p} />
         <main id="main">
           {p ? (
             <Study p={p} />
