@@ -11,7 +11,7 @@ def check(browser, width, motion):
     page = browser.new_page(viewport={"width":width,"height":800}, reduced_motion=motion)
     page.set_default_timeout(8000)
     errors = []
-    page.on("pageerror",lambda error: errors.append(str(error)))
+    page.on("pageerror",lambda error: errors.append(error.stack))
     page.route("**/api/contact",lambda route: route.fulfill(status=201,json={"saved":True}))
     page.goto(base)
     loc = page.locator
@@ -27,9 +27,25 @@ def check(browser, width, motion):
         expect(loc("#menu")).to_be_focused()
     expect(loc(".hero .reach .cv")).to_have_attribute("href",data["cv"])
     expect(loc(".hero [data-copy]")).to_be_visible()
+    logo=loc(".brand img")
+    initial=logo.evaluate("el=>getComputedStyle(el).filter")
+    loc(".brand").hover()
+    assert logo.evaluate("el=>getComputedStyle(el).filter")!=initial
+    loc(".launch").click()
+    expect(loc("#reel")).to_be_visible()
+    loc("#filmPlay").click()
+    for scene in range(15):
+        loc("#scrub").evaluate("(el,t)=>{el.value=t;el.dispatchEvent(new Event('input'))}",4*scene+1)
+        loc(".frame:visible img").evaluate("img=>img.decode()")
+    page.keyboard.press("Escape")
     loc(".hero .actions a").last.click()
     expect(loc("#work h2")).to_be_in_viewport()
     loc(".shot").first.focus()
+    page.keyboard.press("Tab")
+    expect(loc(".project .filmBtn").first).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(loc("#scrub")).to_have_attribute("max","12")
+    page.keyboard.press("Escape")
     page.keyboard.press("Tab")
     expect(loc(".project .links a").first).to_be_focused()
     for skill in loc(".ability").all():

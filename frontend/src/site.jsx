@@ -1,4 +1,4 @@
-import { transformSync } from "esbuild";
+import { buildSync, transformSync } from "esbuild";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -112,15 +112,15 @@ function CV({ button = false }) {
     </Link>
   );
 }
-function Header({ home }) {
+function Header() {
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <header className={home ? "pale" : undefined}>
+      <header>
         <div className="wrap bar">
-          <a href="/#home" aria-label="Zabeeh Ullah home">
+          <a className="brand" href="/#home" aria-label="Zabeeh Ullah home">
             <img src="/zu.svg" width="62" height="38" alt="ZU" />
           </a>
           <nav id="nav">
@@ -151,31 +151,26 @@ function Header({ home }) {
   );
 }
 function Hero() {
-  const featuredApp = projects.find((p) => p.slug === "fixnear");
   return (
     <>
       <section className="hero">
         <div className="wrap editorial">
           <div className="storyhead">
             <div className="available">
-              <img src="/photo.jpg" width="54" height="54" alt="" />
-              <div>
-                <strong>Zabeeh Ullah</strong>
-                <span>
-                  <i />
-                  Available for remote work
-                </span>
-              </div>
+              <img src="/photo.jpg" width="42" height="42" alt="" />
+              <i />
+              Available for remote projects
             </div>
             <h1>
-              Full-stack
+              Zabeeh
               <br />
-              <span>developer</span>
+              <span>Ullah</span>
               <em>.</em>
             </h1>
+            <h2>Full-stack software engineer</h2>
             <p>
-              I build websites and dashboards that help teams manage bookings,
-              customers and sales.
+              I build booking platforms, dashboards and custom web apps.
+              Available worldwide.
             </p>
             <div className="actions">
               <a className="btn primary magnet" href="#contact">
@@ -191,39 +186,11 @@ function Hero() {
               <Email />
             </div>
           </div>
-          <div className="featureStage">
-            <a
-              className="deviceLink"
-              href={path(featuredApp)}
-              aria-label="Read the FixNear case study"
-            >
-              <div className="monitor">
-                <div className="browserline">
-                  <i />
-                  <i />
-                  <i />
-                  <span>fixnear</span>
-                </div>
-                <img
-                  src={featuredApp.image}
-                  alt="FixNear service directory"
-                  width="1360"
-                  height="850"
-                  fetchPriority="high"
-                />
-              </div>
-              <div className="handset">
-                <img
-                  src="/workshots/fixnear-phone.webp"
-                  width="412"
-                  height="870"
-                  alt="FixNear on mobile"
-                />
-              </div>
-            </a>
-            <a className="featureLabel" href={path(featuredApp)}>
-              <span className="mono">Booking prototype</span>FixNear <Out />
-            </a>
+          <div className="sculpture">
+            <div className="halo" aria-hidden="true" />
+            <button className="launch" data-film="all">
+              <Play /> Play project reel <small>01:00</small>
+            </button>
           </div>
         </div>
         <div className="wrap details">
@@ -265,6 +232,9 @@ function Hero() {
 function Links({ p, study = false }) {
   return (
     <div className="links">
+      <button className="btn filmBtn" data-film={p.slug}>
+        <Play /> Watch demo
+      </button>
       {p.link && (
         <Link href={p.link} className="btn primary">
           Live Demo <Out />
@@ -1038,7 +1008,102 @@ function Footer() {
     </footer>
   );
 }
+const stories = [
+  [
+    "Study planning",
+    "Choose your next focus session",
+    "Keep the plan on hand",
+    "I kept the timer, plan and quiz on one desk so a learner returning after a missed session can pick a task without rebuilding a schedule.",
+    "A student can move from planning to a timed study block and a short knowledge check.",
+    "Ask students to restart after a missed block and measure time to their next session.",
+  ],
+  [
+    "Coding practice",
+    "Trace the algorithm",
+    "Pick a learning path",
+    "I separated practice from account setup. A guest can explore the visual tools before deciding whether to save progress.",
+    "The guest experience connects an exercise to a visual explanation. JavaScript runs locally and C++ uses a simulation.",
+    "Test whether learners can predict the next array state after stepping through an example.",
+  ],
+  [
+    "Local services",
+    "Compare local providers",
+    "Compare providers on the go",
+    "I put service and location before the provider list. These two choices eliminate irrelevant results before a customer starts comparing prices.",
+    "A visitor can narrow sample listings and preview a booking without sending a request to a provider.",
+    "Test the search with residents, then validate provider availability before accepting real bookings.",
+  ],
+  [
+    "Shared finances",
+    "Review recent expenses",
+    "Check the group total anywhere",
+    "I placed balances beside spending trends. The balance answers who owes money, while the history helps a group check how it got there.",
+    "A group can explore expenses and balances in one browser using sample data.",
+    "Test split rounding and refunds with real groups before adding shared accounts.",
+  ],
+  [
+    "College portal",
+    "One sign-in for the college",
+    "A focused mobile entry screen",
+    "I separated the college identity from the sign-in form on desktop and prioritized the form on small screens. Role checks belong on the server.",
+    "The deployed public entry page demonstrates the desktop and mobile layout. Access to private coursework is outside this demo.",
+    "Connect authenticated roles and verify permissions with test accounts before introducing student records.",
+  ],
+];
+function Reel() {
+  return (
+    <dialog id="reel" aria-label="Project demonstrations">
+      <div className="rail">
+        <strong id="filmName" />
+        <form method="dialog">
+          <button aria-label="Close reel">
+            <X />
+          </button>
+        </form>
+      </div>
+      <div className="cinema">
+        {projects.map((p, i) => (
+          <div key={p.slug} data-movie={p.slug} hidden>
+            {[
+              p.image,
+              p.slug === "exact-lms"
+                ? p.image
+                : "/workshots/" + p.slug + "-detail.webp",
+              p.phone,
+            ].map((src, j) => (
+              <figure key={j} className={"frame angle" + j} hidden>
+                <img
+                  loading="lazy"
+                  src={src}
+                  alt={p.title + (j === 2 ? " mobile" : " desktop")}
+                />
+                <figcaption>{stories[i][j]}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="rail">
+        <button id="filmPlay" aria-label="Pause reel">
+          <Pause />
+        </button>
+        <input
+          type="range"
+          min="0"
+          step="0.1"
+          id="scrub"
+          aria-label="Reel position in seconds"
+        />
+        <span id="elapsed" />
+        <a id="filmLink">
+          Case study <Out />
+        </a>
+      </div>
+    </dialog>
+  );
+}
 function Study({ p }) {
+  const story = stories[projects.indexOf(p)];
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
     <article className="case wrap block">
@@ -1072,6 +1137,17 @@ function Study({ p }) {
           <h3>The problem</h3>
           <p>{p.challenge}</p>
         </div>
+      </div>
+      <div className="caseNotes">
+        {["Design decision", "What works today", "Next validation"].map(
+          (title, i) => (
+            <section key={title}>
+              <small>0{i + 1}</small>
+              <h3>{title}</h3>
+              <p>{story[i + 3]}</p>
+            </section>
+          ),
+        )}
       </div>
       <div className="rule mono">Architecture</div>
       <ol className="flow">
@@ -1148,6 +1224,13 @@ function asset(name, ext) {
   fs.writeFileSync(dist + filename, source);
   return "/" + filename;
 }
+buildSync({
+  entryPoints: ["src/sculpture.js"],
+  bundle: true,
+  format: "esm",
+  minify: true,
+  outfile: dist + "sculpture.js",
+});
 const css = asset("style", "css"),
   js = asset("motion", "js");
 const person = {
@@ -1231,14 +1314,7 @@ for (const p of [null, ...projects]) {
           crossOrigin="anonymous"
           type="font/woff2"
         />
-        {!p && (
-          <link
-            rel="preload"
-            href="/workshots/fixnear.webp"
-            as="image"
-            fetchPriority="high"
-          />
-        )}
+        {!p && <link rel="preload" as="image" href="/media/knot.webp" />}
         <link rel="stylesheet" href={css} />
         <script
           type="application/ld+json"
@@ -1247,7 +1323,7 @@ for (const p of [null, ...projects]) {
         <script defer src={js} />
       </head>
       <body id="home">
-        <Header home={!p} />
+        <Header />
         <main id="main">
           {p ? (
             <Study p={p} />
@@ -1265,6 +1341,7 @@ for (const p of [null, ...projects]) {
           )}
         </main>
         <Footer />
+        <Reel />
         <dialog id="zoom" aria-label="Screenshot">
           <form method="dialog">
             <button aria-label="Close">

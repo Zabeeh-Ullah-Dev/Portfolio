@@ -335,23 +335,12 @@ if ($(".hero")) {
     }
     step.textContent = i === 4 ? "Reset" : "Next step";
   };
-  const preview = $(".deviceLink");
-  preview.addEventListener("pointermove", (e) => {
-    if (still() || !fine.matches) return;
-    const r = preview.getBoundingClientRect();
-    preview.style.setProperty(
-      "--pitch",
-      (0.5 - (e.clientY - r.top) / r.height) * 9 + "deg",
-    );
-    preview.style.setProperty(
-      "--yaw",
-      ((e.clientX - r.left) / r.width - 0.5) * 11 + "deg",
-    );
-  });
-  preview.addEventListener("pointerleave", () => {
-    preview.style.removeProperty("--pitch");
-    preview.style.removeProperty("--yaw");
-  });
+  if (
+    !navigator.connection?.saveData &&
+    window.WebGL2RenderingContext &&
+    !reduce.matches
+  )
+    import("/sculpture.js").catch(() => {});
   const sections = all("main section[id]").filter((el) =>
     $('#nav a[href="/#' + el.id + '"]'),
   );
@@ -369,7 +358,7 @@ if ($(".hero")) {
     );
     $("header").classList.toggle(
       "pale",
-      [".hero", "#about", "#expertise", "#credentials"].some((sel) => {
+      ["#about", "#expertise", "#credentials"].some((sel) => {
         const b = $(sel).getBoundingClientRect();
         return b.top < 85 && b.bottom > 85;
       }),
@@ -408,3 +397,81 @@ if ($(".portrait"))
     },
     { threshold: 0.56 },
   ).observe($(".portrait"));
+
+const reel = $("#reel"),
+  scrub = $("#scrub"),
+  toggle = $("#filmPlay");
+let playlist = [],
+  playing = false,
+  elapsed = 0,
+  stamp = 0,
+  frameId,
+  active;
+function showFrame() {
+  const i = Math.min(playlist.length * 3 - 1, Math.floor(elapsed / 4));
+  const movie = playlist[Math.floor(i / 3)],
+    shot = movie.children[i % 3];
+  if (shot !== active) {
+    if (active) {
+      active.hidden = true;
+      active.parentElement.hidden = true;
+    }
+    movie.hidden = false;
+    shot.hidden = false;
+    active = shot;
+    $("#filmName").textContent = shot
+      .querySelector("img")
+      .alt.replace(/ (mobile|desktop)$/, "");
+    $("#filmLink").href = "/work/" + movie.dataset.movie + "/";
+  }
+  for (const animation of active.getAnimations({ subtree: true })) {
+    animation.pause();
+    animation.currentTime = (elapsed - i * 4) * 1000;
+  }
+  scrub.value = elapsed;
+  $("#elapsed").textContent = Math.floor(elapsed) + "s";
+}
+function playback(on) {
+  playing = on;
+  toggle.textContent = on ? "Ⅱ" : elapsed >= Number(scrub.max) ? "↻" : "▶";
+  toggle.setAttribute("aria-label", on ? "Pause reel" : "Play reel");
+  cancelAnimationFrame(frameId);
+  stamp = performance.now();
+  if (on) frameId = requestAnimationFrame(advance);
+}
+function advance(now) {
+  elapsed = Math.min(+scrub.max, elapsed + Math.max(0, Math.min(100, now - stamp)) / 1000);
+  stamp = now;
+  showFrame();
+  if (elapsed >= +scrub.max) playback(false);
+  else frameId = requestAnimationFrame(advance);
+}
+for (const trigger of all("[data-film]"))
+  trigger.onclick = () => {
+    playlist = all("[data-movie]").filter(
+      (m) =>
+        trigger.dataset.film === "all" ||
+        m.dataset.movie === trigger.dataset.film,
+    );
+    scrub.max = playlist.length * 12;
+    elapsed = 0;
+    reel.showModal();
+    for (const movie of playlist)
+      for (const img of movie.querySelectorAll("img")) img.loading = "eager";
+    showFrame();
+    playback(true);
+  };
+scrub.oninput = () => {
+  elapsed = Number(scrub.value);
+  showFrame();
+};
+toggle.onclick = () => {
+  if (elapsed >= +scrub.max) elapsed = 0;
+  playback(!playing);
+};
+reel.onclose = () => {
+  playback(false);
+  active.hidden = true;
+  active.parentElement.hidden = true;
+  active = null;
+};
