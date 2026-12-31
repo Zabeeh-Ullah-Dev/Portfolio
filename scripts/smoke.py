@@ -55,6 +55,21 @@ def check(browser, width, motion):
     expect(loc(".project .links a").first).to_be_focused()
     loc(".shuffle").click()
     expect(loc(".project").first).to_be_hidden()
+    loc(".maze").focus()
+    page.keyboard.press("ArrowRight")
+    expect(loc(".quest .feedback")).to_contain_text("Bug")
+    for direction in "UUUUDDDRRURRURRDDDUUUU":
+        page.keyboard.press("Arrow"+dict(U="Up",D="Down",R="Right")[direction])
+    expect(loc(".quest .feedback")).to_contain_text("Merged in 22 moves")
+    loc(".quest .reset").click()
+    loc("[data-dir=Up]").click()
+    expect(loc(".quest .score span")).to_have_text("1 move")
+    for skill in ["React","Node.js","MongoDB","GitHub"]:
+        for card in loc('[data-pair="'+skill+'"]').all():
+            card.click()
+    expect(loc(".pairs .feedback")).to_contain_text("All four pairs")
+    loc(".pairs .reset").click()
+    expect(loc(".deck .flipped")).to_have_count(0)
     loc(".archive summary").click()
     expect(loc(".history a")).to_have_count(data["merged"])
     loc("#repoFilter").select_option("flisk-sh/flisk-cli")

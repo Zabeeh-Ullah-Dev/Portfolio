@@ -570,7 +570,7 @@ if ($("#searchPR")) {
         link.href = key.dataset.url;
         link.textContent = "View case study ↗";
         $(".tool-info").replaceChildren(
-          key.textContent.trim() + " · " + key.dataset.example + " ",
+          key.dataset.skill + " · " + key.dataset.example + " ",
           link,
         );
       }),
@@ -594,4 +594,237 @@ if ("IntersectionObserver" in window) {
   all(
     ".chapterBody>h2,.offers article,.caseNotes section,.change,.invitation,.portrait",
   ).forEach((el) => reveals.observe(el));
+}
+
+// Both arcade games are optional. Only best scores stay on this device.
+function scoreboard(game) {
+  const panel = $("." + game),
+    score = panel.querySelector(".score"),
+    feedback = panel.querySelector(".feedback"),
+    reset = panel.querySelector(".reset");
+  const key = "zu-best-" + game;
+  let best = 0;
+  try {
+    best = Number(localStorage.getItem(key)) || 0;
+  } catch {}
+  panel.hidden = false;
+  function update(count, moves, won) {
+    if (won && (!best || moves < best)) {
+      best = moves;
+      try {
+        localStorage.setItem(key, String(best));
+      } catch {}
+    }
+    panel.classList.toggle("won", won);
+    score.children[0].textContent = count;
+    score.children[1].textContent =
+      moves + (game === "pairs" ? " turn" : " move") + (moves === 1 ? "" : "s");
+    score.children[2].textContent = "Best " + (best || "—");
+    reset.textContent = won ? "Play again" : "Restart";
+    if (won && !still())
+      panel
+        .querySelector(".playfield")
+        .animate([{ scale: 1 }, { scale: 1.04 }, { scale: 1 }], {
+          duration: 480,
+        });
+  }
+  return { feedback, reset, update };
+}
+function memoryGame() {
+  const { feedback, reset, update } = scoreboard("pairs");
+  const deck = $(".deck"),
+    tools = ["React", "Node.js", "MongoDB", "GitHub"].map((name) =>
+      all("[data-tool]").find((k) => k.dataset.skill === name),
+    );
+  let turns, pairs, open, timer;
+  function start() {
+    clearTimeout(timer);
+    deck.replaceChildren();
+    turns = 0;
+    pairs = 0;
+    open = [];
+    update("0/4 pairs", 0, false);
+    feedback.textContent = "Pick a card to begin.";
+    const cards = [...tools, ...tools];
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    cards.forEach((tool, i) => {
+      const card = document.createElement("button"),
+        name = tool.dataset.skill,
+        label = "Card " + (i + 1);
+      card.setAttribute("aria-label", label);
+      card.dataset.pair = name;
+      const face = document.createElement("span");
+      if (tool.querySelector("svg"))
+        face.append(tool.querySelector("svg").cloneNode(true));
+      face.append(name);
+      card.append(face);
+      card.onclick = () => {
+        if (open.length === 2 || card.classList.contains("flipped")) return;
+        card.classList.add("flipped");
+        card.setAttribute("aria-label", label + " " + name);
+        open.push(card);
+        if (open.length === 1) {
+          feedback.textContent = name + " revealed. Find its partner.";
+          return;
+        }
+        turns++;
+        if (open[0].dataset.pair === name) {
+          pairs++;
+          open.forEach((c) => {
+            c.classList.add("matched");
+            c.setAttribute("aria-disabled", "true");
+          });
+          open = [];
+          const link = document.createElement("a");
+          link.href = tool.dataset.url;
+          link.textContent = "See project ↗";
+          feedback.replaceChildren(
+            (pairs === 4 ? "All four pairs found! " : name + " matched! ") +
+              tool.dataset.example +
+              " ",
+            link,
+          );
+        } else {
+          feedback.textContent = "Different tools. Try another pair.";
+          timer = setTimeout(() => {
+            open.forEach((c) => {
+              c.classList.remove("flipped");
+              c.setAttribute(
+                "aria-label",
+                "Card " + (Array.from(deck.children).indexOf(c) + 1),
+              );
+            });
+            open = [];
+          }, 1050);
+        }
+        update(pairs + "/4 pairs", turns, pairs === 4);
+      };
+      deck.append(card);
+    });
+  }
+  reset.onclick = start;
+  start();
+}
+function mergeGame() {
+  const { feedback, reset, update } = scoreboard("quest");
+  const maze = $(".maze"),
+    prs = all(".mergesGrid .change").slice(0, 3);
+  const art = {
+    bot: '<path fill="#fff" d="M11 1h2v4h6v3h3v10h-3v3h-3v-2H8v2H5v-3H2V8h3V5h6z"/><path fill="#132658" d="M6 9h12v7H6z"/><path fill="#7bdeff" d="M8 11h2v3H8zm6 0h2v3h-2z"/>',
+    coin: '<path fill="#ff982b" d="M7 2h10v3h3v14h-3v3H7v-3H4V5h3z"/><path fill="#ffe057" d="M7 4h9v2h2v11h-2v2H7z"/><path fill="#fff9cf" d="M9 6h3v10H9z"/>',
+    bug: '<path fill="#ff637b" d="M5 2h3v3h8V2h3v3h-2v2h3v3h3v3h-3v3h3v4h-3v-2H4v2H1v-4h3v-3H1v-3h3V7h3V5H5z"/><path fill="#170f3b" d="M7 10h3v4H7zm7 0h3v4h-3z"/>',
+    flag: '<path fill="#fff" d="M5 2h2v18h4v2H2v-2h3z"/><path fill="#72f3ab" d="M7 3h8v2h7v10h-8v-2H7z"/>',
+  };
+  const cells = Array.from({ length: 35 }, () =>
+    maze.appendChild(document.createElement("span")),
+  );
+  const blocked = [2, 9, 15, 19, 25, 32, 5, 29],
+    dirs = { Left: -1, Right: 1, Up: -7, Down: 7 };
+  let pos, remaining, moves, finished;
+  function render() {
+    cells.forEach((cell, i) => {
+      const kind =
+        i === pos
+          ? "bot"
+          : blocked.includes(i)
+            ? "bug"
+            : remaining.includes(i)
+              ? "coin"
+              : i === 6
+                ? "flag"
+                : "";
+      cell.className = kind;
+      cell.innerHTML = kind
+        ? '<svg aria-hidden="true" viewBox="0 0 24 24">' + art[kind] + "</svg>"
+        : "";
+    });
+    maze.setAttribute(
+      "aria-label",
+      "Arrow keys to move. Robot at row " +
+        (1 + Math.floor(pos / 7)) +
+        ", column " +
+        (1 + (pos % 7)) +
+        ". Commits at " +
+        (remaining
+          .map((i) => 1 + Math.floor(i / 7) + "/" + (1 + (i % 7)))
+          .join(", ") || "none") +
+        ". Flag at 1/7.",
+    );
+    update(3 - remaining.length + "/3 commits", moves, finished);
+  }
+  function start() {
+    pos = 28;
+    remaining = [0, 12, 34];
+    moves = 0;
+    finished = false;
+    feedback.textContent =
+      "Tap an adjacent tile or use the arrow buttons. Each coin reveals a real PR.";
+    render();
+  }
+  function move(delta) {
+    if (finished) return;
+    const next = pos + delta;
+    if (
+      next < 0 ||
+      next > 34 ||
+      Math.abs((next % 7) - (pos % 7)) +
+        Math.abs(Math.floor(next / 7) - Math.floor(pos / 7)) !==
+        1
+    ) {
+      feedback.textContent = "Move one tile up, down, left or right.";
+      return;
+    }
+    if (blocked.includes(next)) {
+      feedback.textContent = "Bug ahead! Take another route.";
+      return;
+    }
+    pos = next;
+    moves++;
+    if (remaining.includes(pos)) {
+      const pr = prs[3 - remaining.length],
+        link = document.createElement("a");
+      link.href = pr.href;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = pr.querySelector(".repo span").textContent + " ↗";
+      remaining = remaining.filter((i) => i !== pos);
+      feedback.replaceChildren(
+        remaining.length
+          ? "Commit collected! "
+          : "All collected! Head to the flag. ",
+        link,
+      );
+    } else if (pos === 6) {
+      finished = remaining.length === 0;
+      feedback.textContent = finished
+        ? "Merged in " + moves + " moves! Try to beat your score."
+        : "Collect all three commits before merging.";
+    } else if (!feedback.querySelector("a"))
+      feedback.textContent = remaining.length
+        ? "Find the gold commits."
+        : "Head to the green flag!";
+    render();
+  }
+  maze.onclick = (e) => {
+    const tile = e.target.closest("span");
+    if (tile) move(cells.indexOf(tile) - pos);
+  };
+  $(".quest").addEventListener("keydown", (e) => {
+    if (!e.key.startsWith("Arrow") || e.altKey || e.ctrlKey || e.metaKey)
+      return;
+    e.preventDefault();
+    move(dirs[e.key.slice(5)]);
+  });
+  all("[data-dir]").forEach(
+    (btn) => (btn.onclick = () => move(dirs[btn.dataset.dir])),
+  );
+  reset.onclick = start;
+  start();
+}
+if ($(".quest")) {
+  mergeGame();
+  memoryGame();
 }

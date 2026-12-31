@@ -444,6 +444,67 @@ function Work() {
     </section>
   );
 }
+function Arcade({ memory = false }) {
+  const id = memory ? "pairs" : "quest";
+  return (
+    <section
+      id={memory ? "stack-match" : "merge-run"}
+      className={"arcade " + id}
+      aria-labelledby={id + "Title"}
+      hidden
+    >
+      <div className="instructions">
+        <div className="mono">
+          <i /> Portfolio arcade / {memory ? "02" : "01"}
+        </div>
+        <h3 id={id + "Title"}>{memory ? "Stack Match" : "Merge Run"}</h3>
+        <p>
+          {memory
+            ? "Flip two cards at a time. Find all four matching tech logos in as few turns as possible."
+            : "Guide the robot to all three gold commits, then reach the green flag. Red bugs block your route."}
+        </p>
+        <div className="score mono">
+          <strong />
+          <span />
+          <b />
+        </div>
+        <div className="feedback" role="status" aria-live="polite" />
+        <div className="gameActions">
+          <button className="reset">Restart</button>
+          <a href={memory ? "#toolbox" : "#changes"}>
+            {memory ? "Browse skills" : "Browse PRs"} <ArrowDown />
+          </a>
+        </div>
+      </div>
+      <div className="playfield">
+        {memory ? (
+          <div className="deck" aria-label="Matching cards" />
+        ) : (
+          <>
+            <div
+              className="maze"
+              tabIndex="0"
+              role="group"
+              aria-label="Merge Run board. Use arrow keys to move."
+            />
+            <div className="directions">
+              {["Left", "Up", "Down", "Right"].map((name, i) => (
+                <button
+                  type="button"
+                  key={name}
+                  data-dir={name}
+                  aria-label={"Move " + name.toLowerCase()}
+                >
+                  {["←", "↑", "↓", "→"][i]}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
 function Open() {
   const names = [...new Set(archive.map(repo))];
   return (
@@ -473,7 +534,8 @@ function Open() {
               </Link>
             </div>
           </div>
-          <p className="context">
+          <Arcade />
+          <p id="changes" className="context">
             My latest fixes help developers spot an unknown stack name earlier
             and find the right installation command.
           </p>
@@ -754,7 +816,8 @@ function About() {
           <h2>
             Tools of my trade<em>.</em>
           </h2>
-          <a className="lablink" href="#lab">
+          <Arcade memory />
+          <a id="toolbox" className="lablink" href="#lab">
             Try the interactive code lab <ArrowRight />
           </a>
           <div className="keyboard">
@@ -777,6 +840,7 @@ function About() {
                       key={t}
                       aria-pressed="false"
                       data-tool={i}
+                      data-skill={t}
                       data-example={evidence[i][1]}
                       data-url={path(projects[evidence[i][0]])}
                     >

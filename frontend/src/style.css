@@ -3232,3 +3232,314 @@ footer strong img:hover {
     top: 40%;
   }
 }
+.arcade {
+  display: grid;
+  grid-template-columns: 1fr 1.28fr;
+  gap: 5%;
+  align-items: center;
+  margin: 46px 0 60px;
+  padding: clamp(20px, 3vw, 54px);
+  border: 2px solid;
+  border-radius: 28px;
+  position: relative;
+  isolation: isolate;
+  background-image: radial-gradient(#ffffff20 1px, transparent 1px);
+  background-size: 17px 17px;
+}
+.arcade[hidden] {
+  display: none;
+}
+.quest {
+  background-color: #102971;
+  color: white;
+  border-color: #679aff;
+  box-shadow: 0 7px #2860ea;
+}
+.pairs {
+  background-color: #ffdfc7;
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 7px var(--ink);
+  background-image: radial-gradient(#9c4a2224 1px, transparent 1px);
+}
+.instructions > .mono {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.instructions > .mono i {
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  background: #ff7739;
+  box-shadow: 0 0 0 4px #ff8b4538;
+}
+.instructions h3 {
+  font: 680 clamp(42px, 5vw, 86px)/1.14 Antonio;
+  text-transform: uppercase;
+  letter-spacing: -0.043em;
+  margin: 14px 0 20px;
+}
+.arcade .instructions p,
+#expertise .arcade .instructions p {
+  color: inherit;
+  font-size: clamp(15px, 1.2vw, 19px);
+  max-width: 42ch;
+}
+.score {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  margin: 22px 0 14px;
+}
+.score strong {
+  background: #ffe05e;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.feedback {
+  font-size: 15px;
+  min-height: 5em;
+}
+.feedback a {
+  display: inline;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.quest .feedback a {
+  color: #ffe05e;
+}
+.gameActions,
+.directions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.gameActions {
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.reset,
+.directions button {
+  background: white;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 0 4px var(--ink);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 650;
+}
+.arcade .reset:hover,
+#expertise .arcade .reset:hover,
+.directions button:hover {
+  color: var(--ink);
+  background: var(--pop);
+}
+.playfield {
+  min-width: 0;
+}
+.maze,
+.deck {
+  display: grid;
+  gap: clamp(4px, 0.65vw, 11px);
+}
+.maze {
+  grid-template-columns: repeat(7, 1fr);
+  background: #060e33;
+  border-radius: 16px;
+  padding: 2.5%;
+  box-shadow: inset 0 0 0 2px #0005;
+}
+.maze span {
+  display: grid;
+  place-items: center;
+  border-radius: 15%;
+  aspect-ratio: 1;
+  background: #1b3374;
+  cursor: pointer;
+  box-shadow: inset 0 -4px #0002;
+}
+.maze span:hover {
+  background: #375bd3;
+}
+.maze span.bot {
+  background: #2964ff;
+}
+.maze svg {
+  width: 73%;
+  pointer-events: none;
+}
+.coin svg {
+  animation: bob 1.6s ease-in-out infinite;
+}
+.bot svg {
+  animation: hop 0.23s var(--ease);
+}
+@keyframes hop {
+  from {
+    scale: 0.75;
+    rotate: -10deg;
+  }
+}
+@keyframes bob {
+  50% {
+    translate: 0 -7%;
+    scale: 0.83 1;
+  }
+}
+.directions {
+  justify-content: center;
+  gap: 9px;
+  margin-top: 18px;
+}
+.directions button {
+  font: 600 23px Space;
+  width: 49px;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+}
+.directions button:active,
+.reset:active {
+  translate: 0 3px;
+  box-shadow: none;
+}
+.deck {
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(7px, 1vw, 18px);
+  perspective: 900px;
+}
+.deck button {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 0.8;
+  width: 100%;
+  border-radius: 14px;
+  background: #174bee;
+  color: white;
+  border: 2px solid var(--ink);
+  box-shadow: 0 5px var(--ink);
+  position: relative;
+  transition: transform 0.3s var(--ease);
+}
+.deck button:before {
+  content: "?";
+  font: 700 clamp(28px, 4vw, 66px) Space;
+  rotate: 10deg;
+}
+.deck button:after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border: 1px dashed #ffffff75;
+  border-radius: 9px;
+}
+.deck button:not(.flipped):hover {
+  transform: translateY(-5px) rotate(-4deg);
+  background: #0933b3 !important;
+  color: white !important;
+}
+.deck button span {
+  display: none;
+}
+.deck button.flipped {
+  background: #fff;
+  color: var(--ink) !important;
+  animation: flipCard 0.32s var(--ease);
+}
+@keyframes flipCard {
+  from {
+    transform: rotateY(85deg);
+  }
+}
+.deck button.flipped:before,
+.deck button.flipped:after {
+  display: none;
+}
+.deck button.flipped span {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font: 600 clamp(10px, 1vw, 16px) Space;
+  width: 100%;
+}
+.deck svg {
+  width: 45%;
+  fill: currentColor;
+}
+.deck button.matched {
+  background: #b0f6c3;
+  translate: 0 3px;
+  box-shadow: 0 2px var(--ink);
+}
+.won .score strong {
+  background: #91f1b9;
+}
+.won .reset {
+  background: #ffe05e;
+}
+@media (max-width: 899px) {
+  .arcade {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: clamp(14px, 4vw, 28px);
+    margin: 30px 0 44px;
+  }
+  .arcade .instructions p {
+    max-width: none;
+  }
+  .feedback {
+    min-height: 3em;
+    font-size: 14px;
+  }
+  .score {
+    margin: 14px 0 10px;
+    font-size: 11px;
+    gap: 8px;
+  }
+  .playfield {
+    width: min(100%, 470px);
+    margin: auto;
+  }
+  .gameActions {
+    gap: 14px;
+    font-size: 13px;
+  }
+  .deck button {
+    border-radius: 9px;
+  }
+}
+@media (max-width: 400px) {
+  .deck button.flipped span {
+    font-size: 9px;
+  }
+  .directions button {
+    width: 44px;
+  }
+  .gameActions .reset {
+    padding: 10px;
+  }
+  .arcade .mono {
+    font-size: 10px;
+  }
+}
+@media (max-width: 899px) {
+  .pairs .feedback {
+    min-height: 6.5em;
+  }
+  .quest .feedback {
+    min-height: 4.5em;
+  }
+}
+.arcade button:focus-visible,
+.maze:focus-visible {
+  outline: 3px solid #ff9c54;
+  outline-offset: 4px;
+}
