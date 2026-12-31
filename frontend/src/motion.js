@@ -171,8 +171,7 @@ function startChapters() {
     all("time").forEach((t) => clocks.observe(t.parentElement));
   }
 }
-const proof = $(".strip");
-if (proof) startChapters();
+if ($(".hero")) startChapters();
 const gallery = $(".showcase");
 if (gallery) {
   const cards = all(".project"),
@@ -315,15 +314,13 @@ if (form) {
     }
   };
 }
-const stage = $("#scene");
-if (stage) {
+if ($(".hero")) {
   const lab = $("#lab"),
     step = $("#step");
   function revealLab(e) {
     e.preventDefault();
     lab.showModal();
   }
-  $('[data-id="lab"]').onclick = revealLab;
   $(".lablink").onclick = revealLab;
   let i = 0,
     total = 0;
@@ -338,109 +335,23 @@ if (stage) {
     }
     step.textContent = i === 4 ? "Reset" : "Next step";
   };
-  $("#light").onclick = () => {
-    const on = $("#studio").classList.toggle("warm");
-    $("#light").setAttribute("aria-pressed", String(on));
-    $(".fallback").src = on ? "/media/evening.webp" : "/media/desk.webp";
-    stage.dispatchEvent(new CustomEvent("lighting", { detail: on }));
-  };
-  $("#tour").onclick = (e) => {
-    const mode = stage.classList.toggle("reveal");
-    e.currentTarget.setAttribute("aria-pressed", mode);
-    if (mode && innerWidth < 900) stage.scrollIntoView({ block: "center" });
-  };
-  for (const btn of all("[data-tool]"))
-    btn.onclick = () => {
-      all("[data-tool]").forEach((b) =>
-        b.setAttribute("aria-pressed", b === btn),
-      );
-      const name = btn.innerText.trim();
-      const [description, project] = {
-        React: [
-          "In FixNear, changing the neighborhood updates the list of professionals.",
-          2,
-        ],
-        JavaScript: ["CodeVerse runs JavaScript exercises in the browser.", 1],
-        HTML: [
-          "Semantic headings and links let readers navigate this portfolio by keyboard.",
-        ],
-        CSS: [
-          "This keyboard uses layered shadows and transforms to show a key press.",
-        ],
-        Tailwind: [
-          "Utility classes shape the responsive ExpenseSplit dashboard.",
-          3,
-        ],
-        TypeScript: [
-          "Typed data connects the study plan and quiz features in SlayYourDay.",
-          0,
-        ],
-        "Node.js": [
-          "Server-side JavaScript powers the study planner’s Express API.",
-          0,
-        ],
-        "Express.js": [
-          "CodeVerse keeps account services separate from local coding exercises.",
-          1,
-        ],
-        "REST APIs": [
-          "The study desk connects to its planner through an Express API.",
-          0,
-        ],
-        "Socket.io": [
-          "Socket events let a server send live updates to connected browsers.",
-        ],
-        MongoDB: [
-          "SlayYourDay can save study data when a MongoDB connection is configured.",
-          0,
-        ],
-        MySQL: [
-          "Relational tables keep related information consistent across records.",
-        ],
-        Supabase: [
-          "A hosted PostgreSQL database can support an application’s storage and authentication.",
-        ],
-        "C++": ["CodeVerse simulates C++ instructions step by step.", 1],
-        PHP: [
-          "Server-side scripts can process submitted forms and query a database.",
-        ],
-        Python: [
-          "The automated browser tests for this portfolio use Playwright with Python.",
-        ],
-        Git: [
-          "Branches let me isolate a fix and review its changes before merging.",
-        ],
-        GitHub: [
-          "Explore the changes I’ve contributed to other developers’ repositories.",
-          "#open-source",
-        ],
-        Vercel: ["The FixNear demo is published on Vercel.", 2],
-        Netlify: [
-          "This portfolio uses static pages and a Netlify function for contact requests.",
-        ],
-        "AI fundamentals": [
-          "See my AI training and course certificates.",
-          "#credentials",
-        ],
-        "Prompt engineering": [
-          "My Google Prompting Essentials credential is in the gallery.",
-          "#credentials",
-        ],
-        "Project management": [
-          "View my Google Project Management credential.",
-          "#credentials",
-        ],
-      }[name] || ["Explore my selected work.", "#work"];
-      const output = $(".tool-info");
-      output.replaceChildren(name + " · " + description + " ");
-      if (project !== undefined) {
-        const a = document.createElement("a");
-        a.href =
-          typeof project === "number" ? all(".shot")[project].href : project;
-        a.textContent = "Explore ↗";
-        output.append(a);
-      }
-    };
+  const preview = $(".deviceLink");
+  preview.addEventListener("pointermove", (e) => {
+    if (still() || !fine.matches) return;
+    const r = preview.getBoundingClientRect();
+    preview.style.setProperty(
+      "--pitch",
+      (0.5 - (e.clientY - r.top) / r.height) * 9 + "deg",
+    );
+    preview.style.setProperty(
+      "--yaw",
+      ((e.clientX - r.left) / r.width - 0.5) * 11 + "deg",
+    );
+  });
+  preview.addEventListener("pointerleave", () => {
+    preview.style.removeProperty("--pitch");
+    preview.style.removeProperty("--yaw");
+  });
   const sections = all("main section[id]").filter((el) =>
     $('#nav a[href="/#' + el.id + '"]'),
   );
@@ -458,7 +369,7 @@ if (stage) {
     );
     $("header").classList.toggle(
       "pale",
-      ["#about", "#expertise", "#credentials"].some((sel) => {
+      [".hero", "#about", "#expertise", "#credentials"].some((sel) => {
         const b = $(sel).getBoundingClientRect();
         return b.top < 85 && b.bottom > 85;
       }),
@@ -466,18 +377,6 @@ if (stage) {
   };
   window.addEventListener("scroll", scroll, { passive: true });
   scroll();
-  const studio = $("#studio");
-  $("#studioOpen").onclick = () => {
-    studio.showModal();
-    if (
-      !still() &&
-      !navigator.connection?.saveData &&
-      "WebGL2RenderingContext" in window
-    )
-      import("/desk.js").catch(() => stage.classList.add("static"));
-  };
-  for (const pin of all(".pin"))
-    pin.addEventListener("click", () => studio.close(), true);
 }
 for (const img of all(".case .cover,.built img")) {
   const show = () => {

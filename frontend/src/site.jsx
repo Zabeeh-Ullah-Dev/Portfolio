@@ -1,4 +1,4 @@
-import { buildSync, transformSync } from "esbuild";
+import { transformSync } from "esbuild";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -112,13 +112,13 @@ function CV({ button = false }) {
     </Link>
   );
 }
-function Header() {
+function Header({ home }) {
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <header>
+      <header className={home ? "pale" : undefined}>
         <div className="wrap bar">
           <a href="/#home" aria-label="Zabeeh Ullah home">
             <img src="/zu.svg" width="62" height="38" alt="ZU" />
@@ -151,34 +151,31 @@ function Header() {
   );
 }
 function Hero() {
-  const pins = [
-    ["Selected work", "work", 55, 29.4],
-    ["Open source", "open-source", 28, 43.7],
-    ["Code lab", "lab", 46, 63.8],
-    ["About me", "about", 74, 58.8],
-    ["Credentials", "credentials", 76, 73.7],
-    ["Contact", "contact", 23.3, 62.1],
-  ];
+  const featuredApp = projects.find((p) => p.slug === "fixnear");
   return (
     <>
       <section className="hero">
         <div className="wrap editorial">
           <div className="storyhead">
             <div className="available">
-              <img src="/photo.jpg" alt="" width="38" height="38" />
-              <i />
-              Available for freelance projects
+              <img src="/photo.jpg" width="54" height="54" alt="" />
+              <div>
+                <strong>Zabeeh Ullah</strong>
+                <span>
+                  <i />
+                  Available for remote work
+                </span>
+              </div>
             </div>
-            <h1 aria-label={d.name}>
-              Zabeeh
+            <h1>
+              Full-stack
               <br />
-              <span>Ullah</span>
+              <span>developer</span>
               <em>.</em>
             </h1>
-            <h2>Full-stack software engineer</h2>
             <p>
-              I help businesses turn ideas into websites, booking tools and
-              dashboards that are easy to use.
+              I build websites and dashboards that help teams manage bookings,
+              customers and sales.
             </p>
             <div className="actions">
               <a className="btn primary magnet" href="#contact">
@@ -194,83 +191,55 @@ function Hero() {
               <Email />
             </div>
           </div>
-        </div>
-        <div className="sky" aria-hidden="true">
-          {Array.from({ length: 42 }, (_, i) => (
-            <i
-              key={i}
-              style={{
-                left: ((i * 37) % 100) + "%",
-                top: ((i * 71) % 97) + "%",
-                animationDelay: -i * 0.53 + "s",
-                animationDuration: 5 + (i % 6) + "s",
-              }}
-            />
-          ))}
-          <b />
-          <b />
-        </div>
-        <div className="footline">
-          <div className="wrap">
-            <span>
-              <MapPin />
-              Peshawar, Pakistan <time /> PKT
-            </span>
-            <button id="studioOpen" aria-haspopup="dialog">
-              <svg
-                viewBox="0 0 24 24"
-                width="21"
-                height="21"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-              >
-                <path d="M12 2 22 7v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10" />
-              </svg>
-              Explore my 3D studio <Out />
-            </button>
+          <div className="featureStage">
+            <a
+              className="deviceLink"
+              href={path(featuredApp)}
+              aria-label="Read the FixNear case study"
+            >
+              <div className="monitor">
+                <div className="browserline">
+                  <i />
+                  <i />
+                  <i />
+                  <span>fixnear</span>
+                </div>
+                <img
+                  src={featuredApp.image}
+                  alt="FixNear service directory"
+                  width="1360"
+                  height="850"
+                  fetchPriority="high"
+                />
+              </div>
+              <div className="handset">
+                <img
+                  src="/workshots/fixnear-phone.webp"
+                  width="412"
+                  height="870"
+                  alt="FixNear on mobile"
+                />
+              </div>
+            </a>
+            <a className="featureLabel" href={path(featuredApp)}>
+              <span className="mono">Booking prototype</span>FixNear <Out />
+            </a>
           </div>
         </div>
-      </section>
-      <dialog id="studio" aria-label="Zabeeh’s 3D studio">
-        <form method="dialog">
-          <button aria-label="Close studio">
-            <X />
-          </button>
-        </form>
-        <figure id="scene" aria-label="Interactive 3D studio">
-          <img
-            className="fallback"
-            loading="lazy"
-            src="/media/desk.webp"
-            alt="A developer desk with a ZU monitor, laptop, keyboard and desk lamp"
-          />
-          {pins.map(([label, id, x, y]) => (
-            <a
-              className="pin"
-              key={id}
-              data-id={id}
-              href={"#" + id}
-              aria-label={label}
-              style={{ left: x + "%", top: y + "%" }}
-            >
-              <span>{label}</span>
-            </a>
-          ))}
-        </figure>
-        <div className="controls">
-          <button
-            id="light"
-            aria-pressed="false"
-            aria-label="Warm studio lighting"
-          >
-            <span aria-hidden="true">☼</span> Lighting
-          </button>
-          <button id="tour" aria-pressed="false">
-            <Plus /> Explore the desk
-          </button>
+        <div className="wrap details">
+          <span>
+            <MapPin /> Peshawar, Pakistan <time /> PKT
+          </span>
+          <div>
+            {["React", "Next.js", "Node.js", "MongoDB"].map((t) => (
+              <b key={t}>{t}</b>
+            ))}
+          </div>
+          <a href="#work">
+            Scroll to work <ArrowDown />
+          </a>
         </div>
-      </dialog>
+      </section>
       <dialog id="lab" aria-label="Interactive code lab">
         <form method="dialog">
           <button aria-label="Close">
@@ -291,39 +260,6 @@ function Hero() {
         </a>
       </dialog>
     </>
-  );
-}
-function Proof() {
-  return (
-    <div
-      className="strip"
-      aria-label="Portfolio highlights"
-      role="region"
-      id="proof"
-    >
-      <div className="wrap">
-        {[
-          [merged, "Merged PRs", d.search, "Curated " + date(d.asOf)],
-          [cgpa, "CGPA", "#education", "Out of 4.00"],
-          [projects.length, "Featured projects", "#work", "View selected work"],
-          [
-            credentials.length,
-            "Credentials",
-            "#credentials",
-            "View certificates",
-          ],
-        ].map(([v, k, url, sub]) => (
-          <a key={k} href={url}>
-            <strong data-count="">{v}</strong>
-            <span>
-              {k}
-              <small>{sub}</small>
-            </span>
-            <Out />
-          </a>
-        ))}
-      </div>
-    </div>
   );
 }
 function Links({ p, study = false }) {
@@ -970,12 +906,6 @@ function Contact() {
         <Marker n="07" label="Contact" />
         <div className="chapterBody">
           <div className="rule mono">Get in touch</div>
-          <img
-            className="evening"
-            alt="ZU studio at dusk"
-            loading="lazy"
-            src="/media/evening.webp"
-          />
           <div className="contactGrid">
             <div className="invitation">
               <h2>
@@ -984,8 +914,9 @@ function Contact() {
                 your project<em>.</em>
               </h2>
               <p>
-                Tell me what you need, who it’s for and when you’d like to
-                launch. I’m also open to remote internships.
+                Tell me who will use your site, what they need to do and when
+                you’d like to launch. I’ll reply with questions and a proposed
+                next step.
               </p>
               <Email />
               <Social />
@@ -1217,13 +1148,6 @@ function asset(name, ext) {
   fs.writeFileSync(dist + filename, source);
   return "/" + filename;
 }
-buildSync({
-  entryPoints: ["src/desk.js"],
-  bundle: true,
-  format: "esm",
-  minify: true,
-  outfile: dist + "desk.js",
-});
 const css = asset("style", "css"),
   js = asset("motion", "js");
 const person = {
@@ -1291,7 +1215,7 @@ for (const p of [null, ...projects]) {
         <meta property="og:url" content={canonical} />
         <meta
           property="og:image"
-          content={d.domain + (p ? p.image : "/media/eclipse-hero.webp")}
+          content={d.domain + (p ? p.image : "/workshots/fixnear.webp")}
         />
         <link
           rel="preload"
@@ -1310,7 +1234,7 @@ for (const p of [null, ...projects]) {
         {!p && (
           <link
             rel="preload"
-            href="/media/eclipse-hero.webp"
+            href="/workshots/fixnear.webp"
             as="image"
             fetchPriority="high"
           />
@@ -1323,14 +1247,14 @@ for (const p of [null, ...projects]) {
         <script defer src={js} />
       </head>
       <body id="home">
-        <Header />
+        <Header home={!p} />
         <main id="main">
           {p ? (
             <Study p={p} />
           ) : (
             <>
               <Hero />
-              <Proof />
+
               <Work />
               <Services />
               <Open />
